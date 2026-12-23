@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/aspect-ratio",
     "solid": "@fex-design/solid/ui/aspect-ratio",
     "svelte": "@fex-design/svelte/ui/aspect-ratio",
-    "angular": "@fex-design/angular/ui/aspect-ratio"
+    "angular": "@fex-design/angular/ui/aspect-ratio",
+    "lit": "@fex-design/lit/ui/aspect-ratio"
   },
   "props": [
     {

@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/anchor",
     "solid": "@fex-design/solid/primitive/anchor",
     "svelte": "@fex-design/svelte/primitive/anchor",
-    "angular": "@fex-design/angular/primitive/anchor"
+    "angular": "@fex-design/angular/primitive/anchor",
+    "lit": "@fex-design/lit/primitive/anchor"
   },
   "props": [],
   "events": [],

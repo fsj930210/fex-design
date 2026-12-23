@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/anchor",
     "solid": "@fex-design/solid/ui/anchor",
     "svelte": "@fex-design/svelte/ui/anchor",
-    "angular": "@fex-design/angular/ui/anchor"
+    "angular": "@fex-design/angular/ui/anchor",
+    "lit": "@fex-design/lit/ui/anchor"
   },
   "props": [
     {

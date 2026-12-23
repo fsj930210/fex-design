@@ -1,5 +1,5 @@
 import type { CheckboxValue } from '@fex-design/core/checkbox/types'
-import { booleanAttribute, Component, input, output } from '@angular/core'
+import { booleanAttribute, Component, input, output, forwardRef } from '@angular/core'
 import { NG_VALUE_ACCESSOR } from '@angular/forms'
 import {
   CheckboxControl,
@@ -15,7 +15,7 @@ import { FormControlBase } from '../../forms/form-control-base'
   standalone: true,
   host: { style: 'display: contents' },
   imports: [CheckboxRoot, CheckboxControl, CheckboxIndicator, CheckboxLabel],
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: Checkbox, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Checkbox), multi: true }],
   templateUrl: './checkbox.html',
 })
 export class Checkbox extends FormControlBase<boolean | 'indeterminate'> {

@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/checkbox",
     "solid": "@fex-design/solid/ui/checkbox",
     "svelte": "@fex-design/svelte/ui/checkbox",
-    "angular": "@fex-design/angular/ui/checkbox"
+    "angular": "@fex-design/angular/ui/checkbox",
+    "lit": "@fex-design/lit/ui/checkbox"
   },
   "props": [
     {
@@ -44,7 +45,11 @@
       "default": "md",
       "description": "Checkbox 尺寸。",
       "editor": "enum",
-      "options": ["sm", "md", "lg"]
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
     },
     {
       "name": "value",
@@ -190,7 +195,9 @@
       }
     },
     "vue": {
-      "omitProps": ["indicator"],
+      "omitProps": [
+        "indicator"
+      ],
       "typeOverrides": {
         "FrameworkStyle": "StyleValue"
       },
@@ -258,7 +265,10 @@
           "default": "vertical",
           "description": "选项排列方向。",
           "editor": "enum",
-          "options": ["horizontal", "vertical"]
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
         },
         {
           "name": "options",
@@ -296,7 +306,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "options",
@@ -341,7 +354,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "options",
@@ -386,7 +402,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "options",
@@ -431,7 +450,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "options",
@@ -476,7 +498,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "options",

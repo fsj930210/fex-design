@@ -22,6 +22,9 @@ export const checkboxControlClassName = [
   'aria-[invalid=true]:border-[var(--form-border-color,var(--danger))] aria-[invalid=true]:ring-[length:var(--form-ring-width,0px)] aria-[invalid=true]:ring-[var(--form-ring-color,transparent)]',
   'data-[warning=true]:border-[var(--form-border-color,var(--warning))] data-[warning=true]:ring-[length:var(--form-ring-width,0px)] data-[warning=true]:ring-[var(--form-ring-color,transparent)]',
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-disabled-background disabled:shadow-none',
+  // 禁用但已勾选/半选时保留勾选底色（叠加透明度弱化），否则勾选状态不可辨。
+  'disabled:checked:border-[var(--checkbox-checked-border-color,var(--checkbox-checked-background,var(--primary)))] disabled:checked:bg-[var(--checkbox-checked-background,var(--primary))] disabled:checked:opacity-60',
+  'disabled:indeterminate:border-[var(--checkbox-checked-border-color,var(--checkbox-checked-background,var(--primary)))] disabled:indeterminate:bg-[var(--checkbox-checked-background,var(--primary))] disabled:indeterminate:opacity-60',
 ].join(' ')
 export const checkboxIndicatorClassName =
   'pointer-events-none invisible col-start-1 row-start-1 flex size-[var(--checkbox-size,var(--checkbox-control-size))] items-center justify-center text-[var(--checkbox-indicator-color,var(--primary-foreground))] peer-checked:visible peer-indeterminate:visible [&_svg]:pointer-events-none [&_svg]:size-[75%] [&_svg]:shrink-0'
@@ -40,7 +43,5 @@ export const checkboxGroupClassName = cva('grid min-w-0 gap-2', {
   },
   defaultVariants: { orientation: 'vertical' },
 })
-/** @deprecated Compose CheckboxRoot and CheckboxControl instead. */
-export const checkboxClassName = cva(checkboxControlClassName)
 export type CheckboxStyleProps = VariantProps<typeof checkboxRootClassName>
 export type CheckboxGroupStyleProps = VariantProps<typeof checkboxGroupClassName>

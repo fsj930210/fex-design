@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/checkbox",
     "solid": "@fex-design/solid/primitive/checkbox",
     "svelte": "@fex-design/svelte/primitive/checkbox",
-    "angular": "@fex-design/angular/primitive/checkbox"
+    "angular": "@fex-design/angular/primitive/checkbox",
+    "lit": "@fex-design/lit/primitive/checkbox"
   },
   "props": [],
   "events": [],
@@ -126,7 +127,11 @@
           "default": "md",
           "description": "Checkbox 尺寸。",
           "editor": "enum",
-          "options": ["sm", "md", "lg"]
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
         },
         {
           "name": "value",
@@ -153,7 +158,11 @@
               "default": "md",
               "description": "Checkbox 尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "value",
@@ -187,7 +196,11 @@
               "default": "md",
               "description": "Checkbox 尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "value",
@@ -221,7 +234,11 @@
               "default": "md",
               "description": "Checkbox 尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "value",
@@ -255,7 +272,11 @@
               "default": "md",
               "description": "Checkbox 尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "value",
@@ -289,7 +310,11 @@
               "default": "md",
               "description": "Checkbox 尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "value",
@@ -734,7 +759,10 @@
           "default": "vertical",
           "description": "选项排列方向。",
           "editor": "enum",
-          "options": ["horizontal", "vertical"]
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
         }
       ],
       "events": [],
@@ -767,7 +795,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "className",
@@ -807,7 +838,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -847,7 +881,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -887,7 +924,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -927,7 +967,10 @@
               "default": "vertical",
               "description": "选项排列方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",

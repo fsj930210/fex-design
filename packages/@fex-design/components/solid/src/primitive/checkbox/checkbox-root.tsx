@@ -18,7 +18,19 @@ export function CheckboxRoot(props: CheckboxRootProps) {
   const [local, rest] = splitProps(props, ['value', 'disabled', 'size', 'class', 'children'])
   const controlId = createUniqueId()
   return (
-    <RootContext.Provider value={{ controlId, value: local.value, disabled: local.disabled }}>
+    <RootContext.Provider
+      value={{
+        controlId,
+        // Solid context 对象不会自动跟踪普通属性；用 getter 让 CheckboxControl
+        // 在 JSX 中读取时建立依赖，root 的 value/disabled 后续变化才能同步到原生 input。
+        get value() {
+          return local.value
+        },
+        get disabled() {
+          return local.disabled
+        },
+      }}
+    >
       <div
         {...rest}
         data-slot="checkbox-root"

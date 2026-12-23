@@ -117,7 +117,6 @@ export class CheckboxGroup implements OnInit {
     '[class]': 'hostClassName()',
     'data-slot': 'checkbox-control',
     '[id]': 'resolvedId()',
-    '[checked]': 'resolvedChecked()',
     '[disabled]': 'resolvedDisabled()',
     '[attr.name]': 'name()??null',
     '[attr.aria-invalid]': 'ariaInvalid() || null',
@@ -146,14 +145,25 @@ export class CheckboxControl implements OnInit {
   protected readonly resolvedChecked = computed(() => {
     const value = this.resolvedValue()
     if (this.group && value !== undefined) return this.group.currentValue().includes(value)
-    return this.checked() ?? this.internalChecked()
+    // checked='indeterminate' 是受控半选 API：视觉为已勾选 + DOM indeterminate，
+    // 否则 truthy 字符串会直接把 DOM checked 设为真（半选渲染成全选）。
+    const checked = this.checked()
+    return checked === 'indeterminate' ? true : (checked ?? this.internalChecked())
   })
+  protected readonly resolvedIndeterminate = computed(
+    () => this.checked() === 'indeterminate' || this.indeterminate(),
+  )
   protected readonly resolvedDisabled = computed(() =>
     Boolean(this.disabled() || this.root?.disabled() || this.group?.disabled()),
   )
   constructor() {
     effect(() => {
-      this.element.nativeElement.indeterminate = this.indeterminate()
+      const input = this.element.nativeElement
+      // 受控 checked 不能只靠 host 绑定：从 'indeterminate' 切到 true 时，解析值都是 true，
+      // Angular 认为没变化就不会重写 DOM；但原生点击已经把 input.checked 翻成 false，
+      // 于是“全勾后全选框空掉”。和 indeterminate 一样每轮直接写原生属性，保证纠偏。
+      input.checked = this.resolvedChecked()
+      input.indeterminate = this.resolvedIndeterminate()
     })
   }
   handleChange(event: Event) {

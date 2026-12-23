@@ -2,7 +2,7 @@ import { Collapse, CollapseContent, CollapseItem } from '@fex-design/react/primi
 import { Button } from '@fex-design/react/ui/button'
 import { Card } from '@fex-design/react/ui/card'
 import { ChevronRightIcon } from '@fex-design/react/icons/chevron'
-import { cn } from '@fex/utils'
+import { cn } from '@fex-design/utils'
 import { collapseItems } from './demo-data'
 
 export function CustomCollapseDemo() {

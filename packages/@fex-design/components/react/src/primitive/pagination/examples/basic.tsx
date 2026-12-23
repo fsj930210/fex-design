@@ -5,12 +5,10 @@ import {
   PaginationNavigationButton,
   PaginationEllipsis,
 } from '@fex-design/react/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
-
 export default function PaginationBasicExample() {
   return (
     <div className="grid w-full gap-space-lg">
-      <PaginationRoot total={200} labels={paginationDemoLabels} defaultPage={1}>
+      <PaginationRoot total={200} defaultPage={1}>
         {(snapshot) => (
           <>
             <PaginationContent>

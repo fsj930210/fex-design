@@ -6,7 +6,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/angular/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -26,7 +25,6 @@ import {
   templateUrl: './simple.html',
 })
 export class PaginationSimpleExample {
-  readonly labels = paginationDemoLabels
   readonly totalClass = paginationTotalClassName
   readonly simpleClass = paginationSimpleClassName
   readonly jumperClass = paginationJumperGroupClassName

@@ -11,7 +11,6 @@ import {
   type PaginationChangeDetails,
 } from '@fex-design/solid/primitive/pagination'
 import {
-  paginationDemoLabels,
   paginationDemoInitialChange,
   formatPaginationDemoChange,
 } from '@fex-design/docs-shared/pagination-demo'
@@ -50,7 +49,6 @@ export default function PaginationControlledExample() {
       </p>
       <PaginationRoot
         total={total()}
-        labels={paginationDemoLabels}
         page={value().page}
         pageSize={value().pageSize}
         onChange={change}

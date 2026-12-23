@@ -1,6 +1,5 @@
 import { createSignal } from 'solid-js'
 import { Pagination } from '@fex-design/solid/ui/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import { Button } from '@fex-design/solid/ui/button'
 
 export default function PaginationHideOnSinglePageExample() {
@@ -13,7 +12,6 @@ export default function PaginationHideOnSinglePageExample() {
       </div>
       <Pagination
         total={total()}
-        labels={paginationDemoLabels}
         defaultPage={8}
         showTotal
         showSizeChanger

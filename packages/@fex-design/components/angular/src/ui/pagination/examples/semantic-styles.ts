@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { Pagination, type PaginationStyles } from '@fex-design/angular/ui/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 @Component({
   selector: 'pagination-semantic-styles-example',
   standalone: true,
@@ -12,7 +9,6 @@ import {
   templateUrl: './semantic-styles.html',
 })
 export class PaginationSemanticStylesExample {
-  readonly labels = paginationDemoLabels
   readonly classNames = paginationDemoClassNames
   readonly styles: PaginationStyles<string> = {
     root: 'background-color:#faf5ff',

@@ -14,7 +14,6 @@ import { NgTemplateOutlet } from '@angular/common'
 import type {
   PaginationSize,
   PaginationChangeDetails,
-  PaginationLabels,
   PaginationValue,
   PaginationSnapshot,
 } from '@fex-design/core/pagination/types'
@@ -35,7 +34,7 @@ import { PaginationState } from './pagination-state'
     '[attr.data-size]': 'size()',
     '[attr.data-page-count]': 'snapshot().pageCount',
     '[attr.data-disabled]': 'disabled() || null',
-    '[attr.aria-label]': "labels()?.navigation ?? 'Pagination'",
+    '[attr.aria-label]': 'snapshot().labels.navigation',
   },
   template:
     '<ng-content />@if (contentTemplate(); as content) { <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: snapshot(), snapshot: snapshot() }" /> }',
@@ -54,8 +53,8 @@ export class PaginationRoot implements OnChanges, OnInit {
   readonly defaultPageSize = input<number>()
   readonly siblingCount = input<number>()
   readonly boundaryCount = input<number>()
+  readonly showEllipsis = input(true, { transform: booleanAttribute })
   readonly disabled = input(false, { transform: booleanAttribute })
-  readonly labels = input<Partial<PaginationLabels>>()
   readonly change = output<{ value: PaginationValue; details: PaginationChangeDetails }>()
   readonly state = inject(PaginationState)
   readonly snapshot = this.state.snapshot
@@ -82,8 +81,8 @@ export class PaginationRoot implements OnChanges, OnInit {
       defaultPageSize: this.defaultPageSize(),
       siblingCount: this.siblingCount(),
       boundaryCount: this.boundaryCount(),
+      showEllipsis: this.showEllipsis(),
       disabled: this.disabled(),
-      labels: this.labels(),
       onChange: (value, details) => this.change.emit({ value, details }),
     })
   }

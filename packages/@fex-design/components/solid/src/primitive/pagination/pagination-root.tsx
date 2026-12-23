@@ -24,8 +24,8 @@ export function PaginationRoot(props: PaginationRootProps) {
     'defaultPageSize',
     'siblingCount',
     'boundaryCount',
+    'showEllipsis',
     'disabled',
-    'labels',
     'onChange',
     'class',
     'size',
@@ -39,8 +39,8 @@ export function PaginationRoot(props: PaginationRootProps) {
     defaultPageSize: local.defaultPageSize,
     siblingCount: local.siblingCount,
     boundaryCount: local.boundaryCount,
+    showEllipsis: local.showEllipsis,
     disabled: local.disabled,
-    labels: local.labels,
     onChange: local.onChange,
   }))
   return (

@@ -10,7 +10,8 @@
     "vue": "@fex-design/vue/ui/pagination",
     "solid": "@fex-design/solid/ui/pagination",
     "svelte": "@fex-design/svelte/ui/pagination",
-    "angular": "@fex-design/angular/ui/pagination"
+    "angular": "@fex-design/angular/ui/pagination",
+    "lit": "@fex-design/lit/ui/pagination"
   },
   "props": [
     {
@@ -54,6 +55,12 @@
       "default": 1
     },
     {
+      "name": "showEllipsis",
+      "type": "boolean",
+      "description": "是否显示省略号与首尾页码。为 false 时只输出当前页附近的连续页码，优先级高于页码范围计算。",
+      "default": true
+    },
+    {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "description": "统一控制分页按钮、条数选择和跳页输入的尺寸。",
@@ -86,7 +93,12 @@
       "name": "pageSizeOptions",
       "type": "readonly number[]",
       "description": "可选的每页条数，自动包含当前值。",
-      "default": [10, 20, 50, 100]
+      "default": [
+        10,
+        20,
+        50,
+        100
+      ]
     },
     {
       "name": "showQuickJumper",
@@ -187,6 +199,12 @@
           "default": 1
         },
         {
+          "name": "showEllipsis",
+          "type": "boolean",
+          "description": "是否显示省略号与首尾页码。为 false 时只输出当前页附近的连续页码，优先级高于页码范围计算。",
+          "default": true
+        },
+        {
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "description": "统一控制分页按钮、条数选择和跳页输入的尺寸。",
@@ -219,7 +237,12 @@
           "name": "pageSizeOptions",
           "type": "readonly number[]",
           "description": "可选的每页条数，自动包含当前值。",
-          "default": [10, 20, 50, 100]
+          "default": [
+            10,
+            20,
+            50,
+            100
+          ]
         },
         {
           "name": "showQuickJumper",
@@ -406,6 +429,12 @@
           "default": 1
         },
         {
+          "name": "showEllipsis",
+          "type": "boolean",
+          "description": "是否显示省略号与首尾页码。为 false 时只输出当前页附近的连续页码，优先级高于页码范围计算。",
+          "default": true
+        },
+        {
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "description": "统一控制分页按钮、条数选择和跳页输入的尺寸。",
@@ -438,7 +467,12 @@
           "name": "pageSizeOptions",
           "type": "readonly number[]",
           "description": "可选的每页条数，自动包含当前值。",
-          "default": [10, 20, 50, 100]
+          "default": [
+            10,
+            20,
+            50,
+            100
+          ]
         },
         {
           "name": "showQuickJumper",
@@ -683,6 +717,18 @@
       "id": "semantic-styles",
       "title": "结构化样式",
       "description": "使用 classNames 和 styles 定制各个部件。"
+    },
+    {
+      "id": "hide-ellipsis",
+      "title": "隐藏省略号",
+      "description": "关闭省略号与首尾页码，只显示当前页附近的连续页码。",
+      "height": 240
+    },
+    {
+      "id": "jump-pages",
+      "title": "省略号跳页",
+      "description": "悬停省略号变为双箭头，点击向前或向后跳转五页。",
+      "height": 240
     }
   ],
   "cssVariables": [

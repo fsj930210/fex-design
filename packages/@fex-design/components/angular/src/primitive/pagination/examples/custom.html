@@ -1,5 +1,5 @@
 <div class="grid w-full gap-space-lg">
-  <nav paginationRoot [total]="200" [labels]="labels" [defaultPage]="8">
+  <nav paginationRoot [total]="200" [defaultPage]="8">
     <ng-template #content let-view0>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view0.range[0] }}–{{ view0.range[1] }} / {{ view0.total }}</span

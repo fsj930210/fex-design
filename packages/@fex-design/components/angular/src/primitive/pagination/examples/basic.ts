@@ -6,7 +6,6 @@ import {
   PaginationNavigationButton,
   PaginationEllipsis,
 } from '@fex-design/angular/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 @Component({
   selector: 'pagination-basic-example',
   standalone: true,
@@ -20,6 +19,4 @@ import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './basic.html',
 })
-export class PaginationBasicExample {
-  readonly labels = paginationDemoLabels
-}
+export class PaginationBasicExample {}

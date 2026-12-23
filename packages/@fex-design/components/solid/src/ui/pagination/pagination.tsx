@@ -120,6 +120,7 @@ export function Pagination(props: PaginationProps) {
                         <PaginationEllipsis
                           class={local.classNames?.ellipsis}
                           style={local.styles?.ellipsis}
+                          direction={item.type === 'ellipsis' ? item.direction : undefined}
                         >
                           {local.ellipsis}
                         </PaginationEllipsis>

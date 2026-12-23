@@ -8,10 +8,7 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/angular/primitive/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -34,7 +31,6 @@ import { cn } from '@fex-design/utils'
   templateUrl: './semantic-styles.html',
 })
 export class PaginationSemanticStylesExample {
-  readonly labels = paginationDemoLabels
   readonly classNames = paginationDemoClassNames
   readonly styles = {
     root: 'background-color:#faf5ff',

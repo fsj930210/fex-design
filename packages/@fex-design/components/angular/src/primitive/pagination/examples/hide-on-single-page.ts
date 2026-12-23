@@ -8,7 +8,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/angular/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -33,7 +32,6 @@ import { Button } from '@fex-design/angular/ui/button'
   templateUrl: './hide-on-single-page.html',
 })
 export class PaginationHideOnSinglePageExample {
-  readonly labels = paginationDemoLabels
   readonly totalClass = paginationTotalClassName
   readonly jumperClass = paginationJumperGroupClassName
   readonly hiddenClass = paginationHideOnSinglePageClassName

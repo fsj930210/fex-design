@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { usePagination } from '@fex-design/vue/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
+import { usePagination } from '@fex-design/vue/ui/pagination'
 defineOptions({ name: 'PaginationUsePaginationExample' })
 const pageSizeOptions = [10, 20, 50, 100]
 const jump = ref('')
 const { controller, snapshot } = usePagination({
   total: 200,
   defaultPage: 3,
-  labels: paginationDemoLabels,
 })
 function submitJump() {
   const page = Number(jump.value)

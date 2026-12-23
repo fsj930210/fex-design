@@ -75,7 +75,6 @@
     siblingCount,
     boundaryCount,
     disabled,
-    labels,
     size,
     onchange,
     showTotal = false,
@@ -112,7 +111,6 @@
   {siblingCount}
   {boundaryCount}
   {disabled}
-  {labels}
   {size}
   {onchange}
   class={cn(
@@ -158,6 +156,7 @@
             </PaginationPageButton>{:else}<PaginationEllipsis
               class={classNames?.ellipsis}
               style={styles?.ellipsis}
+              direction={item.type === "ellipsis" ? item.direction : undefined}
               children={ellipsis}
             />{/if}
         {/each}{/if}

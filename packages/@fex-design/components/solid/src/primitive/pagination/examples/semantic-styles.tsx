@@ -7,10 +7,7 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/solid/primitive/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -78,13 +75,7 @@ export function PaginationSemanticStylesExample() {
     <div class="grid w-full gap-space-lg">
       <For each={[false, true]}>
         {(simple) => (
-          <PaginationRoot
-            total={200}
-            defaultPage={8}
-            labels={paginationDemoLabels}
-            class={classNames.root}
-            style={styles.root}
-          >
+          <PaginationRoot total={200} defaultPage={8} class={classNames.root} style={styles.root}>
             {(snapshot) => (
               <>
                 <span

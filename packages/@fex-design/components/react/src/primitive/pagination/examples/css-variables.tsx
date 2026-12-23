@@ -7,7 +7,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/react/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -19,7 +18,6 @@ export default function PaginationCssVariablesExample() {
     <div className="grid w-full gap-space-lg">
       <PaginationRoot
         total={200}
-        labels={paginationDemoLabels}
         defaultPage={8}
         className={cn(
           '[--pagination-control-height:38px] [--pagination-font-size:14px] [--pagination-gap:12px] [--pagination-item-gap:6px] [--pagination-radius:12px] [--pagination-color:#5b21b6] [--pagination-active-background:#ede9fe] [--pagination-active-color:#6d28d9] [--pagination-active-border-color:#8b5cf6] [--pagination-hover-background:#f5f3ff]',

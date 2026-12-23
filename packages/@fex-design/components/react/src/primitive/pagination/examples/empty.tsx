@@ -7,7 +7,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/react/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -17,7 +16,7 @@ import {
 export default function PaginationEmptyExample() {
   return (
     <div className="grid w-full gap-space-lg">
-      <PaginationRoot total={0} labels={paginationDemoLabels} defaultPage={1}>
+      <PaginationRoot total={0} defaultPage={1}>
         {(snapshot) => (
           <>
             <span data-slot="pagination-total" className={paginationTotalClassName}>
@@ -43,7 +42,7 @@ export default function PaginationEmptyExample() {
           </>
         )}
       </PaginationRoot>
-      <PaginationRoot total={0} labels={paginationDemoLabels} defaultPage={1}>
+      <PaginationRoot total={0} defaultPage={1}>
         {(snapshot) => (
           <>
             <span data-slot="pagination-total" className={paginationTotalClassName}>

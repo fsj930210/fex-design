@@ -9,3 +9,4 @@ export type {
   PaginationChangeDetails,
   PaginationLabels,
 } from '@fex-design/core/pagination/types'
+export { usePagination } from '@fex-design/angular/primitive/pagination'

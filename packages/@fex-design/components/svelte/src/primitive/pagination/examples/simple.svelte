@@ -6,7 +6,6 @@
     PaginationPageSizeSelect,
     PaginationQuickJumper,
   } from "@fex-design/svelte/primitive/pagination";
-  import { paginationDemoLabels } from "@fex-design/docs-shared/pagination-demo";
   import {
     paginationTotalClassName,
     paginationSimpleClassName,
@@ -15,7 +14,7 @@
 </script>
 
 <div class="grid w-full gap-space-lg">
-  <PaginationRoot total={200} labels={paginationDemoLabels} defaultPage={8}>
+  <PaginationRoot total={200} defaultPage={8}>
     {#snippet children(snapshot)}
       <span data-slot="pagination-total" class={paginationTotalClassName}
         >{snapshot.labels.total(snapshot.total)}</span

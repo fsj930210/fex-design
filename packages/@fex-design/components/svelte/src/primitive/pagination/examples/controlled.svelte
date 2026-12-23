@@ -11,7 +11,6 @@
     type PaginationChangeDetails,
   } from "@fex-design/svelte/primitive/pagination";
   import {
-    paginationDemoLabels,
     paginationDemoInitialChange,
     formatPaginationDemoChange,
   } from "@fex-design/docs-shared/pagination-demo";
@@ -50,7 +49,6 @@
   <p aria-live="polite" class="text-sm text-muted-foreground">{lastChange}</p>
   <PaginationRoot
     {total}
-    labels={paginationDemoLabels}
     page={value.page}
     pageSize={value.pageSize}
     onchange={change}

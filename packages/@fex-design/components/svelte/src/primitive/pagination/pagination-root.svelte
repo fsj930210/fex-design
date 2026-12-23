@@ -27,8 +27,8 @@
     defaultPageSize,
     siblingCount,
     boundaryCount,
+    showEllipsis,
     disabled,
-    labels,
     size = "md",
     onchange,
     children,
@@ -43,8 +43,8 @@
     defaultPageSize,
     siblingCount,
     boundaryCount,
+    showEllipsis,
     disabled,
-    labels,
     onChange: (value, details) => {
       if (page !== undefined) page = value.page;
       if (pageSize !== undefined) pageSize = value.pageSize;

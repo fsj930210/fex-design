@@ -8,7 +8,6 @@
     PaginationPageSizeSelect,
     PaginationQuickJumper,
   } from "@fex-design/svelte/primitive/pagination";
-  import { paginationDemoLabels } from "@fex-design/docs-shared/pagination-demo";
   import {
     paginationTotalClassName,
     paginationJumperGroupClassName,
@@ -18,7 +17,6 @@
 <div class="grid w-full gap-space-lg">
   <PaginationRoot
     total={200}
-    labels={paginationDemoLabels}
     defaultPage={8}
     size="sm"
   >
@@ -44,7 +42,6 @@
   </PaginationRoot>
   <PaginationRoot
     total={200}
-    labels={paginationDemoLabels}
     defaultPage={8}
     size="md"
   >
@@ -70,7 +67,6 @@
   </PaginationRoot>
   <PaginationRoot
     total={200}
-    labels={paginationDemoLabels}
     defaultPage={8}
     size="lg"
   >

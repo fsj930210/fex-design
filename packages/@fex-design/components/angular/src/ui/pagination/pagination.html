@@ -51,11 +51,20 @@
     } @else { {{ item.page }} }
   </button>
   } @else { @if (ellipsisTemplate(); as custom) {
-  <span paginationEllipsis [class]="partClass('ellipsis')" [style]="partStyle('ellipsis')"
+  <button
+    paginationEllipsis
+    [direction]="item.type === 'ellipsis' ? item.direction : undefined"
+    [class]="partClass('ellipsis')"
+    [style]="partStyle('ellipsis')"
     ><ng-container [ngTemplateOutlet]="custom"
-  /></span>
+  /></button>
   } @else {
-  <span paginationEllipsis [class]="partClass('ellipsis')" [style]="partStyle('ellipsis')"></span> }
+  <button
+    paginationEllipsis
+    [direction]="item.type === 'ellipsis' ? item.direction : undefined"
+    [class]="partClass('ellipsis')"
+    [style]="partStyle('ellipsis')"
+  ></button> }
   } } } @if (nextTemplate(); as custom) {
   <button
     paginationNavigationButton

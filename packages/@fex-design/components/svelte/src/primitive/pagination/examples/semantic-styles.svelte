@@ -9,7 +9,6 @@
     PaginationQuickJumper,
   } from "@fex-design/svelte/primitive/pagination";
   import {
-    paginationDemoLabels,
     paginationDemoClassNames,
   } from "@fex-design/docs-shared/pagination-demo";
   import {
@@ -56,7 +55,6 @@
   {#each [false, true] as simple (simple)}<PaginationRoot
       total={200}
       defaultPage={8}
-      labels={paginationDemoLabels}
       class={classNames.root}
       style={styles.root}
       >{#snippet children(snapshot)}<span

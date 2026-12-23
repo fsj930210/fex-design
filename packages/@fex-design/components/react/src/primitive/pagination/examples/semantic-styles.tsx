@@ -7,10 +7,7 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/react/primitive/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -80,7 +77,6 @@ export function PaginationSemanticStylesExample() {
           <PaginationRoot
             total={200}
             defaultPage={8}
-            labels={paginationDemoLabels}
             className={classNames.root}
             style={styles.root}
           >

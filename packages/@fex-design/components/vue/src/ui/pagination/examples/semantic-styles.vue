@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import { Pagination, type PaginationStyles } from '@fex-design/vue/ui/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 const styles: PaginationStyles<CSSProperties> = {
   root: {
     backgroundColor: '#faf5ff',
@@ -85,7 +82,6 @@ const styles: PaginationStyles<CSSProperties> = {
       }"
       :total="200"
       :default-page="8"
-      :labels="paginationDemoLabels"
       show-total
       show-size-changer
       show-quick-jumper
@@ -137,7 +133,6 @@ const styles: PaginationStyles<CSSProperties> = {
       }"
       :total="200"
       :default-page="8"
-      :labels="paginationDemoLabels"
       show-total
       show-size-changer
       show-quick-jumper

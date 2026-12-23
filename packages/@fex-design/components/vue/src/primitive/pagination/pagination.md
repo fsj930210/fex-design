@@ -19,7 +19,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/vue/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -27,12 +26,7 @@ import {
 </script>
 <template>
   <div class="grid w-full gap-space-lg">
-    <PaginationRoot
-      :total="200"
-      :labels="paginationDemoLabels"
-      :default-page="8"
-      v-slot="{ snapshot }"
-    >
+    <PaginationRoot :total="200" :default-page="8" v-slot="{ snapshot }">
       <span data-slot="pagination-total" :class="paginationTotalClassName">{{
         snapshot.labels.total(snapshot.total)
       }}</span>
@@ -56,20 +50,21 @@ import {
 
 ## Props
 
-| Name                                                                  | Type                      | Default        | Required | Description                                                        |
-| --------------------------------------------------------------------- | ------------------------- | -------------- | -------- | ------------------------------------------------------------------ |
-| total                                                                 | number                    | 0              | No       | Total record count.                                                |
-| page / defaultPage                                                    | number                    | 1              | No       | Controlled current page / initial uncontrolled page.               |
-| pageSize / defaultPageSize                                            | number                    | 10             | No       | Controlled page size / initial uncontrolled size.                  |
-| siblingCount / boundaryCount                                          | number                    | 1              | No       | Pages retained beside the current page / at each boundary.         |
-| size                                                                  | sm / md / lg              | md             | No       | Size for buttons, the select and the number input.                 |
-| disabled                                                              | boolean                   | false          | No       | Disable pagination changes.                                        |
-| labels                                                                | Partial<PaginationLabels> | English labels | No       | Navigation labels, total text, page size options and jump affixes. |
-| PaginationPageButton.page                                             | number                    | —              | Yes      | Required target page; invalid targets are disabled.                |
-| PaginationNavigationButton.direction                                  | prev / next               | —              | Yes      | Required adjacent page direction.                                  |
-| PaginationPageSizeSelect.options                                      | readonly number[]         | [10,20,50,100] | No       | Available page sizes.                                              |
-| PageButton / NavigationButton / PageSizeSelect / QuickJumper.disabled | boolean                   | false          | No       | Disable the individual part.                                       |
-| PageSizeSelect / QuickJumper.inputProps                               | native input attributes   | undefined      | No       | Attributes and events of the inner input.                          |
+| Name                                                                  | Type                    | Default        | Required | Description                                                |
+| --------------------------------------------------------------------- | ----------------------- | -------------- | -------- | ---------------------------------------------------------- |
+| total                                                                 | number                  | 0              | No       | Total record count.                                        |
+| page / defaultPage                                                    | number                  | 1              | No       | Controlled current page / initial uncontrolled page.       |
+| pageSize / defaultPageSize                                            | number                  | 10             | No       | Controlled page size / initial uncontrolled size.          |
+| siblingCount / boundaryCount                                          | number                  | 1              | No       | Pages retained beside the current page / at each boundary. |
+| showEllipsis | boolean | true | No | Show ellipsis and boundary pages; when false only a continuous window near the current page is rendered. |
+| PaginationEllipsis.direction | prev / next | — | No | When set, renders a jump button that hover-shows double arrows and moves five pages; otherwise a static ellipsis. |
+| size                                                                  | sm / md / lg            | md             | No       | Size for buttons, the select and the number input.         |
+| disabled                                                              | boolean                 | false          | No       | Disable pagination changes.                                |
+| PaginationPageButton.page                                             | number                  | —              | Yes      | Required target page; invalid targets are disabled.        |
+| PaginationNavigationButton.direction                                  | prev / next             | —              | Yes      | Required adjacent page direction.                          |
+| PaginationPageSizeSelect.options                                      | readonly number[]       | [10,20,50,100] | No       | Available page sizes.                                      |
+| PageButton / NavigationButton / PageSizeSelect / QuickJumper.disabled | boolean                 | false          | No       | Disable the individual part.                               |
+| PageSizeSelect / QuickJumper.inputProps                               | native input attributes | undefined      | No       | Attributes and events of the inner input.                  |
 
 ## Events and controlled state
 

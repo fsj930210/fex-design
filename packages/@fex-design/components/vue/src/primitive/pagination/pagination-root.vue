@@ -13,9 +13,12 @@ import { usePagination } from './use-pagination'
 import { paginationContextKey } from './context'
 
 defineOptions({ name: 'PaginationRoot', inheritAttrs: false })
-const props = defineProps<
-  Omit<PaginationOptions, 'onChange'> & { class?: string; size?: PaginationSize }
->()
+// SFC 对 boolean prop 会把「未传」编译成 false；showEllipsis 的 core 默认是 true，
+// 必须显式保留 undefined，否则所有未传该 prop 的示例都会退化成连续页码窗口。
+const props = withDefaults(
+  defineProps<Omit<PaginationOptions, 'onChange'> & { class?: string; size?: PaginationSize }>(),
+  { showEllipsis: undefined },
+)
 const emit = defineEmits<{
   'update:page': [page: number]
   'update:pageSize': [pageSize: number]

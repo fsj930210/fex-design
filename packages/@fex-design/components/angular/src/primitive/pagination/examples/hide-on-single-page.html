@@ -3,13 +3,7 @@
     <button button (click)="total.set(total() === 5 ? 200 : 5)">切换总数 5 / 200</button
     ><span>总条数：{{ total() }}</span>
   </div>
-  <nav
-    paginationRoot
-    [total]="total()"
-    [labels]="labels"
-    [defaultPage]="8"
-    [class]="cn(hiddenClass)"
-  >
+  <nav paginationRoot [total]="total()" [defaultPage]="8" [class]="cn(hiddenClass)">
     <ng-template #content let-view0>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view0.labels.total(view0.total) }}</span

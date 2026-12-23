@@ -1,1 +1,12 @@
-<ng-content><svg moreIcon class="size-4"></svg></ng-content>
+@if (interactive()) {
+  <span [class]="moreClassName"><ng-content><svg moreIcon class="size-4"></svg></ng-content></span>
+  <span [class]="jumpIconClassName">
+    @if (direction() === 'prev') {
+      <svg chevronsLeftIcon></svg>
+    } @else {
+      <svg chevronsRightIcon></svg>
+    }
+  </span>
+} @else {
+  <ng-content><svg moreIcon class="size-4"></svg></ng-content>
+}

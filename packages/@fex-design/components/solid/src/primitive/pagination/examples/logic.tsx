@@ -1,14 +1,11 @@
 import { createSignal } from 'solid-js'
 import { usePagination } from '@fex-design/solid/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
-
 const pageSizeOptions = [10, 20, 50, 100]
 
 export default function PaginationUsePaginationExample() {
   const { controller, snapshot } = usePagination({
     total: 200,
     defaultPage: 3,
-    labels: paginationDemoLabels,
   })
   const [jump, setJump] = createSignal('')
   const submitJump = () => {

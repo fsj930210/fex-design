@@ -1,6 +1,4 @@
 import { Pagination } from '@fex-design/solid/ui/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
-
 export default function PaginationCssVariablesExample() {
   return (
     <div class="grid w-full gap-space-lg">
@@ -24,7 +22,6 @@ export default function PaginationCssVariablesExample() {
           decrementProps: { class: 'text-purple-700' },
         }}
         total={200}
-        labels={paginationDemoLabels}
         defaultPage={8}
         showTotal
         showSizeChanger

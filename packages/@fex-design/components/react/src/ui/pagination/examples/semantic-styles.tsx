@@ -1,9 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Pagination, type PaginationStyles } from '@fex-design/react/ui/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 const styles: PaginationStyles<CSSProperties> = {
   root: {
     backgroundColor: '#faf5ff',
@@ -84,7 +81,6 @@ export default function PaginationSemanticStylesExample() {
         }}
         total={200}
         defaultPage={8}
-        labels={paginationDemoLabels}
         showTotal
         showSizeChanger
         showQuickJumper
@@ -136,7 +132,6 @@ export default function PaginationSemanticStylesExample() {
         }}
         total={200}
         defaultPage={8}
-        labels={paginationDemoLabels}
         showTotal
         showSizeChanger
         showQuickJumper

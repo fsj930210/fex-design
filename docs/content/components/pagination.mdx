@@ -49,6 +49,10 @@ PaginationRoot
 
 页码从 1 开始。修改每页条数会回到第一页，产生一次携带 page 和 pageSize 的变更。快捷跳页按 Enter 确认；数据请求由调用方在变更事件中处理。
 
+## 省略号与连续页码
+
+默认在首尾和当前页之间用省略号连接，悬停省略号会显示双箭头，点击向前或向后跳转五页。省略号由 `siblingCount` 与 `boundaryCount` 决定出现时机；`showEllipsis` 为 `false` 时优先级更高，会跳过省略号与首尾页码，只输出当前页附近 `siblingCount` 个连续页码，用户只能通过前后翻页或点击窗口内页码移动。
+
 ## 结构化样式
 
 UI 使用 `classNames` 与 `styles` 定制 `root`、`total`、`content`、`pageButton`、`navigationButton`、`ellipsis`、`simple`、`pageSizeSelect`、`jumper` 和 `quickJumper`。`styles` 的值使用当前框架的原生样式类型，原生 `class/style` 后合并。

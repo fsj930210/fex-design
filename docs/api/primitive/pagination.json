@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/pagination",
     "solid": "@fex-design/solid/primitive/pagination",
     "svelte": "@fex-design/svelte/primitive/pagination",
-    "angular": "@fex-design/angular/primitive/pagination"
+    "angular": "@fex-design/angular/primitive/pagination",
+    "lit": "@fex-design/lit/primitive/pagination"
   },
   "props": [],
   "events": [],
@@ -59,6 +60,12 @@
           "type": "number",
           "description": "首尾各保留的页码数量。",
           "default": 1
+        },
+        {
+          "name": "showEllipsis",
+          "type": "boolean",
+          "description": "是否显示省略号与首尾页码。为 false 时只输出当前页附近的连续页码，优先级高于页码范围计算。",
+          "default": true
         },
         {
           "name": "size",
@@ -304,8 +311,14 @@
     {
       "name": "PaginationEllipsis",
       "nativeElement": "span",
-      "description": "表示被省略的页码。",
-      "props": [],
+      "description": "表示被省略的页码。传入 direction 时可在悬停时变为双箭头，点击跳转五页。",
+      "props": [
+        {
+          "name": "direction",
+          "type": "'prev' | 'next'",
+          "description": "跳页方向。提供时渲染为可点击按钮，悬停显示双箭头并跳转到前后五页；不提供时为静态省略号。"
+        }
+      ],
       "events": [],
       "slots": [],
       "demos": [],
@@ -329,7 +342,12 @@
           "name": "options",
           "type": "readonly number[]",
           "description": "每页条数选项。",
-          "default": [10, 20, 50, 100]
+          "default": [
+            10,
+            20,
+            50,
+            100
+          ]
         },
         {
           "name": "disabled",
@@ -505,6 +523,18 @@
       "title": "结构化样式",
       "description": "按部件归属设置 class/style，组合部件通过直接子组件 API 定制。",
       "height": 440
+    },
+    {
+      "id": "hide-ellipsis",
+      "title": "隐藏省略号",
+      "description": "关闭省略号与首尾页码，只显示当前页附近的连续页码。",
+      "height": 240
+    },
+    {
+      "id": "jump-pages",
+      "title": "省略号跳页",
+      "description": "悬停省略号变为双箭头，点击向前或向后跳转五页。",
+      "height": 240
     }
   ],
   "cssVariables": [

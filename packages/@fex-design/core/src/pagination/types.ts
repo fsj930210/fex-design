@@ -18,7 +18,7 @@ export type PaginationStyles<TStyle> = Partial<Record<PaginationPart, TStyle>>
 export type PaginationChangeReason = 'page' | 'page-size' | 'prev' | 'next' | 'jump'
 export type PaginationItem =
   | { type: 'page'; key: string; page: number }
-  | { type: 'ellipsis'; key: 'ellipsis-start' | 'ellipsis-end' }
+  | { type: 'ellipsis'; key: 'ellipsis-start' | 'ellipsis-end'; direction: 'prev' | 'next' }
 
 export interface PaginationValue {
   page: number
@@ -41,6 +41,8 @@ export interface PaginationLabels {
   total: (total: number) => string
   jumpPrefix: string
   jumpSuffix: string
+  jumpPrev: string
+  jumpNext: string
 }
 
 export interface PaginationOptions {
@@ -51,8 +53,8 @@ export interface PaginationOptions {
   defaultPageSize?: number | undefined
   siblingCount?: number | undefined
   boundaryCount?: number | undefined
+  showEllipsis?: boolean | undefined
   disabled?: boolean | undefined
-  labels?: Partial<PaginationLabels> | undefined
   onChange?: ((value: PaginationValue, details: PaginationChangeDetails) => void) | undefined
 }
 
@@ -73,4 +75,5 @@ export interface PaginationController extends SnapshotStore<PaginationSnapshot> 
   setPageSize: (pageSize: number) => void
   previousPage: () => void
   nextPage: () => void
+  jumpPages: (direction: 'prev' | 'next') => void
 }

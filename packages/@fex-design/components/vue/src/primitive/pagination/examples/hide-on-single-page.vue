@@ -9,7 +9,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/vue/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -27,7 +26,6 @@ const total = ref(5)
     </div>
     <PaginationRoot
       :total="total"
-      :labels="paginationDemoLabels"
       :default-page="8"
       :class="cn(paginationHideOnSinglePageClassName)"
       v-slot="{ snapshot }"

@@ -8,7 +8,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/angular/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -30,7 +29,6 @@ import { cn } from '@fex-design/utils'
   templateUrl: './layout.html',
 })
 export class PaginationLayoutExample {
-  readonly labels = paginationDemoLabels
   readonly totalClass = paginationTotalClassName
   readonly jumperClass = paginationJumperGroupClassName
   readonly cn = cn

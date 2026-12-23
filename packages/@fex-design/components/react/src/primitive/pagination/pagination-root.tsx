@@ -23,8 +23,8 @@ export function PaginationRoot({
   defaultPageSize,
   siblingCount,
   boundaryCount,
+  showEllipsis,
   disabled,
-  labels,
   onChange,
   size = 'md',
   className,
@@ -39,8 +39,8 @@ export function PaginationRoot({
     defaultPageSize,
     siblingCount,
     boundaryCount,
+    showEllipsis,
     disabled,
-    labels,
     onChange,
   })
   return (

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Pagination } from "@fex-design/svelte/ui/pagination";
-  import { paginationDemoLabels } from "@fex-design/docs-shared/pagination-demo";
   import { Button } from "@fex-design/svelte/ui/button";
   let total = $state(5);
 </script>
@@ -13,7 +12,6 @@
   </div>
   <Pagination
     {total}
-    labels={paginationDemoLabels}
     defaultPage={8}
     showTotal
     showSizeChanger

@@ -8,7 +8,6 @@
     PaginationPageSizeSelect,
     PaginationQuickJumper,
   } from "@fex-design/svelte/primitive/pagination";
-  import { paginationDemoLabels } from "@fex-design/docs-shared/pagination-demo";
   import {
     paginationTotalClassName,
     paginationJumperGroupClassName,
@@ -27,7 +26,6 @@
   </div>
   <PaginationRoot
     {total}
-    labels={paginationDemoLabels}
     defaultPage={8}
     class={cn(paginationHideOnSinglePageClassName)}
   >

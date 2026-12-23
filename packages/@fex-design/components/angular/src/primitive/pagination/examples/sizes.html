@@ -1,5 +1,5 @@
 <div class="grid w-full gap-space-lg">
-  <nav paginationRoot [total]="200" [labels]="labels" [defaultPage]="8" size="sm">
+  <nav paginationRoot [total]="200" [defaultPage]="8" size="sm">
     <ng-template #content let-view0>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view0.labels.total(view0.total) }}</span
@@ -19,7 +19,7 @@
       </div>
     </ng-template>
   </nav>
-  <nav paginationRoot [total]="200" [labels]="labels" [defaultPage]="8" size="md">
+  <nav paginationRoot [total]="200" [defaultPage]="8" size="md">
     <ng-template #content let-view1>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view1.labels.total(view1.total) }}</span
@@ -39,7 +39,7 @@
       </div>
     </ng-template>
   </nav>
-  <nav paginationRoot [total]="200" [labels]="labels" [defaultPage]="8" size="lg">
+  <nav paginationRoot [total]="200" [defaultPage]="8" size="lg">
     <ng-template #content let-view2>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view2.labels.total(view2.total) }}</span

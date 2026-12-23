@@ -1,0 +1,13 @@
+<div class="grid w-full gap-space-lg">
+  <nav paginationRoot [total]="500" [defaultPage]="10">
+    <ng-template #content let-view0>
+      <div paginationContent>
+        <button paginationNavigationButton direction="prev"></button>
+        @for (item of view0.pages; track item.key) { @if (item.type === 'page') {
+        <button paginationPageButton [page]="item.page"></button> } @else {
+        <button paginationEllipsis [direction]="item.direction"></button> } }
+        <button paginationNavigationButton direction="next"></button>
+      </div>
+    </ng-template>
+  </nav>
+</div>

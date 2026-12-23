@@ -10,19 +10,10 @@
 
 ```tsx
 import { Pagination } from '@fex-design/solid/ui/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
-
 export default function PaginationFullExample() {
   return (
     <div class="grid w-full gap-space-lg">
-      <Pagination
-        total={200}
-        labels={paginationDemoLabels}
-        defaultPage={8}
-        showTotal
-        showSizeChanger
-        showQuickJumper
-      />
+      <Pagination total={200} defaultPage={8} showTotal showSizeChanger showQuickJumper />
     </div>
   )
 }
@@ -36,9 +27,9 @@ export default function PaginationFullExample() {
 | page / defaultPage                     | number                                        | 1              | 否   | 受控页码 / 非受控初始页。                            |
 | pageSize / defaultPageSize             | number                                        | 10             | 否   | 受控每页条数 / 非受控初始条数。                      |
 | siblingCount / boundaryCount           | number                                        | 1              | 否   | 当前页两侧 / 首尾保留的页码数量。                    |
+| showEllipsis | boolean | true | 否 | 是否显示省略号与首尾页码；为 false 时只渲染当前页附近的连续页码，优先级高于页码范围计算。 |
 | size                                   | sm / md / lg                                  | md             | 否   | 统一按钮、选择器和数字输入尺寸。                     |
 | disabled                               | boolean                                       | false          | 否   | 禁止分页修改。                                       |
-| labels                                 | Partial<PaginationLabels>                     | 英文文案       | 否   | 导航、总数、条数选项和跳页前后缀文案。               |
 | showTotal                              | boolean / 内容函数                            | false          | 否   | 显示总数；React/Solid 可直接传入 snapshot 内容函数。 |
 | showSizeChanger                        | boolean                                       | false          | 否   | 显示每页条数选择。                                   |
 | pageSizeOptions                        | readonly number[]                             | [10,20,50,100] | 否   | 条数选项，自动包含当前值。                           |

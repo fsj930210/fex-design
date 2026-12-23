@@ -11,7 +11,6 @@ import {
   type PaginationChangeDetails,
 } from '@fex-design/angular/primitive/pagination'
 import {
-  paginationDemoLabels,
   paginationDemoInitialChange,
   formatPaginationDemoChange,
 } from '@fex-design/docs-shared/pagination-demo'
@@ -37,7 +36,6 @@ import { Button } from '@fex-design/angular/ui/button'
   templateUrl: './controlled.html',
 })
 export class PaginationControlledExample {
-  readonly labels = paginationDemoLabels
   readonly totalClass = paginationTotalClassName
   readonly jumperClass = paginationJumperGroupClassName
   readonly total = signal(200)

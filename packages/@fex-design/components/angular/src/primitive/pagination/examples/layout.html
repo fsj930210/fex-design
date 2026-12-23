@@ -1,5 +1,5 @@
 <div class="grid w-full gap-space-lg">
-  <nav paginationRoot [total]="200" [labels]="labels" [defaultPage]="8" [class]="cn('w-full')">
+  <nav paginationRoot [total]="200" [defaultPage]="8" [class]="cn('w-full')">
     <ng-template #content let-view0>
       <span data-slot="pagination-total" [class]="totalClass"
         >{{ view0.labels.total(view0.total) }}</span
@@ -22,7 +22,6 @@
   <nav
     paginationRoot
     [total]="200"
-    [labels]="labels"
     [defaultPage]="8"
     [class]="cn('w-full [&>[data-slot=pagination-total]]:me-auto')"
   >

@@ -8,7 +8,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/solid/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -17,12 +16,7 @@ import {
 export default function PaginationPageSizeOptionsExample() {
   return (
     <div class="grid w-full gap-space-lg">
-      <PaginationRoot
-        total={200}
-        labels={paginationDemoLabels}
-        defaultPage={8}
-        defaultPageSize={15}
-      >
+      <PaginationRoot total={200} defaultPage={8} defaultPageSize={15}>
         {(snapshot) => (
           <>
             <span data-slot="pagination-total" class={paginationTotalClassName}>

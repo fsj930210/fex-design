@@ -8,7 +8,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/react/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -27,7 +26,6 @@ export default function PaginationHideOnSinglePageExample() {
       </div>
       <PaginationRoot
         total={total}
-        labels={paginationDemoLabels}
         defaultPage={8}
         className={cn(paginationHideOnSinglePageClassName)}
       >

@@ -11,34 +11,33 @@ Named imports: `Pagination` from `@fex-design/svelte/ui/pagination`.
 ```svelte
 <script lang="ts">
   import { Pagination } from '@fex-design/svelte/ui/pagination'
-  import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 </script>
 <div class="grid w-full gap-space-lg">
 
-  <Pagination total={200} labels={paginationDemoLabels} defaultPage={8} showTotal showSizeChanger showQuickJumper />
+  <Pagination total={200} defaultPage={8} showTotal showSizeChanger showQuickJumper />
 </div>
 ```
 
 ## Props
 
-| Name                                   | Type                       | Default        | Required | Description                                                        |
-| -------------------------------------- | -------------------------- | -------------- | -------- | ------------------------------------------------------------------ |
-| total                                  | number                     | 0              | No       | Total record count.                                                |
-| page / defaultPage                     | number                     | 1              | No       | Controlled current page / initial uncontrolled page.               |
-| pageSize / defaultPageSize             | number                     | 10             | No       | Controlled page size / initial uncontrolled size.                  |
-| siblingCount / boundaryCount           | number                     | 1              | No       | Pages retained beside the current page / at each boundary.         |
-| size                                   | sm / md / lg               | md             | No       | Size for buttons, the select and the number input.                 |
-| disabled                               | boolean                    | false          | No       | Disable pagination changes.                                        |
-| labels                                 | Partial<PaginationLabels>  | English labels | No       | Navigation labels, total text, page size options and jump affixes. |
-| showTotal                              | boolean / content function | false          | No       | Show the total; React/Solid also accept a snapshot renderer.       |
-| showSizeChanger                        | boolean                    | false          | No       | Show the page size selector.                                       |
-| pageSizeOptions                        | readonly number[]          | [10,20,50,100] | No       | Available page sizes; the current value is included.               |
-| showQuickJumper                        | boolean                    | false          | No       | Show the jump input and affixes.                                   |
-| simple                                 | boolean                    | false          | No       | Replace page buttons with current page / page count.               |
-| hideOnSinglePage                       | boolean                    | false          | No       | Hide pagination when the page count is 0 or 1.                     |
-| classNames                             | PaginationClassNames       | undefined      | No       | Classes for the named parts.                                       |
-| styles                                 | PaginationStyles<string>   | undefined      | No       | Native styles for the named parts.                                 |
-| pageSizeSelectProps / quickJumperProps | object                     | undefined      | No       | Host class/style, disabled and native inputProps.                  |
+| Name                                   | Type                       | Default        | Required | Description                                                  |
+| -------------------------------------- | -------------------------- | -------------- | -------- | ------------------------------------------------------------ |
+| total                                  | number                     | 0              | No       | Total record count.                                          |
+| page / defaultPage                     | number                     | 1              | No       | Controlled current page / initial uncontrolled page.         |
+| pageSize / defaultPageSize             | number                     | 10             | No       | Controlled page size / initial uncontrolled size.            |
+| siblingCount / boundaryCount           | number                     | 1              | No       | Pages retained beside the current page / at each boundary.   |
+| showEllipsis | boolean | true | No | Show ellipsis and boundary pages; when false only a continuous window of pages around the current page is rendered, taking priority over the page range. |
+| size                                   | sm / md / lg               | md             | No       | Size for buttons, the select and the number input.           |
+| disabled                               | boolean                    | false          | No       | Disable pagination changes.                                  |
+| showTotal                              | boolean / content function | false          | No       | Show the total; React/Solid also accept a snapshot renderer. |
+| showSizeChanger                        | boolean                    | false          | No       | Show the page size selector.                                 |
+| pageSizeOptions                        | readonly number[]          | [10,20,50,100] | No       | Available page sizes; the current value is included.         |
+| showQuickJumper                        | boolean                    | false          | No       | Show the jump input and affixes.                             |
+| simple                                 | boolean                    | false          | No       | Replace page buttons with current page / page count.         |
+| hideOnSinglePage                       | boolean                    | false          | No       | Hide pagination when the page count is 0 or 1.               |
+| classNames                             | PaginationClassNames       | undefined      | No       | Classes for the named parts.                                 |
+| styles                                 | PaginationStyles<string>   | undefined      | No       | Native styles for the named parts.                           |
+| pageSizeSelectProps / quickJumperProps | object                     | undefined      | No       | Host class/style, disabled and native inputProps.            |
 
 ## Events and controlled state
 

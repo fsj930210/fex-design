@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { Pagination } from '@fex-design/angular/ui/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 @Component({
   selector: 'pagination-page-size-options-example',
   standalone: true,
@@ -8,6 +7,4 @@ import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './page-size-options.html',
 })
-export class PaginationPageSizeOptionsExample {
-  readonly labels = paginationDemoLabels
-}
+export class PaginationPageSizeOptionsExample {}

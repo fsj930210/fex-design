@@ -8,7 +8,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/vue/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -17,13 +16,7 @@ import { cn } from '@fex-design/utils'
 </script>
 <template>
   <div class="grid w-full gap-space-lg">
-    <PaginationRoot
-      :total="200"
-      :labels="paginationDemoLabels"
-      :default-page="8"
-      :class="cn('w-full')"
-      v-slot="{ snapshot }"
-    >
+    <PaginationRoot :total="200" :default-page="8" :class="cn('w-full')" v-slot="{ snapshot }">
       <span data-slot="pagination-total" :class="paginationTotalClassName">{{
         snapshot.labels.total(snapshot.total)
       }}</span>
@@ -43,7 +36,6 @@ import { cn } from '@fex-design/utils'
     </PaginationRoot>
     <PaginationRoot
       :total="200"
-      :labels="paginationDemoLabels"
       :default-page="8"
       :class="cn('w-full [&>[data-slot=pagination-total]]:me-auto')"
       v-slot="{ snapshot }"

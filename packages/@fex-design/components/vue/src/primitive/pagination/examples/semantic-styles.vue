@@ -8,10 +8,7 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/vue/primitive/pagination'
-import {
-  paginationDemoLabels,
-  paginationDemoClassNames,
-} from '@fex-design/docs-shared/pagination-demo'
+import { paginationDemoClassNames } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationSimpleClassName,
@@ -81,7 +78,6 @@ const jumperProps = {
       :key="String(simple)"
       :total="200"
       :default-page="8"
-      :labels="paginationDemoLabels"
       :class="classNames.root"
       :style="styles.root"
       v-slot="{ snapshot }"

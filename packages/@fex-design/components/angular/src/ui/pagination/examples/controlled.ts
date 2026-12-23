@@ -5,7 +5,6 @@ import {
   type PaginationChangeDetails,
 } from '@fex-design/angular/ui/pagination'
 import {
-  paginationDemoLabels,
   paginationDemoInitialChange,
   formatPaginationDemoChange,
 } from '@fex-design/docs-shared/pagination-demo'
@@ -18,7 +17,6 @@ import { Button } from '@fex-design/angular/ui/button'
   templateUrl: './controlled.html',
 })
 export class PaginationControlledExample {
-  readonly labels = paginationDemoLabels
   readonly total = signal(200)
   readonly value = signal({ page: 3, pageSize: 10 })
   readonly lastChange = signal(paginationDemoInitialChange)

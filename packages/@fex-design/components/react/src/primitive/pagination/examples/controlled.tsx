@@ -11,7 +11,6 @@ import {
   type PaginationChangeDetails,
 } from '@fex-design/react/primitive/pagination'
 import {
-  paginationDemoLabels,
   paginationDemoInitialChange,
   formatPaginationDemoChange,
 } from '@fex-design/docs-shared/pagination-demo'
@@ -48,13 +47,7 @@ export default function PaginationControlledExample() {
       <p aria-live="polite" className="text-sm text-muted-foreground">
         {lastChange}
       </p>
-      <PaginationRoot
-        total={total}
-        labels={paginationDemoLabels}
-        page={value.page}
-        pageSize={value.pageSize}
-        onChange={change}
-      >
+      <PaginationRoot total={total} page={value.page} pageSize={value.pageSize} onChange={change}>
         {(snapshot) => (
           <>
             <span data-slot="pagination-total" className={paginationTotalClassName}>

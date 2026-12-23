@@ -1,21 +1,4 @@
-import type {
-  PaginationChangeDetails,
-  PaginationLabels,
-  PaginationValue,
-} from '@fex-design/core/pagination/types'
-
-export const paginationDemoLabels: Partial<PaginationLabels> = {
-  navigation: '分页',
-  previous: '上一页',
-  next: '下一页',
-  page: (page) => `第 ${page} 页`,
-  pageSize: '每页条数',
-  pageSizeOption: (size) => `${size} 条/页`,
-  quickJumper: '跳转页码',
-  total: (total) => `共 ${total} 条`,
-  jumpPrefix: '跳至',
-  jumpSuffix: '页',
-}
+import type { PaginationChangeDetails, PaginationValue } from '@fex-design/core/pagination/types'
 
 export const paginationDemoClassNames = {
   root: 'rounded-xl border border-violet-200 p-3',

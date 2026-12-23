@@ -61,6 +61,18 @@ export const paginationExamples = {
       description: '按部件归属设置 class/style，组合部件通过直接子组件 API 定制。',
       height: 440,
     },
+    {
+      id: 'hide-ellipsis',
+      title: '隐藏省略号',
+      description: '关闭省略号与首尾页码，只显示当前页附近的连续页码。',
+      height: 240,
+    },
+    {
+      id: 'jump-pages',
+      title: '省略号跳页',
+      description: '悬停省略号变为双箭头，点击向前或向后跳转五页。',
+      height: 240,
+    },
   ],
   ui: [
     { id: 'basic', title: '基本用法', description: '只显示页码和前后翻页。', height: 240 },
@@ -123,6 +135,18 @@ export const paginationExamples = {
       title: '结构化样式',
       description: '使用 classNames 和 styles 定制各个部件。',
       height: 340,
+    },
+    {
+      id: 'hide-ellipsis',
+      title: '隐藏省略号',
+      description: '关闭省略号与首尾页码，只显示当前页附近的连续页码。',
+      height: 240,
+    },
+    {
+      id: 'jump-pages',
+      title: '省略号跳页',
+      description: '悬停省略号变为双箭头，点击向前或向后跳转五页。',
+      height: 240,
     },
   ],
 } as const

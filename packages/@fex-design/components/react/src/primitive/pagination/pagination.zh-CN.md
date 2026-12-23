@@ -18,7 +18,6 @@ import {
   PaginationPageSizeSelect,
   PaginationQuickJumper,
 } from '@fex-design/react/primitive/pagination'
-import { paginationDemoLabels } from '@fex-design/docs-shared/pagination-demo'
 import {
   paginationTotalClassName,
   paginationJumperGroupClassName,
@@ -27,7 +26,7 @@ import {
 export default function PaginationFullExample() {
   return (
     <div className="grid w-full gap-space-lg">
-      <PaginationRoot total={200} labels={paginationDemoLabels} defaultPage={8}>
+      <PaginationRoot total={200} defaultPage={8}>
         {(snapshot) => (
           <>
             <span data-slot="pagination-total" className={paginationTotalClassName}>
@@ -60,20 +59,21 @@ export default function PaginationFullExample() {
 
 ## 参数
 
-| 参数名                                                                | 类型                      | 默认值         | 必填 | 说明                                   |
-| --------------------------------------------------------------------- | ------------------------- | -------------- | ---- | -------------------------------------- |
-| total                                                                 | number                    | 0              | 否   | 总记录数。                             |
-| page / defaultPage                                                    | number                    | 1              | 否   | 受控页码 / 非受控初始页。              |
-| pageSize / defaultPageSize                                            | number                    | 10             | 否   | 受控每页条数 / 非受控初始条数。        |
-| siblingCount / boundaryCount                                          | number                    | 1              | 否   | 当前页两侧 / 首尾保留的页码数量。      |
-| size                                                                  | sm / md / lg              | md             | 否   | 统一按钮、选择器和数字输入尺寸。       |
-| disabled                                                              | boolean                   | false          | 否   | 禁止分页修改。                         |
-| labels                                                                | Partial<PaginationLabels> | 英文文案       | 否   | 导航、总数、条数选项和跳页前后缀文案。 |
-| PaginationPageButton.page                                             | number                    | 无             | 是   | 必填目标页，无效目标禁用。             |
-| PaginationNavigationButton.direction                                  | prev / next               | 无             | 是   | 必填相邻页方向。                       |
-| PaginationPageSizeSelect.options                                      | readonly number[]         | [10,20,50,100] | 否   | 每页条数选项。                         |
-| PageButton / NavigationButton / PageSizeSelect / QuickJumper.disabled | boolean                   | false          | 否   | 禁用当前部件。                         |
-| PageSizeSelect / QuickJumper.inputProps                               | 原生输入属性              | undefined      | 否   | 内层输入的属性和事件。                 |
+| 参数名                                                                | 类型              | 默认值         | 必填 | 说明                              |
+| --------------------------------------------------------------------- | ----------------- | -------------- | ---- | --------------------------------- |
+| total                                                                 | number            | 0              | 否   | 总记录数。                        |
+| page / defaultPage                                                    | number            | 1              | 否   | 受控页码 / 非受控初始页。         |
+| pageSize / defaultPageSize                                            | number            | 10             | 否   | 受控每页条数 / 非受控初始条数。   |
+| siblingCount / boundaryCount                                          | number            | 1              | 否   | 当前页两侧 / 首尾保留的页码数量。 |
+| showEllipsis | boolean | true | 否 | 是否显示省略号与首尾页码；为 false 时只渲染当前页附近的连续页码。 |
+| PaginationEllipsis.direction | prev / next | — | 否 | 提供时渲染为跳页按钮，悬停显示双箭头并跳转五页；否则为静态省略号。 |
+| size                                                                  | sm / md / lg      | md             | 否   | 统一按钮、选择器和数字输入尺寸。  |
+| disabled                                                              | boolean           | false          | 否   | 禁止分页修改。                    |
+| PaginationPageButton.page                                             | number            | 无             | 是   | 必填目标页，无效目标禁用。        |
+| PaginationNavigationButton.direction                                  | prev / next       | 无             | 是   | 必填相邻页方向。                  |
+| PaginationPageSizeSelect.options                                      | readonly number[] | [10,20,50,100] | 否   | 每页条数选项。                    |
+| PageButton / NavigationButton / PageSizeSelect / QuickJumper.disabled | boolean           | false          | 否   | 禁用当前部件。                    |
+| PageSizeSelect / QuickJumper.inputProps                               | 原生输入属性      | undefined      | 否   | 内层输入的属性和事件。            |
 
 ## 事件与受控状态
 

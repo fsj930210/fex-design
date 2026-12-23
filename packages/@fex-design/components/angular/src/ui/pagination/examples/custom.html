@@ -1,13 +1,5 @@
 <div class="grid w-full gap-space-lg">
-  <nav
-    pagination
-    [total]="200"
-    [labels]="labels"
-    [defaultPage]="8"
-    showTotal
-    showSizeChanger
-    showQuickJumper
-  >
+  <nav pagination [total]="200" [defaultPage]="8" showTotal showSizeChanger showQuickJumper>
     <ng-template #total let-snapshot
       >{{ snapshot.range[0] }}–{{ snapshot.range[1] }} / {{ snapshot.total }}</ng-template
     >

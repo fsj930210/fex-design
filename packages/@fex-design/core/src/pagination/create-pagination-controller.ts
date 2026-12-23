@@ -1,5 +1,5 @@
 import { createStore } from '../store/create-store'
-import { getPaginationItems, paginationInteger } from './pagination-range'
+import { getPaginationItems, getPaginationJumpTarget, paginationInteger } from './pagination-range'
 import type {
   PaginationChangeReason,
   PaginationController,
@@ -10,16 +10,18 @@ import type {
 } from './types'
 
 const defaultLabels: PaginationLabels = {
-  navigation: 'Pagination',
-  previous: 'Previous page',
-  next: 'Next page',
-  page: (page) => `Go to page ${page}`,
-  pageSize: 'Rows per page',
-  pageSizeOption: (size) => `${size} / page`,
-  quickJumper: 'Go to page',
-  total: (total) => `Total ${total} items`,
-  jumpPrefix: 'Go to',
-  jumpSuffix: 'page',
+  navigation: '分页',
+  previous: '上一页',
+  next: '下一页',
+  page: (page) => `第 ${page} 页`,
+  pageSize: '每页条数',
+  pageSizeOption: (size) => `${size} 条/页`,
+  quickJumper: '跳转到页码',
+  total: (total) => `共 ${total} 条`,
+  jumpPrefix: '跳转到',
+  jumpSuffix: '页',
+  jumpPrev: '向前跳五页',
+  jumpNext: '向后跳五页',
 }
 
 export function createPaginationController(initial: PaginationOptions = {}): PaginationController {
@@ -51,11 +53,12 @@ export function createPaginationController(initial: PaginationOptions = {}): Pag
         pageCount,
         paginationInteger(options.siblingCount, 1, 0),
         paginationInteger(options.boundaryCount, 1, 0),
+        options.showEllipsis ?? true,
       ),
       range: total === 0 ? [0, 0] : [(page - 1) * pageSize + 1, Math.min(total, page * pageSize)],
       canPrevious: !disabled && page > 1,
       canNext: !disabled && page < pageCount,
-      labels: { ...defaultLabels, ...options.labels },
+      labels: defaultLabels,
     }
   }
 
@@ -65,16 +68,12 @@ export function createPaginationController(initial: PaginationOptions = {}): Pag
     const samePages =
       next.pages.length === previous.pages.length &&
       next.pages.every((item, index) => item.key === previous.pages[index]?.key)
-    const sameLabels = (Object.keys(defaultLabels) as (keyof PaginationLabels)[]).every(
-      (key) => next.labels[key] === previous.labels[key],
-    )
     if (
       next.total === previous.total &&
       next.page === previous.page &&
       next.pageSize === previous.pageSize &&
       next.disabled === previous.disabled &&
-      samePages &&
-      sameLabels
+      samePages
     )
       return
     store.setSnapshot(next)
@@ -123,6 +122,12 @@ export function createPaginationController(initial: PaginationOptions = {}): Pag
     },
     nextPage() {
       if (store.getSnapshot().canNext) setPage(store.getSnapshot().page + 1, 'next')
+    },
+    jumpPages(direction) {
+      const snapshot = store.getSnapshot()
+      if (snapshot.disabled) return
+      const target = getPaginationJumpTarget(snapshot.page, snapshot.pageCount, direction)
+      setPage(target, 'jump')
     },
   }
 }

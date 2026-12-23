@@ -64,6 +64,7 @@ export function Pagination({
   showQuickJumper = false,
   simple = false,
   hideOnSinglePage = false,
+  showEllipsis,
   pageRender,
   previous,
   next,
@@ -79,6 +80,7 @@ export function Pagination({
   return (
     <PaginationRoot
       {...props}
+      showEllipsis={showEllipsis}
       className={cn(
         hideOnSinglePage && paginationHideOnSinglePageClassName,
         classNames?.root,
@@ -131,6 +133,7 @@ export function Pagination({
                     className={classNames?.ellipsis}
                     style={styles?.ellipsis}
                     key={item.key}
+                    direction={item.direction}
                   >
                     {ellipsis}
                   </PaginationEllipsis>

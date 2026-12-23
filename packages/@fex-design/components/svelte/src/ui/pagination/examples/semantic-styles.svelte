@@ -4,7 +4,6 @@
     type PaginationStyles,
   } from "@fex-design/svelte/ui/pagination";
   import {
-    paginationDemoLabels,
     paginationDemoClassNames,
   } from "@fex-design/docs-shared/pagination-demo";
   const styles: PaginationStyles<string> = {
@@ -44,7 +43,6 @@
     }}
     total={200}
     defaultPage={8}
-    labels={paginationDemoLabels}
     showTotal
     showSizeChanger
     showQuickJumper
@@ -73,7 +71,6 @@
     }}
     total={200}
     defaultPage={8}
-    labels={paginationDemoLabels}
     showTotal
     showSizeChanger
     showQuickJumper

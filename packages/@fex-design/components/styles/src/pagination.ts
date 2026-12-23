@@ -26,10 +26,17 @@ export const paginationButtonClassName = cva(
 export const paginationEllipsisClassName = cva(
   'inline-flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4',
   {
-    variants: { size: controlSizes },
+    variants: {
+      size: controlSizes,
+      interactive: {
+        true: 'group cursor-pointer rounded-[var(--pagination-radius,var(--radius-md))] border border-transparent bg-transparent transition-colors hover:bg-[var(--pagination-hover-background,var(--muted-background))] focus-visible:outline-none focus-visible:border-focus focus-visible:ring-3 focus-visible:ring-focus/50',
+      },
+    },
     defaultVariants: { size: 'md' },
   },
 )
+export const paginationEllipsisMoreClassName = 'group-hover:hidden'
+export const paginationEllipsisJumpIconClassName = 'hidden group-hover:inline-flex'
 export const paginationSelectTriggerClassName = cva(
   'w-full rounded-[var(--pagination-radius,var(--radius-md))]',
   {

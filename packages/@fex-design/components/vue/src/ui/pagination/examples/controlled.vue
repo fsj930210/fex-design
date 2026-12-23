@@ -6,7 +6,6 @@ import {
   type PaginationChangeDetails,
 } from '@fex-design/vue/ui/pagination'
 import {
-  paginationDemoLabels,
   paginationDemoInitialChange,
   formatPaginationDemoChange,
 } from '@fex-design/docs-shared/pagination-demo'
@@ -37,7 +36,6 @@ function reset() {
     <p aria-live="polite" class="text-sm text-muted-foreground">{{ lastChange }}</p>
     <Pagination
       :total="total"
-      :labels="paginationDemoLabels"
       :page="value.page"
       :page-size="value.pageSize"
       @change="change"

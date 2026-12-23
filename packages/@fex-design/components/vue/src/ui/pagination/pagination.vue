@@ -27,7 +27,8 @@ import {
 import type { HTMLAttributes, InputHTMLAttributes, StyleValue } from 'vue'
 
 defineOptions({ name: 'Pagination', inheritAttrs: false })
-const props = defineProps<
+const props = withDefaults(
+  defineProps<
   Omit<PaginationOptions, 'onChange'> & {
     classNames?: PaginationClassNames
     styles?: PaginationStyles<StyleValue>
@@ -60,8 +61,9 @@ const props = defineProps<
       | 'incrementProps'
       | 'decrementProps'
     >
-  }
->()
+  }>(),
+  { showEllipsis: undefined },
+)
 const emit = defineEmits<{
   'update:page': [page: number]
   'update:pageSize': [pageSize: number]
@@ -85,8 +87,8 @@ defineSlots<{
     :default-page-size="defaultPageSize"
     :sibling-count="siblingCount"
     :boundary-count="boundaryCount"
+    :show-ellipsis="showEllipsis"
     :disabled="disabled"
-    :labels="labels"
     :size="size"
     :class="
       cn(hideOnSinglePage && paginationHideOnSinglePageClassName, classNames?.root, props.class)
@@ -132,7 +134,11 @@ defineSlots<{
               ><slot name="page" :page="item.page" :current="item.page === snapshot.page"
             /></template>
           </PaginationPageButton>
-          <PaginationEllipsis :class="classNames?.ellipsis" :style="styles?.ellipsis" v-else
+          <PaginationEllipsis
+            :class="classNames?.ellipsis"
+            :style="styles?.ellipsis"
+            :direction="item.direction"
+            v-else
             ><template v-if="$slots.ellipsis" #default><slot name="ellipsis" /></template
           ></PaginationEllipsis> </template
       ></template>

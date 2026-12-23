@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { TimePicker, TimeValue } from "@fex-design/svelte/ui/time-picker";
+  import { TimePicker, type TimeValue } from "@fex-design/svelte/ui/time-picker";
   ;
   import { Button } from "@fex-design/svelte/ui/button";
   import { format } from "@fex-design/core/date/utils";

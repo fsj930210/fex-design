@@ -1,5 +1,5 @@
-import { DatePicker, DatePickerSelectionValue } from '@fex-design/solid/ui/date-picker'
-import { TimePicker, TimeValue } from '@fex-design/solid/ui/time-picker'
+import { DatePicker, type DatePickerSelectionValue } from '@fex-design/solid/ui/date-picker'
+import { TimePicker, type TimeValue } from '@fex-design/solid/ui/time-picker'
 import { Slider } from '@fex-design/solid/ui/slider'
 import { RadioGroup } from '@fex-design/solid/ui/radio'
 import { createSignal, Show } from 'solid-js'

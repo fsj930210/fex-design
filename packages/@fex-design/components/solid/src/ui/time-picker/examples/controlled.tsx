@@ -1,4 +1,4 @@
-import { TimePicker, TimeValue } from '@fex-design/solid/ui/time-picker'
+import { TimePicker, type TimeValue } from '@fex-design/solid/ui/time-picker'
 import { Button } from '@fex-design/solid/ui/button'
 import { createSignal } from 'solid-js'
 import { format } from '@fex-design/core/date/utils'

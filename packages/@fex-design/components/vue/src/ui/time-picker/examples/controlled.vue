@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TimePicker, TimeValue } from '@fex-design/vue/ui/time-picker'
+import { TimePicker, type TimeValue } from '@fex-design/vue/ui/time-picker'
 import { Button } from '@fex-design/vue/ui/button'
 import { format } from '@fex-design/core/date/utils'
 import { ref } from 'vue'

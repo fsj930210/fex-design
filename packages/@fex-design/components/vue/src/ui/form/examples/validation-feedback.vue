@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useForm } from '@tanstack/vue-form'
-import { DatePicker, DatePickerSelectionValue } from '@fex-design/vue/ui/date-picker'
-import { TimePicker, TimeValue } from '@fex-design/vue/ui/time-picker'
+import { DatePicker, type DatePickerSelectionValue } from '@fex-design/vue/ui/date-picker'
+import { TimePicker, type TimeValue } from '@fex-design/vue/ui/time-picker'
 import { Slider } from '@fex-design/vue/ui/slider'
 import { RadioGroup } from '@fex-design/vue/ui/radio'
 import { Form, FormField, FormSubscribe } from '@fex-design/vue/ui/form'

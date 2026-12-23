@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
 import { format } from '@fex-design/core/date/utils'
-import { TimeRangePicker, TimeRangeValue } from '@fex-design/solid/ui/time-picker'
+import { TimeRangePicker, type TimeRangeValue } from '@fex-design/solid/ui/time-picker'
 const initial: TimeRangeValue = [
   { hour: 9, minute: 30, second: 0 },
   { hour: 17, minute: 30, second: 0 },

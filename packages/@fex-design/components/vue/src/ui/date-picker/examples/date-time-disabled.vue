@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DatePicker, RangePicker, createDatePickerDateTime, DatePickerDisabledTime } from '@fex-design/vue/ui/date-picker'
+import { DatePicker, RangePicker, createDatePickerDateTime, type DatePickerDisabledTime } from '@fex-design/vue/ui/date-picker'
 defineOptions({ name: 'DatePickerDateTimeDisabledExample' })
 const initial = createDatePickerDateTime(2026, 10, 15, 9, 30, 0)
 const end = createDatePickerDateTime(2026, 10, 15, 17, 45, 0)

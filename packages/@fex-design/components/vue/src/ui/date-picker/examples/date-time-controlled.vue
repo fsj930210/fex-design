@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DatePicker, createDatePickerDateTime, DatePickerSelectionValue } from '@fex-design/vue/ui/date-picker'
+import { DatePicker, createDatePickerDateTime, type DatePickerSelectionValue } from '@fex-design/vue/ui/date-picker'
 import { Button } from '@fex-design/vue/ui/button'
 import { ref } from 'vue'
 defineOptions({ name: 'DatePickerDateTimeControlledExample' })

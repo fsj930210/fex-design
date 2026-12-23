@@ -5,8 +5,10 @@ import type {
 } from '@fex-design/core/select/types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import type { Readable } from 'svelte/store'
+import type { PopoverContext } from '../popover/popover-context'
 export const selectContextKey = Symbol('Select')
 export interface SelectContext {
+  parentPopover: PopoverContext | undefined
   controller: SelectController
   snapshot: Readable<ReturnType<SelectController['getSnapshot']>>
   options: () => readonly SelectOption[]

@@ -6,8 +6,10 @@ import type {
 } from '@fex-design/core/select/types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import { createContext, use, type ComponentProps } from 'react'
+import type { PopoverContextValue } from '../popover/popover-context'
 
 export interface SelectContextValue {
+  parentPopover: PopoverContextValue | null
   controller: SelectController
   options: readonly SelectOption[]
   visibleOptions: readonly SelectOption[]

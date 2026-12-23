@@ -3,10 +3,9 @@ import type { NativeAttributes } from '@fex-design/angular/directives/native-att
 import type { PopoverPortalOptions } from '@fex-design/core/popover/types'
 import type { SelectValueCustomization } from './select-value'
 import { NgTemplateOutlet } from '@angular/common'
-import { groupSelectOptions } from '@fex-design/core/select/filter-options'
-import { getSelectVirtualRange } from '@fex-design/core/select/virtual'
 import type { InputClassNames, InputStyles } from '@fex-design/core/input/types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
+import { handleSelectKeyDown } from '@fex-design/core/select/keyboard'
 import type {
   SelectFilterOption,
   SelectOption,
@@ -18,7 +17,6 @@ import {
   selectContentClassName,
   selectIndicatorClassName,
   selectInputClassName,
-  selectListClassName,
   selectGroupLabelClassName,
   selectOptionClassName,
   selectOptionIndicatorClassName,
@@ -32,7 +30,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChild,
-  HostListener,
   Input,
   TemplateRef,
   computed,
@@ -53,9 +50,11 @@ import {
 } from '@fex-design/angular/primitive/popover'
 
 import { SelectRoot } from './select-root'
+import { SelectList } from './select-list'
 import { SelectValue } from './select-value'
 import { NativeControlTarget } from '@fex-design/angular/directives/native-control-target'
 export { SelectRoot, type SelectChangeMeta } from './select-root'
+export { SelectList } from './select-list'
 @Component({
   selector: '[selectTrigger]',
   standalone: true,
@@ -112,20 +111,10 @@ export class SelectTrigger {
     this.select.controller.open()
   }
   keydown(event: KeyboardEvent) {
-    if (event.defaultPrevented) return
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      this.select.controller.open()
-      this.select.controller.moveActive(event.key === 'ArrowDown' ? 1 : -1)
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault()
-      this.select.controller.moveActiveTo(event.key === 'Home' ? 'first' : 'last')
-    } else if (event.key === 'Enter') {
-      event.preventDefault()
-      this.select.controller.selectActive()
-    } else if (event.key === 'Backspace' && !this.select.snapshot().searchValue)
-      this.select.controller.removeLastSelected()
-    else if (event.key === 'Escape') this.select.controller.close()
+    handleSelectKeyDown(this.select.controller, event, {
+      openOnArrows: true,
+      removeOnBackspace: true,
+    })
   }
 }
 @Component({
@@ -220,69 +209,4 @@ export class SelectLabel {
   template: '',
 })
 export class SelectSeparator {}
-@Component({
-  selector: '[selectList]',
-  standalone: true,
-  imports: [NgTemplateOutlet, CheckIcon],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'listClass()',
-    role: 'listbox',
-    '[attr.id]': 'select.listId',
-    '[attr.aria-multiselectable]': 'select.isMultiple || null',
-  },
-  templateUrl: './select-list.html',
-})
-export class SelectList {
-  readonly class = input<string>()
-  readonly select = inject(SelectRoot)
-  @Input() emptyText = 'No options'
-  @Input() loadingText = 'Loading...'
-  @ContentChild('option') option?: TemplateRef<{
-    $implicit: SelectOption
-    state: { selected: boolean; active: boolean; disabled: boolean }
-  }>
-  readonly listClass = createHostClassName(`${selectListClassName} block`, () => this.class())
-  readonly optionClass = selectOptionClassName
-  readonly optionLabelClass = selectOptionLabelClassName
-  readonly optionIndicatorClass = selectOptionIndicatorClassName
-  viewport = { scrollTop: 0, height: 320 }
-  get range() {
-    return this.select.virtual
-      ? getSelectVirtualRange(
-          this.select.visibleOptions.length,
-          this.viewport.scrollTop,
-          this.viewport.height,
-          this.select.virtual,
-        )
-      : undefined
-  }
-  get virtualItems() {
-    const range = this.range
-    return range ? this.select.visibleOptions.slice(range.start, range.end) : []
-  }
-  get groups() {
-    return groupSelectOptions(this.select.visibleOptions)
-  }
-  selected(item: SelectOption) {
-    return this.select.selection.isSelected(item.value)
-  }
-  disabled(item: SelectOption) {
-    return item.disabled === true || this.select.selection.isDisabled(item.value)
-  }
-  state(item: SelectOption) {
-    return {
-      selected: this.selected(item),
-      active: this.select.snapshot().activeValue === item.value,
-      disabled: this.disabled(item),
-    }
-  }
-  choose(item: SelectOption) {
-    if (!this.disabled(item)) this.select.controller.selectValue(item.value)
-  }
-  @HostListener('scroll', ['$event']) scroll(event: Event) {
-    const element = event.currentTarget as HTMLElement
-    this.viewport = { scrollTop: element.scrollTop, height: element.clientHeight }
-  }
-}
 export type { SelectFilterOption, SelectOption, SelectVirtualOptions }

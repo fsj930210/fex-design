@@ -9,10 +9,14 @@
   import { createSelectionController } from "@fex-design/core/selection/create-selection-controller";
   import type { SelectionValue } from "@fex-design/core/selection/types";
   import type { Snippet } from "svelte";
-  import { setContext } from "svelte";
+  import { getContext, setContext } from "svelte";
   import { toStore } from "svelte/store";
   import { readableCoreStore } from "@fex-design/svelte/stores/core-store";
   import Popover from "../popover/popover.svelte";
+  import {
+    popoverContextKey,
+    type PopoverContext,
+  } from "../popover/popover-context";
   import { selectContextKey, type SelectContext } from "./context";
   interface Props {
     children?: Snippet | undefined;
@@ -45,6 +49,7 @@
     "aria-invalid"?: string | boolean | undefined;
     "data-warning"?: string | undefined;
     popoverProps?: Record<string, unknown> | undefined;
+    popover?: boolean | undefined;
   }
   let {
     children,
@@ -67,6 +72,7 @@
     "aria-invalid": ariaInvalid,
     "data-warning": dataWarning,
     popoverProps = {},
+    popover = true,
   }: Props = $props();
   const isMultiple = () => multiple;
   const selection = createSelectionController({
@@ -139,6 +145,7 @@
   const snapshot = toStore(() => currentSnapshot);
   const listId = `select-${crypto.randomUUID()}`;
   const context: SelectContext = {
+    parentPopover: getContext<PopoverContext | undefined>(popoverContextKey),
     controller,
     snapshot,
     options: () => options,
@@ -170,11 +177,15 @@
   setContext(selectContextKey, context);
 </script>
 
-<Popover
-  {...popoverProps}
-  {disabled}
-  open={$snapshot.open}
-  {defaultOpen}
-  onOpenChange={(next) => (next ? controller.open() : controller.close())}
-  >{@render children?.()}</Popover
->
+{#if popover === false}
+  {@render children?.()}
+{:else}
+  <Popover
+    {...popoverProps}
+    {disabled}
+    open={$snapshot.open}
+    {defaultOpen}
+    onOpenChange={(next) => (next ? controller.open() : controller.close())}
+    >{@render children?.()}</Popover
+  >
+{/if}

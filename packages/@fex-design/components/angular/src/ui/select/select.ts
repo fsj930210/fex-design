@@ -20,6 +20,7 @@ import {
   Component,
   computed,
   contentChild,
+  forwardRef,
   input,
   output,
   TemplateRef,
@@ -45,7 +46,7 @@ export type SelectPopoverProps = Omit<PopoverOptions, 'onOpenChange'> & {
   standalone: true,
   imports: [NgTemplateOutlet, SelectRoot, SelectTrigger, SelectContent, SelectList],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: Select, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Select), multi: true }],
   templateUrl: './select.html',
 })
 export class Select<TItem extends object = SelectOption> extends FormControlBase<
@@ -95,6 +96,7 @@ export class Select<TItem extends object = SelectOption> extends FormControlBase
   })
   readonly dataWarning = input<string>(undefined, { alias: 'data-warning' })
   readonly inputProps = input<SelectInputProps>({})
+  readonly popover = input(true, { transform: booleanAttribute })
   readonly popoverProps = input<SelectPopoverProps>({})
   readonly getPopupContainer = input<PopoverOptions['getPopupContainer']>()
   readonly onChange = output<{

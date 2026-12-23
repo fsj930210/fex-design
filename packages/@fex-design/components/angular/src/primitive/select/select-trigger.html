@@ -1,6 +1,7 @@
 <div
   popoverTrigger
-  role="presentation"
+  [attr.tabindex]="select.canSearch ? null : 0"
+  [attr.aria-haspopup]="'listbox'"
   data-slot="select-trigger"
   [attr.data-disabled]="select.disabled || null"
   [attr.data-clearable]="select.clearable && select.selectedOptions.length ? 'true' : null"

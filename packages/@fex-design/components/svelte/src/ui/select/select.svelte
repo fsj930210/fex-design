@@ -48,6 +48,7 @@
       [SelectOption, { selected: boolean; active: boolean; disabled: boolean }]
     >;
     tag?: Snippet<[SelectOption, () => void]>;
+    popover?: boolean | undefined;
     popoverProps?: Record<string, unknown> & {
       open?: boolean;
       defaultOpen?: boolean;
@@ -80,6 +81,7 @@
     inputProps,
     triggerProps,
     contentProps,
+    popover = true,
     popoverProps = {},
     getPopupContainer,
     option,
@@ -102,6 +104,7 @@
 </script>
 
 <SelectRoot
+  {popover}
   popoverProps={{ ...popoverProps, getPopupContainer }}
   open={popoverProps.open}
   defaultOpen={popoverProps.defaultOpen}

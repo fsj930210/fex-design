@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/select",
     "solid": "@fex-design/solid/ui/select",
     "svelte": "@fex-design/svelte/ui/select",
-    "angular": "@fex-design/angular/ui/select"
+    "angular": "@fex-design/angular/ui/select",
+    "lit": "@fex-design/lit/ui/select"
   },
   "props": [
     {
@@ -55,6 +56,11 @@
       "name": "popoverProps",
       "type": "SelectPopoverProps",
       "description": "Popover 配置；通过 open、defaultOpen 和 onOpenChange 管理展开状态。"
+    },
+    {
+      "name": "popover",
+      "type": "boolean",
+      "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
     },
     {
       "name": "getPopupContainer",

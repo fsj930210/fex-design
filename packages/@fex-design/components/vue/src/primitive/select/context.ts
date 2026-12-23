@@ -5,8 +5,10 @@ import type {
 } from '@fex-design/core/select/types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import type { ComputedRef, InjectionKey } from 'vue'
+import type { PopoverContextValue } from '../popover/context'
 
 export interface SelectContextValue {
+  parentPopover: PopoverContextValue | null
   controller: SelectController
   snapshot: ComputedRef<ReturnType<SelectController['getSnapshot']>>
   options: ComputedRef<readonly SelectOption[]>

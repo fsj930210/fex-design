@@ -2,6 +2,7 @@ import { SelectValue, type SelectValueProps } from './select-value'
 import { callEventHandler } from '@fex-design/solid/primitives/call-event-handler'
 import { useNativeControlTarget } from '@fex-design/solid/primitives/native-control-target'
 import type { SelectOption } from '@fex-design/core/select/types'
+import { handleSelectKeyDown } from '@fex-design/core/select/keyboard'
 import {
   selectClearClassName,
   selectClearableIndicatorClassName,
@@ -12,11 +13,12 @@ import {
   selectValueContainerClassName,
 } from '@fex-design/components-styles/select'
 import { cn } from '@fex-design/utils'
-import { For, Show, splitProps, type JSX, type ParentProps } from 'solid-js'
+import { For, Show, splitProps, useContext, type JSX, type ParentProps } from 'solid-js'
 import { ChevronDownIcon } from '@fex-design/solid/icons/chevron'
 import { CircleXIcon } from '@fex-design/solid/icons/circle-x'
 import { LoadingIcon } from '@fex-design/solid/icons/loading'
-import { PopoverTrigger } from '../popover'
+import { PopoverTrigger, type PopoverTriggerRenderProps } from '../popover'
+import { PopoverContext } from '../popover/popover-context'
 import { useSelect } from './select-context'
 
 export interface SelectTriggerProps extends ParentProps<
@@ -67,29 +69,22 @@ export function SelectTrigger(props: SelectTriggerProps) {
   }
   function keydown(event: KeyboardEvent) {
     callEventHandler(local.onKeyDown, event)
-    if (event.defaultPrevented) return
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      select.controller.open()
-      select.controller.moveActive(event.key === 'ArrowDown' ? 1 : -1)
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault()
-      select.controller.moveActiveTo(event.key === 'Home' ? 'first' : 'last')
-    } else if (event.key === 'Enter') {
-      event.preventDefault()
-      select.controller.selectActive()
-    } else if (event.key === 'Backspace' && !select.snapshot().searchValue)
-      select.controller.removeLastSelected()
-    else if (event.key === 'Escape') select.controller.close()
+    handleSelectKeyDown(select.controller, event, {
+      openOnArrows: true,
+      removeOnBackspace: true,
+    })
   }
-  return (
-    <PopoverTrigger>
-      {(trigger) => (
+  const inheritedPopover = useContext(PopoverContext)
+  const popover = select.parentPopover !== inheritedPopover ? inheritedPopover : undefined
+  const renderTrigger = (trigger?: PopoverTriggerRenderProps) => (
         <div
           {...rest}
-          {...(trigger.props as unknown as JSX.HTMLAttributes<HTMLDivElement>)}
-          ref={trigger.ref as never}
+          {...(trigger?.props as unknown as JSX.HTMLAttributes<HTMLDivElement>)}
+          ref={trigger?.ref as never}
           role={undefined}
+          tabIndex={select.showSearch() ? undefined : 0}
+          aria-haspopup="listbox"
+          aria-expanded={select.snapshot().open}
           data-slot="select-trigger"
           data-disabled={select.disabled() || undefined}
           data-clearable={
@@ -184,7 +179,10 @@ export function SelectTrigger(props: SelectTriggerProps) {
             </Show>
           </span>
         </div>
-      )}
-    </PopoverTrigger>
+  )
+  return popover ? (
+    <PopoverTrigger>{(trigger) => renderTrigger(trigger)}</PopoverTrigger>
+  ) : (
+    renderTrigger()
   )
 }

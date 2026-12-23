@@ -54,6 +54,7 @@ export interface SelectProps<TItem extends object = SelectOption> extends Omit<
   maxTagCount?: number
   virtual?: SelectVirtualOptions
   inputProps?: SelectInputProps
+  popover?: boolean | undefined
   popoverProps?: SelectPopoverProps
   getPopupContainer?: PopoverRootProps['getPopupContainer']
   optionRender?: (

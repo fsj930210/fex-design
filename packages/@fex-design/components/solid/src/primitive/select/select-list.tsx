@@ -1,6 +1,10 @@
 import { mergeStyle } from '@fex-design/solid/primitives/merge-style'
 import { groupSelectOptions } from '@fex-design/core/select/filter-options'
-import { getSelectVirtualRange } from '@fex-design/core/select/virtual'
+import { handleSelectKeyDown } from '@fex-design/core/select/keyboard'
+import {
+  findSelectVirtualActiveIndex,
+  getSelectVirtualEntries,
+} from '@fex-design/core/select/virtual-entries'
 import type {
   SelectFilterOption,
   SelectOption,
@@ -17,10 +21,13 @@ import {
   selectOptionLabelClassName,
 } from '@fex-design/components-styles/select'
 import { cn } from '@fex-design/utils'
+import { createVirtualizer } from '@tanstack/solid-virtual'
 import {
+  createEffect,
   createMemo,
-  createSignal,
   For,
+  onCleanup,
+  useContext,
   Show,
   type JSX,
   type ParentProps,
@@ -28,6 +35,7 @@ import {
 } from 'solid-js'
 import { CheckIcon } from '@fex-design/solid/icons/check'
 import { PopoverContent, PopoverPortal } from '../popover'
+import { PopoverContext } from '../popover/popover-context'
 import { useSelect } from './select-context'
 
 export function SelectContent(
@@ -47,6 +55,8 @@ export function SelectContent(
   }>,
 ) {
   const select = useSelect('SelectContent')
+  const inheritedPopover = useContext(PopoverContext)
+  const popover = select.parentPopover !== inheritedPopover ? inheritedPopover : undefined
   const menu = () =>
     props.children ?? (
       <SelectList
@@ -56,20 +66,31 @@ export function SelectContent(
         loadingContent={props.loadingContent ?? props.listProps?.loadingContent}
       />
     )
-  return (
+  const body = () =>
+    props.popupRender ? props.popupRender(menu(), { close: select.controller.close }) : menu()
+  const contentClass = () =>
+    cn(selectContentClassName, props.class, props.popoverContentProps?.class)
+  const contentStyle = () =>
+    mergeStyle(
+      popover ? 'max-width: var(--floating-available-width);' : undefined,
+      props.style,
+      props.popoverContentProps?.style,
+    )
+  return popover ? (
     <PopoverPortal {...props.portalProps}>
       <PopoverContent
         {...props.popoverContentProps}
-        class={cn(selectContentClassName, props.class, props.popoverContentProps?.class)}
-        style={mergeStyle(
-          'max-width: var(--floating-available-width);',
-          props.style,
-          props.popoverContentProps?.style,
-        )}
+        role="presentation"
+        class={contentClass()}
+        style={contentStyle()}
       >
-        {props.popupRender ? props.popupRender(menu(), { close: select.controller.close }) : menu()}
+        {body()}
       </PopoverContent>
     </PopoverPortal>
+  ) : (
+    <div role="presentation" class={contentClass()} style={contentStyle()}>
+      {body()}
+    </div>
   )
 }
 export function SelectList(
@@ -85,33 +106,72 @@ export function SelectList(
   }>,
 ) {
   const select = useSelect('SelectList')
-  const [viewport, setViewport] = createSignal({ scrollTop: 0, height: 320 })
-  const range = createMemo(() =>
-    select.virtual()
-      ? getSelectVirtualRange(
-          select.visibleOptions().length,
-          viewport().scrollTop,
-          viewport().height,
-          select.virtual()!,
-        )
-      : undefined,
+  const entries = createMemo(() => getSelectVirtualEntries(select.visibleOptions()))
+  const optionIndex = createMemo(
+    () => new Map(select.visibleOptions().map((option, index) => [option.value, index])),
   )
+  const setsize = () => select.visibleOptions().length
+  let scrollElement: HTMLDivElement | undefined = undefined
+  const virtualizer = createVirtualizer<HTMLDivElement, HTMLDivElement>({
+    get count() {
+      return entries().length
+    },
+    getScrollElement: () => scrollElement ?? null,
+    getItemKey: (index) => entries()[index]?.key ?? index,
+    estimateSize: () => select.virtual()?.itemHeight ?? 32,
+    get overscan() {
+      return select.virtual()?.overscan ?? 4
+    },
+    get enabled() {
+      return Boolean(select.virtual())
+    },
+  })
+  createEffect(() => {
+    const interaction = select.snapshot().interaction
+    if (!select.virtual() || interaction !== 'keyboard') return
+    const index = findSelectVirtualActiveIndex(entries(), select.snapshot().activeValue)
+    if (index < 0) return
+    // Keep the keyboard-active option inside the rendered window; `auto` scrolls only when needed.
+    virtualizer.scrollToIndex(index, { align: 'auto' })
+  })
+  onCleanup(() => virtualizer.measureElement(null))
   const render = (option: SelectOption) => (
-    <SelectOptionView option={option} render={props.optionRender} />
+    <SelectOptionView
+      option={option}
+      posinset={(optionIndex().get(option.value) ?? 0) + 1}
+      setsize={setsize()}
+      render={props.optionRender}
+    />
   )
+  const fallbackOption: SelectOption = { value: '', label: '' }
+  const isGroupAt = (index: number) => entries()[index]?.kind === 'group'
+  const groupLabelAt = (index: number) => {
+    const entry = entries()[index]
+    return entry?.kind === 'group' ? entry.label : ''
+  }
+  const optionAt = (index: number) => {
+    const entry = entries()[index]
+    return entry?.kind === 'option' ? entry.option : fallbackOption
+  }
+  const posinsetAt = (index: number) => {
+    const entry = entries()[index]
+    return entry?.kind === 'option' ? entry.index + 1 : 1
+  }
   return (
     <div
+      ref={scrollElement}
       id={select.listId}
       role="listbox"
+      tabIndex={0}
+      aria-activedescendant={
+        select.snapshot().activeValue !== undefined
+          ? `${select.listId}-${select.snapshot().activeValue}`
+          : undefined
+      }
       aria-multiselectable={select.multiple() || undefined}
       class={cn(selectListClassName, props.class)}
       style={props.style}
-      onScroll={(event) =>
-        setViewport({
-          scrollTop: event.currentTarget.scrollTop,
-          height: event.currentTarget.clientHeight,
-        })
-      }
+      onKeyDown={(event) => handleSelectKeyDown(select.controller, event)}
     >
       <Show
         when={!select.loading()}
@@ -122,7 +182,7 @@ export function SelectList(
           fallback={<SelectEmpty>{props.emptyContent}</SelectEmpty>}
         >
           <Show
-            when={range()}
+            when={select.virtual()}
             fallback={
               <For each={groupSelectOptions(select.visibleOptions())}>
                 {(group) => (
@@ -134,15 +194,36 @@ export function SelectList(
               </For>
             }
           >
-            {(current) => (
-              <div style={{ height: `${current().totalSize}px`, position: 'relative' }}>
-                <div style={{ position: 'absolute', inset: '0', top: `${current().offset}px` }}>
-                  <For each={select.visibleOptions().slice(current().start, current().end)}>
-                    {render}
-                  </For>
-                </div>
-              </div>
-            )}
+            <div style={{ height: `${virtualizer.getTotalSize()}px`, position: 'relative' }}>
+              <For each={virtualizer.getVirtualItems()}>
+                {(virtualItem) => (
+                  <div
+                    ref={(element) => {
+                      queueMicrotask(() => virtualizer.measureElement(element))
+                    }}
+                    data-index={virtualItem.index}
+                    class="absolute inset-x-0 top-0"
+                    style={{ transform: `translateY(${virtualItem.start}px)` }}
+                  >
+                    <Show
+                      when={isGroupAt(virtualItem.index)}
+                      fallback={
+                        <SelectOptionView
+                          option={optionAt(virtualItem.index)}
+                          posinset={posinsetAt(virtualItem.index)}
+                          setsize={setsize()}
+                          render={props.optionRender}
+                        />
+                      }
+                    >
+                      <div class={selectGroupLabelClassName}>
+                        {groupLabelAt(virtualItem.index)}
+                      </div>
+                    </Show>
+                  </div>
+                )}
+              </For>
+            </div>
           </Show>
         </Show>
       </Show>
@@ -151,6 +232,8 @@ export function SelectList(
 }
 function SelectOptionView(props: {
   option: SelectOption
+  posinset: number
+  setsize: number
   render?:
     | ((
         option: SelectOption,
@@ -171,6 +254,8 @@ function SelectOptionView(props: {
       role="option"
       aria-selected={state().selected}
       aria-disabled={state().disabled || undefined}
+      aria-posinset={props.posinset}
+      aria-setsize={props.setsize}
       data-active={state().active || undefined}
       data-selected={state().selected || undefined}
       data-disabled={state().disabled || undefined}

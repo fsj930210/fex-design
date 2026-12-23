@@ -8,9 +8,10 @@ import type {
 } from '@fex-design/core/select/types'
 import { createSelectionController } from '@fex-design/core/selection/create-selection-controller'
 import type { SelectionValue } from '@fex-design/core/selection/types'
-import { computed, provide, useAttrs, useId } from 'vue'
+import { computed, inject, provide, useAttrs, useId } from 'vue'
 import { useCoreStore } from '@fex-design/vue/composables/use-core-store'
 import PopoverRoot from '../popover/popover-root.vue'
+import { popoverKey } from '../popover/context'
 import { selectKey } from './context'
 
 interface SelectChangeMeta {
@@ -35,9 +36,10 @@ const props = withDefaults(
     open?: boolean | undefined
     defaultOpen?: boolean
     virtual?: SelectVirtualOptions
+    popover?: boolean
     popoverProps?: Record<string, unknown>
-  }>(),
-  {
+  }>(), {
+    popover: true,
     options: () => [],
     disabled: false,
     clearable: false,
@@ -148,6 +150,7 @@ const selectedOptions = computed(() => {
     )
 })
 provide(selectKey, {
+  parentPopover: inject(popoverKey, null),
   controller,
   snapshot,
   options,
@@ -173,10 +176,12 @@ function syncOpen(open: boolean) {
 </script>
 <template>
   <PopoverRoot
+    v-if="popover"
     v-bind="popoverOptions"
     :open="snapshot.open"
     :disabled="disabled"
     @open-change="syncOpen"
     ><slot
   /></PopoverRoot>
+  <slot v-else />
 </template>

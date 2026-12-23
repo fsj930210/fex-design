@@ -1,6 +1,19 @@
+<ng-template #menu
+  ><ng-content
+    ><div
+      selectList
+      [class]="listProps()?.class"
+      [style]="listProps()?.style"
+      [emptyText]="listProps()?.emptyText ?? 'No options'"
+      [loadingText]="listProps()?.loadingText ?? 'Loading...'"
+    ></div></ng-content
+  ></ng-template
+>
+@if (select.popoverEnabled()) {
 <ng-template popoverPortal [container]="portalProps()?.container"
   ><div
     popoverContent
+    role="presentation"
     [class]="contentClass()"
     [style]="popupStyle()"
     [style.max-width]="'var(--floating-available-width)'"
@@ -8,16 +21,6 @@
     [style.overflow]="'hidden'"
     [style.padding]="'0px'"
   >
-    <ng-template #menu
-      ><ng-content
-        ><div
-          selectList
-          [class]="listProps()?.class"
-          [style]="listProps()?.style"
-          [emptyText]="listProps()?.emptyText ?? 'No options'"
-          [loadingText]="listProps()?.loadingText ?? 'Loading...'"
-        ></div></ng-content
-    ></ng-template>
     @if (popupRender) {
     <ng-container [ngTemplateOutlet]="popupRender" [ngTemplateOutletContext]="{ menu, close }" />
     } @else {
@@ -25,3 +28,12 @@
     }
   </div></ng-template
 >
+} @else {
+<div role="presentation" [class]="contentClass()" [style]="popupStyle()">
+  @if (popupRender) {
+  <ng-container [ngTemplateOutlet]="popupRender" [ngTemplateOutletContext]="{ menu, close }" />
+  } @else {
+  <ng-container [ngTemplateOutlet]="menu" />
+  }
+</div>
+}

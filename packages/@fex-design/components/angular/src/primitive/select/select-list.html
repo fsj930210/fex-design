@@ -2,23 +2,50 @@
 <div class="px-3 py-6 text-center text-sm text-muted-foreground">{{ loadingText }}</div>
 } @else if (!select.visibleOptions.length) {
 <div class="px-3 py-6 text-center text-sm text-muted-foreground">{{ emptyText }}</div>
-} @else if (range; as current) {
-<div [style.height.px]="current.totalSize" class="relative">
-  <div class="absolute inset-x-0" [style.top.px]="current.offset">
-    @for (item of virtualItems; track item.value) {
-    <ng-container *ngTemplateOutlet="row; context: { $implicit: item }" /> }
+} @else if (select.virtual) {
+<div [style.height.px]="virtualizer.getTotalSize()" class="relative">
+  @for (virtualItem of virtualizer.getVirtualItems(); track virtualItem.key) {
+  <div
+    #itemElement
+    [attr.data-index]="virtualItem.index"
+    class="absolute inset-x-0 top-0"
+    [style.transform]="'translateY(' + virtualItem.start + 'px)'"
+  >
+    @if (isGroupAt(virtualItem.index)) {
+    <div [class]="groupLabelClass">{{ groupLabelAt(virtualItem.index) }}</div>
+    } @else if (optionAt(virtualItem.index); as option) {
+    <ng-container
+      *ngTemplateOutlet="
+        row;
+        context: {
+          $implicit: option,
+          posinset: posinsetAt(virtualItem.index),
+          setsize: select.visibleOptions.length
+        }
+      "
+    />
+    }
   </div>
+  }
 </div>
 } @else { @for (group of groups; track group.label ?? '') { @if (group.label) {
-<div class="px-2 py-1.5 text-xs font-medium text-muted-foreground">{{ group.label }}</div>
+<div [class]="groupLabelClass">{{ group.label }}</div>
 } @for (item of group.options; track item.value) {
-<ng-container *ngTemplateOutlet="row; context: { $implicit: item }" /> } } }
-<ng-template #row let-item
+<ng-container
+  *ngTemplateOutlet="
+    row;
+    context: { $implicit: item, posinset: posinsetOf(item), setsize: select.visibleOptions.length }
+  "
+/>
+} } }
+<ng-template #row let-item let-posinset="posinset" let-setsize="setsize"
   ><div
     role="option"
     [id]="select.listId + '-' + item.value"
     [attr.aria-selected]="selected(item)"
     [attr.aria-disabled]="disabled(item) || null"
+    [attr.aria-posinset]="posinset"
+    [attr.aria-setsize]="setsize"
     [attr.data-selected]="selected(item) || null"
     [attr.data-active]="select.snapshot().activeValue === item.value || null"
     [attr.data-disabled]="disabled(item) || null"

@@ -9,14 +9,21 @@
     "vue": "@fex-design/vue/primitive/select",
     "solid": "@fex-design/solid/primitive/select",
     "svelte": "@fex-design/svelte/primitive/select",
-    "angular": "@fex-design/angular/primitive/select"
+    "angular": "@fex-design/angular/primitive/select",
+    "lit": "@fex-design/lit/primitive/select"
   },
   "components": [
     {
       "name": "SelectRoot",
       "layer": "primitive",
       "description": "管理选中、展开和搜索状态。",
-      "props": []
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     },
     {
       "name": "SelectTrigger",
@@ -170,6 +177,11 @@
       "name": "virtual",
       "type": "SelectVirtualOptions",
       "description": "固定行高虚拟化配置。"
+    },
+    {
+      "name": "popover",
+      "type": "boolean",
+      "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
     }
   ],
   "events": [

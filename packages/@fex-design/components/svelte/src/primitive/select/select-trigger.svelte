@@ -4,6 +4,7 @@
     InputStyles,
   } from "@fex-design/core/input/types";
   import type { SelectOption } from "@fex-design/core/select/types";
+  import { handleSelectKeyDown } from "@fex-design/core/select/keyboard";
   import {
     selectClearClassName,
     selectClearableIndicatorClassName,
@@ -80,20 +81,10 @@
     rest.onkeydown?.(
       event as Parameters<NonNullable<typeof rest.onkeydown>>[0],
     );
-    if (event.defaultPrevented) return;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      select.controller.open();
-      select.controller.moveActive(event.key === "ArrowDown" ? 1 : -1);
-    } else if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      select.controller.moveActiveTo(event.key === "Home" ? "first" : "last");
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      select.controller.selectActive();
-    } else if (event.key === "Backspace" && !$snapshot.searchValue)
-      select.controller.removeLastSelected();
-    else if (event.key === "Escape") select.controller.close();
+    handleSelectKeyDown(select.controller, event, {
+      openOnArrows: true,
+      removeOnBackspace: true,
+    });
   }
   function inputPointerdown() {
     select.controller.open();
@@ -111,6 +102,8 @@
     <div
       {...rest}
       use:slot.action
+      tabindex={select.showSearch() ? undefined : 0}
+      aria-haspopup="listbox"
       data-slot="select-trigger"
       data-disabled={select.disabled() || undefined}
       data-warning={rest["data-warning"] ?? select.dataWarning()}

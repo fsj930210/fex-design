@@ -11,7 +11,7 @@ import type { PopoverOptions } from '@fex-design/core/popover/types'
 import { SelectContent, SelectRoot, SelectTrigger } from '@fex-design/vue/primitive/select'
 
 defineOptions({ name: 'Select', inheritAttrs: false })
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   triggerProps?: InstanceType<typeof SelectTrigger>['$props'] | undefined
   contentProps?: InstanceType<typeof SelectContent>['$props'] | undefined
   options: readonly SelectItem<TItem>[]
@@ -30,13 +30,14 @@ const props = defineProps<{
   virtual?: SelectVirtualOptions
   inputProps?: Record<string, unknown>
   getPopupContainer?: PopoverOptions['getPopupContainer']
+  popover?: boolean
   popoverProps?: {
     open?: boolean
     defaultOpen?: boolean
     onOpenChange?: (open: boolean) => void
     [key: string]: unknown
   }
-}>()
+}>(), { popover: true })
 const emit = defineEmits<{
   change: [value: SelectionValue | SelectionValue[] | undefined, meta: unknown]
   search: [keyword: string]
@@ -54,6 +55,7 @@ const resolvedPopoverProps = computed(() => ({
 
 <template>
   <SelectRoot
+    :popover="popover"
     :popover-props="resolvedPopoverProps"
     :open="popoverProps?.open"
     :default-open="popoverProps?.defaultOpen"

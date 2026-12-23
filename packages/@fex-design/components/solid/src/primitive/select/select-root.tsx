@@ -7,10 +7,11 @@ import type {
 } from '@fex-design/core/select/types'
 import { createSelectionController } from '@fex-design/core/selection/create-selection-controller'
 import type { SelectionValue } from '@fex-design/core/selection/types'
-import { createMemo, createUniqueId, type ParentProps } from 'solid-js'
+import { createMemo, createUniqueId, useContext, type ParentProps } from 'solid-js'
 import { createCoreStoreSignal } from '@fex-design/solid/primitives/create-core-store-signal'
 import { Popover } from '../popover'
 import type { PopoverProps } from '../popover'
+import { PopoverContext } from '../popover/popover-context'
 import { SelectContext } from './select-context'
 
 export interface SelectChangeMeta {
@@ -38,9 +39,11 @@ export interface SelectRootProps extends ParentProps {
   maxCount?: number
   'aria-invalid'?: string | boolean | undefined
   'data-warning'?: string | undefined
+  popover?: boolean | undefined
   popoverProps?: Omit<PopoverProps, 'children'>
 }
 export function SelectRoot(props: SelectRootProps) {
+  const parentPopover = useContext(PopoverContext)
   const multiple = () => props.multiple === true
   const selection = createSelectionController({
     get value() {
@@ -117,6 +120,7 @@ export function SelectRoot(props: SelectRootProps) {
       )
   })
   const context = {
+    parentPopover,
     controller,
     snapshot,
     options,
@@ -137,15 +141,19 @@ export function SelectRoot(props: SelectRootProps) {
   }
   return (
     <SelectContext.Provider value={context}>
-      <Popover
-        {...props.popoverProps}
-        disabled={props.disabled}
-        open={snapshot().open}
-        defaultOpen={props.defaultOpen ?? false}
-        onOpenChange={(open) => (open ? controller.open() : controller.close())}
-      >
-        {props.children}
-      </Popover>
+      {props.popover === false ? (
+        props.children
+      ) : (
+        <Popover
+          {...props.popoverProps}
+          disabled={props.disabled}
+          open={snapshot().open}
+          defaultOpen={props.defaultOpen ?? false}
+          onOpenChange={(open) => (open ? controller.open() : controller.close())}
+        >
+          {props.children}
+        </Popover>
+      )}
     </SelectContext.Provider>
   )
 }

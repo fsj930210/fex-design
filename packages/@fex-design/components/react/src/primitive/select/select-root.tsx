@@ -7,10 +7,11 @@ import type {
 } from '@fex-design/core/select/types'
 import { createSelectionController } from '@fex-design/core/selection/create-selection-controller'
 import type { SelectionValue } from '@fex-design/core/selection/types'
-import { type ComponentProps, type ReactNode, useId, useRef } from 'react'
+import { type ComponentProps, type ReactNode, use, useId, useRef } from 'react'
 import { useCoreStore } from '@fex-design/react/hooks/use-core-store'
 import { useMemoizedFn } from '@fex-design/react/hooks/use-memoized-fn'
 import { PopoverRoot } from '@fex-design/react/primitive/popover'
+import { PopoverContext } from '../popover/popover-context'
 import { SelectContext } from './select-context'
 import { splitPopoverOptions } from '@fex-design/core/popover/options'
 
@@ -45,9 +46,11 @@ export interface SelectRootProps extends Omit<
   maxCount?: number
   'aria-invalid'?: ComponentProps<'div'>['aria-invalid']
   'data-warning'?: string | undefined
+  popover?: boolean | undefined
 }
 
 export function SelectRoot(props: SelectRootProps) {
+  const parentPopover = use(PopoverContext)
   const multiple = props.multiple === true
   const optionsRef = useRef({ ...props, multiple })
   Object.assign(optionsRef.current, props, { multiple })
@@ -130,6 +133,7 @@ export function SelectRoot(props: SelectRootProps) {
   return (
     <SelectContext
       value={{
+        parentPopover,
         controller: controllerRef.current,
         options,
         visibleOptions,
@@ -150,15 +154,19 @@ export function SelectRoot(props: SelectRootProps) {
         },
       }}
     >
-      <PopoverRoot
-        {...popoverOptions}
-        open={snapshot.open}
-        defaultOpen={props.defaultOpen}
-        disabled={props.disabled}
-        onOpenChange={handlePopoverOpenChange}
-      >
-        {props.children}
-      </PopoverRoot>
+      {props.popover === false ? (
+        props.children
+      ) : (
+        <PopoverRoot
+          {...popoverOptions}
+          open={snapshot.open}
+          defaultOpen={props.defaultOpen}
+          disabled={props.disabled}
+          onOpenChange={handlePopoverOpenChange}
+        >
+          {props.children}
+        </PopoverRoot>
+      )}
     </SelectContext>
   )
 }

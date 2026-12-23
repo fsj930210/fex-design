@@ -3,6 +3,10 @@
   import { cn } from "@fex-design/utils";
   import { getContext, type ComponentProps, type Snippet } from "svelte";
   import { selectContextKey, type SelectContext } from "./context";
+  import {
+    popoverContextKey,
+    type PopoverContext,
+  } from "../popover/popover-context";
   import PopoverContent from "../popover/popover-content.svelte";
   import PopoverPortal from "../popover/popover-portal.svelte";
   import SelectList from "./select-list.svelte";
@@ -39,6 +43,8 @@
     popupRender?: Snippet<[Snippet, { close: () => void }]>;
   } = $props();
   const select = getContext<SelectContext>(selectContextKey);
+  const inheritedPopover = getContext<PopoverContext | undefined>(popoverContextKey);
+  const popover = select.parentPopover !== inheritedPopover ? inheritedPopover : undefined;
   const close = () => select.controller.close();
 </script>
 
@@ -51,19 +57,34 @@
     />{/if}
 {/snippet}
 
-<PopoverPortal {...portalProps}
-  ><PopoverContent
-    {...popoverContentProps}
+{#snippet body()}
+  {#if popupRender}{@render popupRender(menu, {
+      close,
+    })}{:else}{@render menu()}{/if}{@render footer?.()}
+{/snippet}
+
+{#if popover}
+  <PopoverPortal {...portalProps}
+    ><PopoverContent
+      {...popoverContentProps}
+      role="presentation"
+      class={cn(selectContentClassName, className, popoverContentProps?.class)}
+      style={[
+        "max-width: var(--floating-available-width);",
+        style,
+        popoverContentProps?.style,
+      ]
+        .filter(Boolean)
+        .join(";")}
+    >{@render body()}</PopoverContent
+    ></PopoverPortal
+  >
+{:else}
+  <div
+    role="presentation"
     class={cn(selectContentClassName, className, popoverContentProps?.class)}
-    style={[
-      "max-width: var(--floating-available-width);",
-      style,
-      popoverContentProps?.style,
-    ]
-      .filter(Boolean)
-      .join(";")}
-    >{#if popupRender}{@render popupRender(menu, {
-        close,
-      })}{:else}{@render menu()}{/if}{@render footer?.()}</PopoverContent
-  ></PopoverPortal
->
+    style={[style, popoverContentProps?.style].filter(Boolean).join(";")}
+  >
+    {@render body()}
+  </div>
+{/if}

@@ -12,6 +12,7 @@ import { cn } from '@fex-design/utils'
 import { computed, useAttrs, useSlots, useTemplateRef } from 'vue'
 import { useNativeControlTarget } from '@fex-design/vue/composables/use-native-control-target'
 import type { InputClassNames, InputStyles } from '@fex-design/core/input/types'
+import { handleSelectKeyDown } from '@fex-design/core/select/keyboard'
 import type { CSSProperties } from 'vue'
 import { ChevronDownIcon } from '@fex-design/vue/icons/chevron'
 import { CircleXIcon } from '@fex-design/vue/icons/circle-x'
@@ -50,20 +51,10 @@ const inputAttrs = computed(() => {
   return attrs
 })
 function keydown(event: KeyboardEvent) {
-  if (event.defaultPrevented) return
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    select.controller.open()
-    select.controller.moveActive(event.key === 'ArrowDown' ? 1 : -1)
-  } else if (event.key === 'Home' || event.key === 'End') {
-    event.preventDefault()
-    select.controller.moveActiveTo(event.key === 'Home' ? 'first' : 'last')
-  } else if (event.key === 'Enter') {
-    event.preventDefault()
-    select.controller.selectActive()
-  } else if (event.key === 'Backspace' && !select.snapshot.value.searchValue)
-    select.controller.removeLastSelected()
-  else if (event.key === 'Escape') select.controller.close()
+  handleSelectKeyDown(select.controller, event, {
+    openOnArrows: true,
+    removeOnBackspace: true,
+  })
 }
 function input(event: Event) {
   select.controller.setSearchValue((event.target as HTMLInputElement).value)
@@ -79,7 +70,8 @@ function inputPointerdown() {
       :data-warning="select.dataWarning.value"
       v-bind="{ ...restAttrs, ...trigger.props }"
       :ref="trigger.ref"
-      role="presentation"
+      :tabindex="select.showSearch.value ? undefined : 0"
+      aria-haspopup="listbox"
       data-slot="select-trigger"
       :data-disabled="select.disabled.value || undefined"
       :data-clearable="

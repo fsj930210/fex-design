@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import { groupSelectOptions } from '@fex-design/core/select/filter-options'
-import { getSelectVirtualRange } from '@fex-design/core/select/virtual'
+import { handleSelectKeyDown } from '@fex-design/core/select/keyboard'
+import {
+  findSelectVirtualActiveIndex,
+  getSelectVirtualEntries,
+} from '@fex-design/core/select/virtual-entries'
 import type { SelectOption } from '@fex-design/core/select/types'
 import {
   selectEmptyClassName,
   selectGroupLabelClassName,
   selectListClassName,
   selectLoadingClassName,
-  selectOptionClassName,
-  selectOptionIndicatorClassName,
-  selectOptionLabelClassName,
 } from '@fex-design/components-styles/select'
+import { useVirtualizer } from '@tanstack/vue-virtual'
 import { cn } from '@fex-design/utils'
-import { computed, ref, type StyleValue } from 'vue'
-import { CheckIcon } from '@fex-design/vue/icons/check'
+import { computed, shallowRef, watch, type ComponentPublicInstance, type StyleValue } from 'vue'
+import SelectOptionRow from './select-option-row.vue'
 import { useSelect } from './use-select'
 
 defineOptions({ inheritAttrs: false })
@@ -24,45 +26,85 @@ const props = defineProps<{
   loadingText?: string
 }>()
 const select = useSelect('SelectList')
-const groups = computed(() => groupSelectOptions(select.visibleOptions.value))
 const className = computed(() => cn(selectListClassName, props.class))
-const viewport = ref({ scrollTop: 0, height: 320 })
-const range = computed(() =>
-  select.virtual.value
-    ? getSelectVirtualRange(
-        select.visibleOptions.value.length,
-        viewport.value.scrollTop,
-        viewport.value.height,
-        select.virtual.value,
-      )
+const groups = computed(() => groupSelectOptions(select.visibleOptions.value))
+const optionIndex = computed(
+  () => new Map(select.visibleOptions.value.map((option, index) => [option.value, index])),
+)
+const setsize = computed(() => select.visibleOptions.value.length)
+const entries = computed(() => getSelectVirtualEntries(select.visibleOptions.value))
+const scrollElement = shallowRef<HTMLDivElement | null>(null)
+const virtualizer = useVirtualizer(
+  computed(() => ({
+    count: entries.value.length,
+    getScrollElement: () => scrollElement.value,
+    getItemKey: (index: number) => entries.value[index]?.key ?? index,
+    estimateSize: () => select.virtual.value?.itemHeight ?? 32,
+    overscan: select.virtual.value?.overscan ?? 4,
+    enabled: Boolean(select.virtual.value),
+  })),
+)
+const virtualItems = computed(() => virtualizer.value.getVirtualItems())
+const totalSize = computed(() => virtualizer.value.getTotalSize())
+const fallbackOption: SelectOption = { value: '', label: '' }
+
+function isGroupAt(index: number) {
+  return entries.value[index]?.kind === 'group'
+}
+function groupLabelAt(index: number) {
+  const entry = entries.value[index]
+  return entry?.kind === 'group' ? entry.label : ''
+}
+function optionAt(index: number) {
+  const entry = entries.value[index]
+  return entry?.kind === 'option' ? entry.option : fallbackOption
+}
+function posinsetAt(index: number) {
+  const entry = entries.value[index]
+  return entry?.kind === 'option' ? entry.index + 1 : 1
+}
+function measureElement(element: Element | ComponentPublicInstance | null) {
+  virtualizer.value.measureElement(element instanceof Element ? element : null)
+}
+function posinsetOf(option: SelectOption) {
+  return (optionIndex.value.get(option.value) ?? 0) + 1
+}
+const activeDescendant = computed(() =>
+  select.snapshot.value.activeValue !== undefined
+    ? `${select.listId}-${select.snapshot.value.activeValue}`
     : undefined,
 )
-const virtualItems = computed(() =>
-  range.value ? select.visibleOptions.value.slice(range.value.start, range.value.end) : [],
+function keydown(event: KeyboardEvent) {
+  handleSelectKeyDown(select.controller, event)
+}
+
+watch(
+  () => [
+    select.snapshot.value.interaction,
+    select.snapshot.value.activeValue,
+    select.virtual.value,
+  ] as const,
+  () => {
+    if (!select.virtual.value || select.snapshot.value.interaction !== 'keyboard') return
+    const index = findSelectVirtualActiveIndex(entries.value, select.snapshot.value.activeValue)
+    if (index < 0) return
+    // Keep the keyboard-active option inside the rendered window; `auto` scrolls only when needed.
+    virtualizer.value.scrollToIndex(index, { align: 'auto' })
+  },
 )
-function selected(option: SelectOption) {
-  return select.snapshot.value.selectedValues.includes(option.value)
-}
-function disabled(option: SelectOption) {
-  return option.disabled === true || select.controller.selection.isDisabled(option.value)
-}
-function choose(option: SelectOption) {
-  if (!disabled(option)) select.controller.selectValue(option.value)
-}
-function scroll(event: Event) {
-  const element = event.currentTarget as HTMLDivElement
-  viewport.value = { scrollTop: element.scrollTop, height: element.clientHeight }
-}
 </script>
 <template>
   <div
     v-bind="$attrs"
+    ref="scrollElement"
     :id="select.listId"
     role="listbox"
+    tabindex="0"
+    :aria-activedescendant="activeDescendant"
     :aria-multiselectable="select.multiple.value || undefined"
     :class="className"
     :style="props.style"
-    @scroll="scroll"
+    @keydown="keydown"
   >
     <div v-if="select.loading.value" :class="selectLoadingClassName">
       <slot name="loading">{{ props.loadingText ?? 'Loading…' }}</slot>
@@ -70,58 +112,66 @@ function scroll(event: Event) {
     <div v-else-if="!select.visibleOptions.value.length" :class="selectEmptyClassName">
       <slot name="empty">{{ props.emptyText ?? 'No options' }}</slot>
     </div>
-    <div v-else-if="range" :style="{ height: `${range.totalSize}px`, position: 'relative' }">
-      <div :style="{ position: 'absolute', insetInline: '0', top: `${range.offset}px` }">
+    <div
+      v-else-if="select.virtual.value"
+      :style="{ height: `${totalSize}px`, position: 'relative' }"
+    >
+      <div
+        v-for="virtualItem in virtualItems"
+        :key="String(virtualItem.key)"
+        :ref="measureElement"
+        :data-index="virtualItem.index"
+        class="absolute inset-x-0 top-0"
+        :style="{ transform: `translateY(${virtualItem.start}px)` }"
+      >
         <div
-          v-for="option in virtualItems"
-          :id="`${select.listId}-${option.value}`"
-          :key="option.value"
-          role="option"
-          :aria-selected="selected(option)"
-          :data-selected="selected(option)"
-          :data-active="select.snapshot.value.activeValue === option.value"
-          :class="selectOptionClassName"
-          @pointermove="select.controller.setActiveValue(option.value, 'pointer')"
-          @pointerdown.prevent
-          @click="choose(option)"
+          v-if="isGroupAt(virtualItem.index)"
+          role="presentation"
+          :class="selectGroupLabelClassName"
         >
-          <span :class="selectOptionLabelClassName"
-            ><slot name="option" :option="option">{{ option.label }}</slot></span
-          ><span :class="selectOptionIndicatorClassName"><CheckIcon /></span>
+          {{ groupLabelAt(virtualItem.index) }}
         </div>
+        <SelectOptionRow
+          v-else
+          :option="optionAt(virtualItem.index)"
+          :posinset="posinsetAt(virtualItem.index)"
+          :setsize="setsize"
+        >
+          <template #default="state">
+            <slot
+              name="option"
+              :option="optionAt(virtualItem.index)"
+              :selected="state.selected"
+              :active="state.active"
+              :disabled="state.disabled"
+              >{{ optionAt(virtualItem.index).label }}</slot
+            >
+          </template>
+        </SelectOptionRow>
       </div>
     </div>
     <template v-else v-for="group in groups" :key="group.label ?? 'ungrouped'">
       <div v-if="group.label" role="presentation" :class="selectGroupLabelClassName">
         {{ group.label }}
       </div>
-      <div
+      <SelectOptionRow
         v-for="option in group.options"
-        :id="`${select.listId}-${option.value}`"
         :key="option.value"
-        role="option"
-        :aria-selected="selected(option)"
-        :aria-disabled="disabled(option) || undefined"
-        :data-selected="selected(option)"
-        :data-active="select.snapshot.value.activeValue === option.value"
-        :data-disabled="disabled(option) || undefined"
-        :class="selectOptionClassName"
-        @pointermove="select.controller.setActiveValue(option.value, 'pointer')"
-        @pointerdown.prevent
-        @click="choose(option)"
+        :option="option"
+        :posinset="posinsetOf(option)"
+        :setsize="setsize"
       >
-        <span :class="selectOptionLabelClassName"
-          ><slot
+        <template #default="state">
+          <slot
             name="option"
             :option="option"
-            :selected="selected(option)"
-            :active="select.snapshot.value.activeValue === option.value"
-            :disabled="disabled(option)"
+            :selected="state.selected"
+            :active="state.active"
+            :disabled="state.disabled"
             >{{ option.label }}</slot
-          ></span
-        >
-        <span :class="selectOptionIndicatorClassName"><CheckIcon /></span>
-      </div>
+          >
+        </template>
+      </SelectOptionRow>
     </template>
   </div>
 </template>

@@ -5,8 +5,10 @@ import type {
 } from '@fex-design/core/select/types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import { createContext, useContext, type Accessor } from 'solid-js'
+import type { PopoverContextValue } from '../popover/popover-context'
 
 export interface SelectContextValue {
+  parentPopover: PopoverContextValue | undefined
   controller: SelectController
   snapshot: Accessor<ReturnType<SelectController['getSnapshot']>>
   options: Accessor<readonly SelectOption[]>

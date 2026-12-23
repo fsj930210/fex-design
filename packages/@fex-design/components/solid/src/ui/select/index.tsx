@@ -47,6 +47,7 @@ export interface SelectProps<TItem extends object = SelectOption> extends Omit<
   maxTagCount?: number
   virtual?: SelectVirtualOptions
   inputProps?: SelectInputProps
+  popover?: boolean | undefined
   popoverProps?: SelectPopoverProps
   getPopupContainer?: PopoverProps['getPopupContainer']
   emptyContent?: JSX.Element
@@ -74,6 +75,7 @@ function SelectView<TItem extends object = SelectOption>(props: SelectProps<TIte
     'triggerProps',
     'contentProps',
     'inputProps',
+    'popover',
     'popoverProps',
     'getPopupContainer',
     'emptyContent',
@@ -100,6 +102,7 @@ function SelectView<TItem extends object = SelectOption>(props: SelectProps<TIte
       loading={local.loading}
       maxCount={local.maxCount}
       virtual={local.virtual}
+      popover={local.popover}
       popoverProps={{ ...local.popoverProps, getPopupContainer: local.getPopupContainer }}
       open={local.popoverProps?.open}
       defaultOpen={local.popoverProps?.defaultOpen}

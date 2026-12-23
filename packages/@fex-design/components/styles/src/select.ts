@@ -46,8 +46,11 @@ export const selectContentClassName = [
 export const selectListClassName =
   'max-h-[inherit] overflow-y-auto p-1 overscroll-contain outline-none'
 export const selectOptionClassName = [
-  'group/select-option relative flex min-h-8 cursor-default select-none items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
+  'group/select-option peer relative flex min-h-8 cursor-default select-none items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
   'data-[active=true]:bg-muted-background data-[disabled=true]:cursor-not-allowed data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
+  // 相邻高亮项（选中 / active）的底色连成一块时，交接处不要圆角，只保留整块外缘圆角
+  'peer-data-[selected=true]:rounded-t-none peer-data-[active=true]:rounded-t-none',
+  'has-[+[data-selected=true]]:rounded-b-none has-[+[data-active=true]]:rounded-b-none',
   selectableItemSelectedClassName,
 ].join(' ')
 export const selectOptionLabelClassName = 'min-w-0 flex-1 truncate'

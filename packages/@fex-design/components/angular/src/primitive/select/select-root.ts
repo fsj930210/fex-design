@@ -10,6 +10,7 @@ import { createSelectionController } from '@fex-design/core/selection/create-sel
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import type { PopoverOptions } from '@fex-design/core/popover/types'
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -73,6 +74,7 @@ export class SelectRoot implements OnChanges, OnInit {
     return this.loadingState()
   }
   @Input() disabled = false
+  readonly popoverEnabled = input(true, { alias: 'popover', transform: booleanAttribute })
   @Input() popoverProps: PopoverOptions = {}
   @Input() virtual: SelectVirtualOptions | undefined
   @Input() maxCount: number | undefined
@@ -162,7 +164,7 @@ export class SelectRoot implements OnChanges, OnInit {
 
     this.popover.connectOptions(() => ({
       ...this.popoverProps,
-      open: this.snapshot().open,
+      open: this.popoverEnabled() ? this.snapshot().open : false,
       defaultOpen: this.defaultOpen,
       disabled: this.disabled,
     }))

@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/kbd",
     "solid": "@fex-design/solid/ui/kbd",
     "svelte": "@fex-design/svelte/ui/kbd",
-    "angular": "@fex-design/angular/ui/kbd"
+    "angular": "@fex-design/angular/ui/kbd",
+    "lit": "@fex-design/lit/ui/kbd"
   },
   "props": [],
   "events": [],

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { Kbd } from '@fex-design/angular/primitive/kbd'
+import { Kbd } from '@fex-design/angular/ui/kbd'
 @Component({
   selector: 'kbd-ui-basic-example',
   standalone: true,

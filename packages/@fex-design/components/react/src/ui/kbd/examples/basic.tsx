@@ -1,1 +1,5 @@
-export { Basic } from '@fex-design/react/primitive/kbd/examples/basic'
+import { Kbd } from '@fex-design/react/ui/kbd'
+
+export function Basic() {
+  return <Kbd>⌘</Kbd>
+}

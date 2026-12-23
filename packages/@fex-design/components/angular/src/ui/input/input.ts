@@ -17,6 +17,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
+  forwardRef,
   input,
   output,
   signal,
@@ -110,7 +111,7 @@ abstract class InputBase extends FormControlBase<string> {
     InputSuffix,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: Input, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Input), multi: true }],
   host: { '[class]': 'groupClassName', 'data-slot': 'input-group', role: 'group' },
   templateUrl: './input.html',
 })
@@ -134,7 +135,7 @@ export class Input extends InputBase {
     EyeOffIcon,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: InputPassword, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputPassword), multi: true }],
   host: { '[class]': 'groupClassName', 'data-slot': 'input-group', role: 'group' },
   templateUrl: './input-password.html',
 })
@@ -162,7 +163,7 @@ export class InputPassword extends InputBase {
     Button,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: InputSearch, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputSearch), multi: true }],
   host: { '[class]': 'groupClassName', 'data-slot': 'input-group', role: 'group' },
   templateUrl: './input-search.html',
 })

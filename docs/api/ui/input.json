@@ -9,15 +9,10 @@
     "vue": "@fex-design/vue/ui/input",
     "solid": "@fex-design/solid/ui/input",
     "svelte": "@fex-design/svelte/ui/input",
-    "angular": "@fex-design/angular/ui/input"
+    "angular": "@fex-design/angular/ui/input",
+    "lit": "@fex-design/lit/ui/input"
   },
   "components": [
-    {
-      "name": "Input",
-      "layer": "ui",
-      "description": "带结构区域和可清除能力的单行输入。",
-      "props": []
-    },
     {
       "name": "InputPassword",
       "layer": "ui",

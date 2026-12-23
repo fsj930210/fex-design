@@ -1,5 +1,6 @@
 export { default as Alert } from './alert.svelte'
 export { default as AlertIcon } from './alert-icon.svelte'
+export { default as AlertContent } from './alert-content.svelte'
 export { default as AlertTitle } from './alert-title.svelte'
 export { default as AlertDescription } from './alert-description.svelte'
 export { default as AlertAction } from './alert-action.svelte'

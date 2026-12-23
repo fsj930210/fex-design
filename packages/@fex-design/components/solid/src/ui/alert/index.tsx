@@ -1,13 +1,6 @@
 import { mergeStyle } from '@fex-design/solid/primitives/merge-style'
 import type { AlertUiOptions } from '@fex-design/core/alert/types'
-import {
-  alertActionClassName,
-  alertCloseClassName,
-  alertContentClassName,
-  alertDescriptionClassName,
-  alertIconClassName,
-  alertTitleClassName,
-} from '@fex-design/components-styles/alert'
+import { alertCloseClassName } from '@fex-design/components-styles/alert'
 import { cn } from '@fex-design/utils'
 import { createSignal, Show, splitProps, type JSX } from 'solid-js'
 import { Dynamic } from 'solid-js/web'
@@ -18,6 +11,11 @@ import { InfoIcon } from '@fex-design/solid/icons/info'
 import { TriangleAlertIcon } from '@fex-design/solid/icons/triangle-alert'
 import {
   Alert as PrimitiveAlert,
+  AlertAction,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
   type AlertProps as PrimitiveAlertProps,
 } from '@fex-design/solid/primitive/alert'
 
@@ -63,47 +61,36 @@ export function Alert(props: AlertProps) {
         style={mergeStyle(local.style, local.styles?.root)}
       >
         {local.showIcon ? (
-          <span
+          <AlertIcon
             aria-hidden="true"
-            data-slot="alert-icon"
-            class={cn(alertIconClassName, local.classNames?.icon)}
+            class={local.classNames?.icon}
             style={local.styles?.icon}
           >
             {local.icon ?? <Dynamic component={icons[type()]} />}
-          </span>
+          </AlertIcon>
         ) : null}
-        <div
-          data-slot="alert-content"
-          class={cn(alertContentClassName, local.classNames?.content)}
+        <AlertContent
+          class={local.classNames?.content}
           style={local.styles?.content}
         >
           {local.title ? (
-            <div
-              data-slot="alert-title"
-              class={cn(alertTitleClassName, local.classNames?.title)}
-              style={local.styles?.title}
-            >
+            <AlertTitle class={local.classNames?.title} style={local.styles?.title}>
               {local.title}
-            </div>
+            </AlertTitle>
           ) : null}
           {local.description || local.children ? (
-            <div
-              data-slot="alert-description"
-              class={cn(alertDescriptionClassName, local.classNames?.description)}
+            <AlertDescription
+              class={local.classNames?.description}
               style={local.styles?.description}
             >
               {local.description ?? local.children}
-            </div>
+            </AlertDescription>
           ) : null}
-        </div>
+        </AlertContent>
         {local.action ? (
-          <div
-            data-slot="alert-action"
-            class={cn(alertActionClassName, local.classNames?.action)}
-            style={local.styles?.action}
-          >
+          <AlertAction class={local.classNames?.action} style={local.styles?.action}>
             {local.action}
-          </div>
+          </AlertAction>
         ) : null}
         {local.closable ? (
           <button

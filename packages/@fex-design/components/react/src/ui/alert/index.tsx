@@ -4,18 +4,16 @@ import { CircleXIcon } from '@fex-design/react/icons/circle-x'
 import { InfoIcon } from '@fex-design/react/icons/info'
 import { TriangleAlertIcon } from '@fex-design/react/icons/triangle-alert'
 import { XIcon } from '@fex-design/react/icons/x'
-import {
-  alertActionClassName,
-  alertCloseClassName,
-  alertContentClassName,
-  alertDescriptionClassName,
-  alertIconClassName,
-  alertTitleClassName,
-} from '@fex-design/components-styles/alert'
+import { alertCloseClassName } from '@fex-design/components-styles/alert'
 import { cn } from '@fex-design/utils'
 import { useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 import {
   Alert as PrimitiveAlert,
+  AlertAction,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
   type AlertProps as PrimitiveAlertProps,
 } from '@fex-design/react/primitive/alert'
 
@@ -61,47 +59,30 @@ export function Alert({
       style={{ ...style, ...styles?.root }}
     >
       {showIcon ? (
-        <span
+        <AlertIcon
           aria-hidden="true"
-          data-slot="alert-icon"
-          className={cn(alertIconClassName, classNames?.icon)}
+          className={classNames?.icon}
           style={styles?.icon}
         >
           {icon ?? <BuiltinIcon />}
-        </span>
+        </AlertIcon>
       ) : null}
-      <div
-        data-slot="alert-content"
-        className={cn(alertContentClassName, classNames?.content)}
-        style={styles?.content}
-      >
+      <AlertContent className={classNames?.content} style={styles?.content}>
         {title ? (
-          <div
-            data-slot="alert-title"
-            className={cn(alertTitleClassName, classNames?.title)}
-            style={styles?.title}
-          >
+          <AlertTitle className={classNames?.title} style={styles?.title}>
             {title}
-          </div>
+          </AlertTitle>
         ) : null}
         {description || children ? (
-          <div
-            data-slot="alert-description"
-            className={cn(alertDescriptionClassName, classNames?.description)}
-            style={styles?.description}
-          >
+          <AlertDescription className={classNames?.description} style={styles?.description}>
             {description ?? children}
-          </div>
+          </AlertDescription>
         ) : null}
-      </div>
+      </AlertContent>
       {action ? (
-        <div
-          data-slot="alert-action"
-          className={cn(alertActionClassName, classNames?.action)}
-          style={styles?.action}
-        >
+        <AlertAction className={classNames?.action} style={styles?.action}>
           {action}
-        </div>
+        </AlertAction>
       ) : null}
       {closable ? (
         <button

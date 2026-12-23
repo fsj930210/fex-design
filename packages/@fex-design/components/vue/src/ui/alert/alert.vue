@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import type { AlertClassNames, AlertOptions, AlertStyles } from '@fex-design/core/alert/types'
-import {
-  alertActionClassName,
-  alertCloseClassName,
-  alertContentClassName,
-  alertDescriptionClassName,
-  alertIconClassName,
-  alertTitleClassName,
-} from '@fex-design/components-styles/alert'
+import { alertCloseClassName } from '@fex-design/components-styles/alert'
 import { cn } from '@fex-design/utils'
 import { computed, ref, type StyleValue, useAttrs } from 'vue'
 import { CircleCheckIcon } from '@fex-design/vue/icons/circle-check'
@@ -16,6 +9,11 @@ import { CircleXIcon } from '@fex-design/vue/icons/circle-x'
 import { InfoIcon } from '@fex-design/vue/icons/info'
 import { TriangleAlertIcon } from '@fex-design/vue/icons/triangle-alert'
 import PrimitiveAlert from '@fex-design/vue/primitive/alert/alert-root.vue'
+import PrimitiveAlertIcon from '@fex-design/vue/primitive/alert/alert-icon.vue'
+import PrimitiveAlertContent from '@fex-design/vue/primitive/alert/alert-content.vue'
+import PrimitiveAlertTitle from '@fex-design/vue/primitive/alert/alert-title.vue'
+import PrimitiveAlertDescription from '@fex-design/vue/primitive/alert/alert-description.vue'
+import PrimitiveAlertAction from '@fex-design/vue/primitive/alert/alert-action.vue'
 
 defineOptions({ name: 'Alert', inheritAttrs: false })
 const props = withDefaults(
@@ -55,45 +53,37 @@ function close(event: MouseEvent) {
     :class="[attrs.class, classNames?.root]"
     :style="[attrs.style, styles?.root]"
   >
-    <span
+    <PrimitiveAlertIcon
       v-if="showIcon"
       aria-hidden="true"
-      data-slot="alert-icon"
-      :class="cn(alertIconClassName, classNames?.icon)"
+      :class="classNames?.icon"
       :style="styles?.icon"
     >
       <slot name="icon"><component :is="builtinIcon" /></slot>
-    </span>
-    <div
-      data-slot="alert-content"
-      :class="cn(alertContentClassName, classNames?.content)"
-      :style="styles?.content"
-    >
-      <div
+    </PrimitiveAlertIcon>
+    <PrimitiveAlertContent :class="classNames?.content" :style="styles?.content">
+      <PrimitiveAlertTitle
         v-if="title || $slots.title"
-        data-slot="alert-title"
-        :class="cn(alertTitleClassName, classNames?.title)"
+        :class="classNames?.title"
         :style="styles?.title"
       >
         <slot name="title">{{ title }}</slot>
-      </div>
-      <div
+      </PrimitiveAlertTitle>
+      <PrimitiveAlertDescription
         v-if="description || $slots.default"
-        data-slot="alert-description"
-        :class="cn(alertDescriptionClassName, classNames?.description)"
+        :class="classNames?.description"
         :style="styles?.description"
       >
         <slot>{{ description }}</slot>
-      </div>
-    </div>
-    <div
+      </PrimitiveAlertDescription>
+    </PrimitiveAlertContent>
+    <PrimitiveAlertAction
       v-if="$slots.action"
-      data-slot="alert-action"
-      :class="cn(alertActionClassName, classNames?.action)"
+      :class="classNames?.action"
       :style="styles?.action"
     >
       <slot name="action" />
-    </div>
+    </PrimitiveAlertAction>
     <button
       v-if="closable"
       type="button"

@@ -1,5 +1,6 @@
 export { AlertRoot, Alert, type AlertProps, type AlertRootProps } from './alert-root'
 export { AlertIcon, type AlertIconProps } from './alert-icon'
+export { AlertContent, type AlertContentProps } from './alert-content'
 export { AlertTitle, type AlertTitleProps } from './alert-title'
 export { AlertDescription, type AlertDescriptionProps } from './alert-description'
 export { AlertAction, type AlertActionProps } from './alert-action'

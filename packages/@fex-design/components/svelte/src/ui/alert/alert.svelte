@@ -4,14 +4,7 @@
     AlertOptions,
     AlertStyles,
   } from "@fex-design/core/alert/types";
-  import {
-    alertActionClassName,
-    alertCloseClassName,
-    alertContentClassName,
-    alertDescriptionClassName,
-    alertIconClassName,
-    alertTitleClassName,
-  } from "@fex-design/components-styles/alert";
+  import { alertCloseClassName } from "@fex-design/components-styles/alert";
   import { cn } from "@fex-design/utils";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
@@ -21,6 +14,11 @@
   import InfoIcon from "@fex-design/svelte/icons/info.svelte";
   import TriangleAlertIcon from "@fex-design/svelte/icons/triangle-alert.svelte";
   import PrimitiveAlert from "@fex-design/svelte/primitive/alert/alert.svelte";
+  import PrimitiveAlertIcon from "@fex-design/svelte/primitive/alert/alert-icon.svelte";
+  import PrimitiveAlertContent from "@fex-design/svelte/primitive/alert/alert-content.svelte";
+  import PrimitiveAlertTitle from "@fex-design/svelte/primitive/alert/alert-title.svelte";
+  import PrimitiveAlertDescription from "@fex-design/svelte/primitive/alert/alert-description.svelte";
+  import PrimitiveAlertAction from "@fex-design/svelte/primitive/alert/alert-action.svelte";
 
   interface Props
     extends Omit<HTMLAttributes<HTMLDivElement>, "title">, AlertOptions {
@@ -71,10 +69,9 @@
     style={[style, styles?.root].filter(Boolean).join(";")}
   >
     {#if showIcon}
-      <span
+      <PrimitiveAlertIcon
         aria-hidden="true"
-        data-slot="alert-icon"
-        class={cn(alertIconClassName, classNames?.icon)}
+        class={classNames?.icon}
         style={styles?.icon}
       >
         {#if icon}
@@ -88,48 +85,34 @@
         {:else}
           <InfoIcon />
         {/if}
-      </span>
+      </PrimitiveAlertIcon>
     {/if}
-    <div
-      data-slot="alert-content"
-      class={cn(alertContentClassName, classNames?.content)}
-      style={styles?.content}
-    >
+    <PrimitiveAlertContent class={classNames?.content} style={styles?.content}>
       {#if title}
-        <div
-          data-slot="alert-title"
-          class={cn(alertTitleClassName, classNames?.title)}
-          style={styles?.title}
-        >
+        <PrimitiveAlertTitle class={classNames?.title} style={styles?.title}>
           {@render title()}
-        </div>
+        </PrimitiveAlertTitle>
       {/if}
       {#if description}
-        <div
-          data-slot="alert-description"
-          class={cn(alertDescriptionClassName, classNames?.description)}
+        <PrimitiveAlertDescription
+          class={classNames?.description}
           style={styles?.description}
         >
           {@render description()}
-        </div>
+        </PrimitiveAlertDescription>
       {:else if children}
-        <div
-          data-slot="alert-description"
-          class={cn(alertDescriptionClassName, classNames?.description)}
+        <PrimitiveAlertDescription
+          class={classNames?.description}
           style={styles?.description}
         >
           {@render children()}
-        </div>
+        </PrimitiveAlertDescription>
       {/if}
-    </div>
+    </PrimitiveAlertContent>
     {#if action}
-      <div
-        data-slot="alert-action"
-        class={cn(alertActionClassName, classNames?.action)}
-        style={styles?.action}
-      >
+      <PrimitiveAlertAction class={classNames?.action} style={styles?.action}>
         {@render action()}
-      </div>
+      </PrimitiveAlertAction>
     {/if}
     {#if closable}
       <button

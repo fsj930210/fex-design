@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/alert",
     "solid": "@fex-design/solid/primitive/alert",
     "svelte": "@fex-design/svelte/primitive/alert",
-    "angular": "@fex-design/angular/primitive/alert"
+    "angular": "@fex-design/angular/primitive/alert",
+    "lit": "@fex-design/lit/primitive/alert"
   },
   "props": [
     {
@@ -18,7 +19,12 @@
       "default": "info",
       "description": "反馈语义。",
       "editor": "enum",
-      "options": ["success", "info", "warning", "error"]
+      "options": [
+        "success",
+        "info",
+        "warning",
+        "error"
+      ]
     },
     {
       "name": "variant",
@@ -26,29 +32,70 @@
       "default": "filled",
       "description": "视觉变体。",
       "editor": "enum",
-      "options": ["filled", "outlined", "solid"]
+      "options": [
+        "filled",
+        "outlined",
+        "solid"
+      ]
     },
-    { "name": "children", "type": "FrameworkNode", "description": "组合内容。" }
+    {
+      "name": "children",
+      "type": "FrameworkNode",
+      "description": "组合内容。"
+    }
   ],
   "events": [],
   "cssVariables": [
-    { "name": "--alert-color", "description": "当前实例主色。" },
-    { "name": "--alert-color-foreground", "description": "solid 前景色。" },
-    { "name": "--alert-color-background", "description": "filled 背景色。" },
-    { "name": "--alert-color-border", "description": "边框色。" },
+    {
+      "name": "--alert-color",
+      "description": "当前实例主色。"
+    },
+    {
+      "name": "--alert-color-foreground",
+      "description": "solid 前景色。"
+    },
+    {
+      "name": "--alert-color-background",
+      "description": "filled 背景色。"
+    },
+    {
+      "name": "--alert-color-border",
+      "description": "边框色。"
+    },
     {
       "name": "--alert-color-{success|info|warning|error}{|-foreground|-background|-border}",
       "description": "覆盖对应反馈类型的组件颜色。"
     }
   ],
   "demos": [
-    { "id": "basic", "title": "基本展示" },
-    { "id": "types", "title": "Type" },
-    { "id": "variants", "title": "Variant" },
-    { "id": "closable", "title": "可关闭" },
-    { "id": "carousel", "title": "循环公告" },
-    { "id": "custom", "title": "自定义图标与操作" },
-    { "id": "direction", "title": "LTR 与 RTL" },
+    {
+      "id": "basic",
+      "title": "基本展示"
+    },
+    {
+      "id": "types",
+      "title": "Type"
+    },
+    {
+      "id": "variants",
+      "title": "Variant"
+    },
+    {
+      "id": "closable",
+      "title": "可关闭"
+    },
+    {
+      "id": "carousel",
+      "title": "循环公告"
+    },
+    {
+      "id": "custom",
+      "title": "自定义图标与操作"
+    },
+    {
+      "id": "direction",
+      "title": "LTR 与 RTL"
+    },
     {
       "id": "css-variables",
       "title": "CSS 变量",
@@ -77,28 +124,66 @@
         "angular": "@fex-design/angular/primitive/alert"
       },
       "props": [
-        { "name": "type", "type": "AlertType", "default": "info", "description": "反馈语义。" },
+        {
+          "name": "type",
+          "type": "AlertType",
+          "default": "info",
+          "description": "反馈语义。"
+        },
         {
           "name": "variant",
           "type": "AlertVariant",
           "default": "filled",
           "description": "视觉变体。"
         },
-        { "name": "children", "type": "FrameworkNode", "description": "组合内容。" }
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "组合内容。"
+        }
       ],
       "events": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "组合内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "组合内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "内容投影。" }],
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "内容投影。"
+            }
+          ],
           "slotLabel": "Content projection"
         }
       }
@@ -116,20 +201,55 @@
         "svelte": "@fex-design/svelte/primitive/alert",
         "angular": "@fex-design/angular/primitive/alert"
       },
-      "props": [{ "name": "children", "type": "FrameworkNode", "description": "图标内容。" }],
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "图标内容。"
+        }
+      ],
       "events": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "图标内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "图标内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "图标内容投影。" }],
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "图标内容投影。"
+            }
+          ],
           "slotLabel": "Content projection"
         }
       }
@@ -147,20 +267,55 @@
         "svelte": "@fex-design/svelte/primitive/alert",
         "angular": "@fex-design/angular/primitive/alert"
       },
-      "props": [{ "name": "children", "type": "FrameworkNode", "description": "标题内容。" }],
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "标题内容。"
+        }
+      ],
       "events": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "标题内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "标题内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "标题内容投影。" }],
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "标题内容投影。"
+            }
+          ],
           "slotLabel": "Content projection"
         }
       }
@@ -178,20 +333,55 @@
         "svelte": "@fex-design/svelte/primitive/alert",
         "angular": "@fex-design/angular/primitive/alert"
       },
-      "props": [{ "name": "children", "type": "FrameworkNode", "description": "描述内容。" }],
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "描述内容。"
+        }
+      ],
       "events": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "描述内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "描述内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "描述内容投影。" }],
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "描述内容投影。"
+            }
+          ],
           "slotLabel": "Content projection"
         }
       }
@@ -209,38 +399,106 @@
         "svelte": "@fex-design/svelte/primitive/alert",
         "angular": "@fex-design/angular/primitive/alert"
       },
-      "props": [{ "name": "children", "type": "FrameworkNode", "description": "操作内容。" }],
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "操作内容。"
+        }
+      ],
       "events": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "操作内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "操作内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "操作内容投影。" }],
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "操作内容投影。"
+            }
+          ],
           "slotLabel": "Content projection"
         }
       }
     }
   ],
   "frameworks": {
-    "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-    "vue": {
-      "omitProps": ["children"],
-      "typeOverrides": { "FrameworkNode": "VNodeChild" },
-      "slots": [{ "name": "default", "description": "内容。" }]
+    "react": {
+      "typeOverrides": {
+        "FrameworkNode": "ReactNode"
+      },
+      "slots": []
     },
-    "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-    "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+    "vue": {
+      "omitProps": [
+        "children"
+      ],
+      "typeOverrides": {
+        "FrameworkNode": "VNodeChild"
+      },
+      "slots": [
+        {
+          "name": "default",
+          "description": "内容。"
+        }
+      ]
+    },
+    "solid": {
+      "typeOverrides": {
+        "FrameworkNode": "JSX.Element"
+      },
+      "slots": []
+    },
+    "svelte": {
+      "typeOverrides": {
+        "FrameworkNode": "Snippet"
+      },
+      "slots": []
+    },
     "angular": {
-      "omitProps": ["children"],
-      "typeOverrides": { "FrameworkNode": "never" },
-      "slots": [{ "name": "default", "description": "内容投影。" }],
+      "omitProps": [
+        "children"
+      ],
+      "typeOverrides": {
+        "FrameworkNode": "never"
+      },
+      "slots": [
+        {
+          "name": "default",
+          "description": "内容投影。"
+        }
+      ],
       "slotLabel": "Content projection"
     }
   }

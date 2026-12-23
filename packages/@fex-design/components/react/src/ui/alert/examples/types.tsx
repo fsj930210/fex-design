@@ -1,13 +1,23 @@
 import { Alert } from '@fex-design/react/ui/alert'
+import { CircleCheckIcon } from '@fex-design/react/icons/circle-check'
+import { CircleXIcon } from '@fex-design/react/icons/circle-x'
+import { InfoIcon } from '@fex-design/react/icons/info'
+import { TriangleAlertIcon } from '@fex-design/react/icons/triangle-alert'
 import type { CSSProperties } from 'react'
+
+const items = [
+  ['success', '操作成功', CircleCheckIcon],
+  ['info', '信息提示', InfoIcon],
+  ['warning', '请注意当前配置', TriangleAlertIcon],
+  ['error', '操作失败', CircleXIcon],
+] as const
 
 export default function Types() {
   return (
     <div className="grid w-full gap-3">
-      <Alert type="success" showIcon title="操作成功" />
-      <Alert type="info" showIcon title="信息提示" />
-      <Alert type="warning" showIcon title="请注意当前配置" />
-      <Alert type="error" showIcon title="操作失败" />
+      {items.map(([type, title, Icon]) => (
+        <Alert key={type} type={type} showIcon icon={<Icon />} title={title} />
+      ))}
       <Alert
         type="info"
         showIcon

@@ -1,0 +1,30 @@
+<div
+  sortable
+  #root="sortable"
+  [items]="items()"
+  [canDrop]="canDrop"
+  [class]="rootClass"
+  (itemsChange)="onChange($event)"
+>
+  <div [sortableRegion]="rootContainerId" [class]="classNames.children">
+    @for (id of root.previewItemsOf(rootContainerId); track id) {
+      <sortable-tree-node
+        [id]="id"
+        [containerId]="rootContainerId"
+        [items]="previewItems()"
+        [expandedKeys]="expandedKeys()"
+        [onToggle]="toggle"
+      />
+    }
+  </div>
+  <div sortableOverlay [class]="classNames.overlayShell">
+    @if (activeId(); as activeId) {
+      <sortable-tree-row
+        [id]="activeId"
+        [depth]="overlayDepth(activeId)"
+        [leaf]="true"
+        [elevated]="true"
+      />
+    }
+  </div>
+</div>

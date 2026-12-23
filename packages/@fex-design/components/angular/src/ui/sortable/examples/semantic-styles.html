@@ -1,0 +1,17 @@
+<div class="grid w-full gap-3">
+  <div
+    sortable
+    [items]="items()"
+    [classNames]="semanticClassNames"
+    [styles]="semanticStyles"
+    (itemsChange)="onChange($event)"
+  >
+    <ng-template #item let-id>
+      {{ id }}
+      <button sortableHandle></button>
+    </ng-template>
+  </div>
+  <p class="text-muted-foreground text-xs">
+    classNames 与 styles 分别作用于 root、item、handle、overlay。
+  </p>
+</div>

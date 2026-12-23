@@ -1,0 +1,14 @@
+<div class="grid w-full gap-3">
+  <!-- 一个 Root 下多个区域：跨容器拖拽由 core 统一处理，变更一次性给完整 items。 -->
+  <div
+    sortable
+    [class]="classNames.board"
+    [items]="items()"
+    [regions]="regions"
+    [classNames]="boardClassNames"
+    (itemsChange)="onChange($event)"
+  ></div>
+  <p [class]="classNames.feedback">
+    待办 {{ items().todo?.length ?? 0 }} 项 / 已完成 {{ items().done?.length ?? 0 }} 项
+  </p>
+</div>

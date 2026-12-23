@@ -1,0 +1,15 @@
+<div class="grid w-full gap-3">
+  <div
+    sortable
+    [class]="ui.list"
+    [items]="items()"
+    [classNames]="cardClassNames"
+    (itemsChange)="onChange($event)"
+  >
+    <!-- 已有组件直接放进行内容，不额外包一层 DOM -->
+    <ng-template #item let-id let-index="index">
+      <sortable-task-card [taskId]="id" [taskIndex]="index + 1" />
+    </ng-template>
+  </div>
+  <p [class]="ui.feedback">拖动卡片调整发布顺序：{{ titlesOf(items()) }}</p>
+</div>

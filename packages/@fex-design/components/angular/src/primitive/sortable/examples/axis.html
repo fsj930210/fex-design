@@ -1,0 +1,37 @@
+<div class="grid w-full gap-3">
+  <section class="grid gap-2">
+    <span [class]="classNames.columnTitle">纵向（默认）：按 Y 轴判断换位</span>
+    <div
+      sortable
+      #verticalRoot="sortable"
+      [class]="classNames.list"
+      [items]="vertical()"
+      (itemsChange)="onVerticalChange($event)"
+    >
+      @for (id of verticalRoot.previewItemsOf(); track id) {
+      <div [sortableItem]="id" [class]="classNames.row">{{ id }}</div>
+      }
+      <div sortableOverlay #verticalOverlay="sortableOverlay" [class]="classNames.row">
+        @if (verticalOverlay.activeId(); as activeId) { {{ activeId }} }
+      </div>
+    </div>
+  </section>
+  <section class="grid gap-2">
+    <span [class]="classNames.columnTitle">横向：按 X 轴判断换位</span>
+    <div
+      sortable
+      #horizontalRoot="sortable"
+      axis="x"
+      [class]="classNames.axis"
+      [items]="horizontal()"
+      (itemsChange)="onHorizontalChange($event)"
+    >
+      @for (id of horizontalRoot.previewItemsOf(); track id) {
+      <div [sortableItem]="id" [class]="axisItemClass">{{ id }}</div>
+      }
+      <div sortableOverlay #horizontalOverlay="sortableOverlay" [class]="axisItemClass">
+        @if (horizontalOverlay.activeId(); as activeId) { {{ activeId }} }
+      </div>
+    </div>
+  </section>
+</div>

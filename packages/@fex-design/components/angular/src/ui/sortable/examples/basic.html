@@ -1,0 +1,11 @@
+<div class="grid w-full gap-3">
+  <div
+    sortable
+    [items]="items()"
+    [classNames]="rowClassNames"
+    (itemsChange)="onChange($event)"
+    (dragStart)="onDragStart($event)"
+    (dragCancel)="onDragCancel($event)"
+  ></div>
+  <p [class]="classNames.feedback">{{ hint() }}</p>
+</div>

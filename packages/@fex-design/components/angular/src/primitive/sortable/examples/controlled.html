@@ -1,0 +1,33 @@
+<div class="grid w-full gap-3">
+  <div class="flex flex-wrap items-center gap-2">
+    <button button variant="outlined" (click)="reset()">重置顺序</button>
+    <button button variant="outlined" (click)="reverse()">外部逆序</button>
+    <span [class]="classNames.feedback">{{ hint() }}</span>
+  </div>
+  <div
+    sortable
+    #root="sortable"
+    [class]="classNames.list"
+    [items]="items()"
+    (itemsChange)="onChange($event)"
+    (dragStart)="onDragStart($event)"
+    (dragOver)="onDragOver($event)"
+    (drop)="onDrop($event)"
+    (dragEnd)="onDragEnd($event)"
+    (dragCancel)="onDragCancel($event)"
+  >
+    @for (id of root.previewItemsOf(); track id) {
+    <div [sortableItem]="id" [class]="classNames.row">{{ id }}</div>
+    }
+    <div sortableOverlay #overlay="sortableOverlay" [class]="classNames.row">
+      @if (overlay.activeId(); as activeId) { {{ activeId }} }
+    </div>
+  </div>
+  <ul [class]="classNames.feedback">
+    @if (events().length === 0) {
+    <li>尚未发生拖拽事件</li>
+    } @for (event of events(); track event.key) {
+    <li>{{ event.text }}</li>
+    }
+  </ul>
+</div>

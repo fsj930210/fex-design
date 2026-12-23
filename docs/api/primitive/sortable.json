@@ -1,0 +1,719 @@
+{
+  "name": "Sortable",
+  "slug": "sortable",
+  "layer": "primitive",
+  "status": "stable",
+  "description": "指针拖拽排序的原子部件：状态、命中与指针会话由 core 统一管理，五个框架共享同一套行为。",
+  "importPath": {
+    "react": "@fex-design/react/primitive/sortable",
+    "vue": "@fex-design/vue/primitive/sortable",
+    "solid": "@fex-design/solid/primitive/sortable",
+    "svelte": "@fex-design/svelte/primitive/sortable",
+    "angular": "@fex-design/angular/primitive/sortable",
+    "lit": "@fex-design/lit/primitive/sortable"
+  },
+  "props": [],
+  "events": [],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础用法",
+      "description": "默认整行可拖拽，松手后按新顺序回调完整数据源。"
+    },
+    {
+      "id": "handle",
+      "title": "拖拽把手",
+      "description": "把手放在行首、行中还是行尾完全由你决定，同一个列表里三种位置可以同时存在；activation 设为 handle 后只有把手能起拖。"
+    },
+    {
+      "id": "multi-container",
+      "title": "跨容器排序",
+      "description": "一个根下多个区域，跨区域拖拽一次性给出完整 items。"
+    },
+    {
+      "id": "tree",
+      "title": "树形排序",
+      "description": "自己递归拼行，Sortable 负责手势与排序；每一层一个容器，只在同一层内换位置，节点连同子树一起移动。"
+    },
+    {
+      "id": "overlay",
+      "title": "拖拽浮层",
+      "description": "浮层是 item 的视觉副本：内容由调用方渲染，样式沿用 item，位置与位移由 core 提供。"
+    },
+    {
+      "id": "controlled",
+      "title": "外部受控",
+      "description": "外部改顺序，并从事件回调观察完整的拖拽生命周期。"
+    },
+    {
+      "id": "axis",
+      "title": "排序方向",
+      "description": "纵向按 Y 轴、横向按 X 轴判断换位。"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS 变量",
+      "description": "切换两组主题变量，观察背景、边框、圆角与文字颜色随 Root 继承。"
+    },
+    {
+      "id": "custom-render",
+      "title": "自定义渲染",
+      "description": "已有业务卡片组件零改造接入：组件不引用任何 Sortable API，Item 只把拖拽能力贴上去。"
+    },
+    {
+      "id": "logic",
+      "title": "useSortable",
+      "description": "使用公开逻辑入口手写 DOM，不引入任何 Sortable 部件。"
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "--sortable-item-radius",
+      "description": "Item 与 Overlay 的圆角。"
+    },
+    {
+      "name": "--sortable-item-border-color",
+      "description": "Item 与 Overlay 的边框颜色。"
+    },
+    {
+      "name": "--sortable-item-background",
+      "description": "Item 与 Overlay 的背景色。"
+    },
+    {
+      "name": "--sortable-item-hover-background",
+      "description": "Item 悬停背景色。"
+    },
+    {
+      "name": "--sortable-item-color",
+      "description": "Item 与 Overlay 的文字颜色。"
+    }
+  ],
+  "components": [
+    {
+      "name": "SortableRoot",
+      "slug": "sortable-root",
+      "layer": "primitive",
+      "status": "stable",
+      "nativeElement": "div",
+      "description": "排序根容器。Angular 使用属性指令 div[sortable]，并通过 exportAs 暴露 previewItemsOf()。",
+      "importPath": {
+        "react": "@fex-design/react/primitive/sortable",
+        "vue": "@fex-design/vue/primitive/sortable",
+        "solid": "@fex-design/solid/primitive/sortable",
+        "svelte": "@fex-design/svelte/primitive/sortable",
+        "angular": "@fex-design/angular/primitive/sortable"
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "SortableItems",
+          "description": "数据源顺序：单容器用 id 数组，多容器用 { containerId: id[] }。id 只是你数据里稳定唯一的键：不必叫 id，也不必是业务对象本身。"
+        },
+        {
+          "name": "axis",
+          "type": "'x' | 'y'",
+          "default": "y",
+          "description": "判断换位的主轴。",
+          "editor": "enum",
+          "options": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "containerId",
+          "type": "string",
+          "default": "default",
+          "description": "根容器注册的容器 id，需与 items 的键一致。"
+        },
+        {
+          "name": "activation",
+          "type": "SortableActivation[]",
+          "default": "['item']",
+          "description": "允许起拖的区域集合：item（整项）、handle（只有把手）。",
+          "editor": "tags"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | SortableId[]",
+          "description": "true 禁用全部；数组禁用指定项。"
+        },
+        {
+          "name": "animation",
+          "type": "SortableMotionOptions",
+          "description": "换位动画的 duration 与 easing。"
+        },
+        {
+          "name": "canDrop",
+          "type": "(context: SortableDropContext<TItems>) => boolean",
+          "description": "松手前的最终校验，返回 false 时按取消处理。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "parameters": [
+            {
+              "name": "items",
+              "type": "SortableItems"
+            }
+          ],
+          "description": "顺序真正变化时给出完整数据，与受控/非受控无关。"
+        },
+        {
+          "name": "onDragStart",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragStartEvent"
+            }
+          ],
+          "description": "起拖时给出 active 位置与起始矩形。"
+        },
+        {
+          "name": "onDragMove",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragMoveEvent"
+            }
+          ],
+          "description": "指针移动时给出增量位移与当前 over 位置。"
+        },
+        {
+          "name": "onDragOver",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragOverEvent"
+            }
+          ],
+          "description": "over 目标变化时触发。"
+        },
+        {
+          "name": "onDrop",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDropEvent"
+            }
+          ],
+          "description": "松手且通过 canDrop 校验时触发。"
+        },
+        {
+          "name": "onDragEnd",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragEndEvent"
+            }
+          ],
+          "description": "每次拖拽都以它收尾，dropped 表示是否提交。"
+        },
+        {
+          "name": "onDragCancel",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragCancelEvent"
+            }
+          ],
+          "description": "Esc、pointercancel 或程序取消时触发，且不再触发 dragEnd。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "description": "渲染拖拽中的实时顺序。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "ReactNode 或 (state: SortableRootRenderState) => ReactNode；函数形式给出拖拽中的 items。"
+            }
+          ]
+        },
+        "solid": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "(state: SortableRootRenderState) => JSX.Element，state 含拖拽中的 items。"
+            }
+          ]
+        },
+        "svelte": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "children snippet，参数 items 为拖拽中的实时顺序。"
+            }
+          ]
+        },
+        "vue": {
+          "events": [
+            {
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": "SortableItems"
+                }
+              ],
+              "description": "顺序真正变化时给出完整数据。"
+            },
+            {
+              "name": "drag-start",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragStartEvent"
+                }
+              ],
+              "description": "起拖时触发。"
+            },
+            {
+              "name": "drag-move",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragMoveEvent"
+                }
+              ],
+              "description": "指针移动时触发。"
+            },
+            {
+              "name": "drag-over",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragOverEvent"
+                }
+              ],
+              "description": "over 目标变化时触发。"
+            },
+            {
+              "name": "drop",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDropEvent"
+                }
+              ],
+              "description": "松手且通过 canDrop 校验时触发。"
+            },
+            {
+              "name": "drag-end",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragEndEvent"
+                }
+              ],
+              "description": "每次拖拽都以它收尾。"
+            },
+            {
+              "name": "drag-cancel",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragCancelEvent"
+                }
+              ],
+              "description": "取消拖拽时触发。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "作用域插槽，参数 items 为拖拽中的实时顺序。"
+            }
+          ],
+          "slotLabel": "Slots"
+        },
+        "angular": {
+          "events": [
+            {
+              "name": "itemsChange",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": "SortableItems"
+                }
+              ],
+              "description": "顺序真正变化时给出完整数据。"
+            },
+            {
+              "name": "dragStart",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragStartEvent"
+                }
+              ],
+              "description": "起拖时触发。"
+            },
+            {
+              "name": "dragMove",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragMoveEvent"
+                }
+              ],
+              "description": "指针移动时触发。"
+            },
+            {
+              "name": "dragOver",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragOverEvent"
+                }
+              ],
+              "description": "over 目标变化时触发。"
+            },
+            {
+              "name": "drop",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDropEvent"
+                }
+              ],
+              "description": "松手且通过 canDrop 校验时触发。"
+            },
+            {
+              "name": "dragEnd",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragEndEvent"
+                }
+              ],
+              "description": "每次拖拽都以它收尾。"
+            },
+            {
+              "name": "dragCancel",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragCancelEvent"
+                }
+              ],
+              "description": "取消拖拽时触发。"
+            }
+          ],
+          "slots": [],
+          "slotLabel": "Members"
+        }
+      }
+    },
+    {
+      "name": "SortableItem",
+      "slug": "sortable-item",
+      "layer": "primitive",
+      "status": "stable",
+      "nativeElement": "div",
+      "description": "可排序项。负责注册元素、输出 data 属性与拖拽几何样式；Angular 使用 div[sortableItem]。",
+      "importPath": {
+        "react": "@fex-design/react/primitive/sortable",
+        "vue": "@fex-design/vue/primitive/sortable",
+        "solid": "@fex-design/solid/primitive/sortable",
+        "svelte": "@fex-design/svelte/primitive/sortable",
+        "angular": "@fex-design/angular/primitive/sortable"
+      },
+      "props": [
+        {
+          "name": "id",
+          "type": "SortableId",
+          "description": "该项在 items 中的 id。"
+        },
+        {
+          "name": "containerId",
+          "type": "string",
+          "default": "default",
+          "description": "所属容器 id，多容器场景必填。"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "项内容，函数形式可拿到 DOM 属性与拖拽状态。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "ReactNode 或 ({ props, state }) => ReactNode；props 需展开到元素，state 含 active 与 dragging。"
+            }
+          ]
+        },
+        "solid": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "JSX.Element 或 (state) => JSX.Element，state 含 active 与 dragging。"
+            }
+          ]
+        },
+        "svelte": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "children snippet，参数含需展开的 props 与 state。"
+            }
+          ]
+        },
+        "vue": {
+          "slots": [
+            {
+              "name": "default",
+              "description": "项内容，作用域参数 state 含 active 与 dragging。"
+            }
+          ]
+        },
+        "angular": {
+          "slots": [],
+          "slotLabel": "Members"
+        }
+      }
+    },
+    {
+      "name": "SortableHandle",
+      "slug": "sortable-handle",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "拖拽把手，默认渲染内置 Button；只输出 data-sortable-handle 标记，是否可拖由 activation 决定。Angular 使用 button[sortableHandle]。",
+      "importPath": {
+        "react": "@fex-design/react/primitive/sortable",
+        "vue": "@fex-design/vue/primitive/sortable",
+        "solid": "@fex-design/solid/primitive/sortable",
+        "svelte": "@fex-design/svelte/primitive/sortable",
+        "angular": "@fex-design/angular/primitive/sortable"
+      },
+      "props": [
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "default": "text",
+          "description": "透传给内置 Button 的视觉类型。"
+        },
+        {
+          "name": "color",
+          "type": "ButtonColor",
+          "description": "透传给内置 Button 的语义色。"
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "description": "透传给内置 Button 的尺寸。"
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "default": "button",
+          "description": "按钮原生 type，默认不提交表单。"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "把手内容，通常是图标。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "ReactNode；通常是图标。"
+            }
+          ]
+        },
+        "solid": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "JSX.Element；通常是图标。"
+            }
+          ]
+        },
+        "svelte": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "默认内容，通常是图标。"
+            }
+          ]
+        },
+        "vue": {
+          "slots": [
+            {
+              "name": "default",
+              "description": "把手内容。"
+            }
+          ]
+        },
+        "angular": {
+          "slots": [],
+          "slotLabel": "Members"
+        }
+      }
+    },
+    {
+      "name": "SortableOverlay",
+      "slug": "sortable-overlay",
+      "layer": "primitive",
+      "status": "stable",
+      "nativeElement": "div",
+      "description": "跟随指针的拖拽浮层，默认挂到 body，只消费 core 给出的位置与位移。Angular 使用 div[sortableOverlay]。",
+      "importPath": {
+        "react": "@fex-design/react/primitive/sortable",
+        "vue": "@fex-design/vue/primitive/sortable",
+        "solid": "@fex-design/solid/primitive/sortable",
+        "svelte": "@fex-design/svelte/primitive/sortable",
+        "angular": "@fex-design/angular/primitive/sortable"
+      },
+      "props": [
+        {
+          "name": "container",
+          "type": "Element | HTMLElement",
+          "default": "body",
+          "description": "挂载容器，默认 document.body；Vue 使用 to。"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "浮层内容，函数形式可拿到当前拖拽项。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "ReactNode 或 (state: SortableOverlayRenderState) => ReactNode，state 含 activeId。"
+            }
+          ]
+        },
+        "solid": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "(state) => JSX.Element，state 含 activeId。"
+            }
+          ]
+        },
+        "svelte": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "children snippet，参数含 activeId 与 style。"
+            }
+          ]
+        },
+        "vue": {
+          "props": [
+            {
+              "name": "to",
+              "type": "string | HTMLElement",
+              "default": "body",
+              "description": "Teleport 目标。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "浮层内容，参数含 activeId 与 style。"
+            }
+          ]
+        },
+        "angular": {
+          "slots": [],
+          "slotLabel": "Members"
+        }
+      }
+    },
+    {
+      "name": "SortableRegion",
+      "slug": "sortable-region",
+      "layer": "primitive",
+      "status": "stable",
+      "nativeElement": "div",
+      "description": "额外的排序区域，让同一个根下拥有多个容器。Angular 使用 div[sortableRegion]。",
+      "importPath": {
+        "react": "@fex-design/react/primitive/sortable",
+        "vue": "@fex-design/vue/primitive/sortable",
+        "solid": "@fex-design/solid/primitive/sortable",
+        "svelte": "@fex-design/svelte/primitive/sortable",
+        "angular": "@fex-design/angular/primitive/sortable"
+      },
+      "props": [
+        {
+          "name": "containerId",
+          "type": "string",
+          "description": "区域对应的容器 id，需与 items 的键一致。"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "区域内容，通常包含标题与若干 SortableItem。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "ReactNode。"
+            }
+          ]
+        },
+        "solid": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "JSX.Element。"
+            }
+          ]
+        },
+        "svelte": {
+          "slots": [
+            {
+              "name": "children",
+              "description": "默认内容。"
+            }
+          ]
+        },
+        "vue": {
+          "slots": [
+            {
+              "name": "default",
+              "description": "区域内容。"
+            }
+          ]
+        },
+        "angular": {
+          "slots": [],
+          "slotLabel": "Members"
+        }
+      }
+    }
+  ]
+}

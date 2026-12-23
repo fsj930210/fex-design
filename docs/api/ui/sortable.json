@@ -1,0 +1,532 @@
+{
+  "name": "Sortable UI",
+  "slug": "sortable",
+  "layer": "ui",
+  "status": "stable",
+  "description": "直接使用的 Sortable 与 SortableHandle。",
+  "importPath": {
+    "react": "@fex-design/react/ui/sortable",
+    "vue": "@fex-design/vue/ui/sortable",
+    "solid": "@fex-design/solid/ui/sortable",
+    "svelte": "@fex-design/svelte/ui/sortable",
+    "angular": "@fex-design/angular/ui/sortable",
+    "lit": "@fex-design/lit/ui/sortable"
+  },
+  "props": [],
+  "events": [],
+  "slots": [],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础用法",
+      "description": "只给 items 就渲染整组行与浮层：整行可拖拽，松手后按新顺序回调完整数据源。"
+    },
+    {
+      "id": "handle",
+      "title": "拖拽把手",
+      "description": "把 SortableHandle 放进行内容即可，位置（行首、行中、行尾）完全由你的排版决定；配合 activation 只允许把手起拖。"
+    },
+    {
+      "id": "multi-container",
+      "title": "跨容器排序",
+      "description": "对象 items 配 regions 渲染多个区域，跨区域拖拽一次性给出完整 items。"
+    },
+    {
+      "id": "overlay",
+      "title": "拖拽浮层",
+      "description": "浮层自动复用行内容，位置与位移由 core 提供。"
+    },
+    {
+      "id": "tree",
+      "title": "树形排序",
+      "description": "不用 Tree，示例自己在 renderRows 里递归拼行交给 Sortable 当可拖项；每层一个容器，只允许同层换位，拖父级时整棵子树跟着换位。"
+    },
+    {
+      "id": "custom-render",
+      "title": "自定义渲染",
+      "description": "已有业务卡片只认 id 与 index，排序能力由 Sortable 包在外壳上。"
+    },
+    {
+      "id": "controlled",
+      "title": "外部受控",
+      "description": "外部改顺序，并从事件回调观察完整的拖拽生命周期。"
+    },
+    {
+      "id": "axis",
+      "title": "排序方向",
+      "description": "纵向按 Y 轴、横向按 X 轴判断换位。"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS 变量",
+      "description": "切换两组主题变量，观察背景、边框、圆角与文字颜色随 Root 继承。"
+    },
+    {
+      "id": "semantic-styles",
+      "title": "语义化样式",
+      "description": "classNames 与 styles 按 root、item、handle、overlay 分别作用。"
+    }
+  ],
+  "components": [
+    {
+      "name": "Sortable",
+      "slug": "sortable",
+      "layer": "ui",
+      "status": "stable",
+      "description": "按 items + 行内容渲染整组排序列表，组合 Primitive Root / Item / Region / Overlay；行区可以整体交给调用方（renderRows），此时用 UI 入口导出的 SortableRegion / SortableItem 拼行。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/ui/sortable",
+        "vue": "@fex-design/vue/ui/sortable",
+        "solid": "@fex-design/solid/ui/sortable",
+        "svelte": "@fex-design/svelte/ui/sortable",
+        "angular": "@fex-design/angular/ui/sortable"
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "SortableItems",
+          "description": "数据源顺序：id 数组为单容器，{ containerId: id[] } 为多容器。id 只是你数据里稳定唯一的键：不必叫 id，也不必是业务对象本身。",
+          "required": true
+        },
+        {
+          "name": "renderItem",
+          "type": "SortableRenderItem",
+          "description": "行内容，参数为 id 与 { index }；行与浮层共用，缺省渲染 id 文本。",
+          "default": "id"
+        },
+        {
+          "name": "renderRows",
+          "type": "FrameworkNode",
+          "description": "接管整块行区：行不是一张列表时（树、分组、任意自定义行）用它，内置行不再渲染，区域与行由你组合 SortableRegion / SortableItem 自己拼，renderItem 只留给浮层。"
+        },
+        {
+          "name": "overlay",
+          "type": "boolean",
+          "default": "true",
+          "description": "拖拽时渲染跟随指针的浮层副本；不传 classNames.overlay / styles.overlay 时沿用 item 的样式。",
+          "editor": "boolean"
+        },
+        {
+          "name": "regions",
+          "type": "SortableRegionConfig[]",
+          "description": "多容器区域的顺序与标题；缺省按 items 键顺序渲染。"
+        },
+        {
+          "name": "axis",
+          "type": "'x' | 'y'",
+          "default": "y",
+          "description": "判断换位的主轴。",
+          "editor": "enum",
+          "options": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "activation",
+          "type": "SortableActivation[]",
+          "default": "['item']",
+          "description": "允许起拖的区域集合：item、handle。只写 handle 时行内其他位置不响应拖拽。",
+          "editor": "tags"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | SortableId[]",
+          "description": "true 禁用全部；数组禁用指定项。"
+        },
+        {
+          "name": "animation",
+          "type": "SortableMotionOptions",
+          "description": "换位动画的 duration 与 easing。"
+        },
+        {
+          "name": "canDrop",
+          "type": "(context: SortableDropContext) => boolean",
+          "description": "松手前的最终校验，返回 false 按取消处理。"
+        },
+        {
+          "name": "classNames",
+          "type": "SortableClassNames",
+          "description": "按部件设置类名：root、item、handle、overlay、region、regionLabel；handle 作用到 SortableHandle。"
+        },
+        {
+          "name": "styles",
+          "type": "SortableStyles",
+          "description": "按部件设置行内样式，键与 classNames 一致。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "parameters": [
+            {
+              "name": "items",
+              "type": "SortableItems"
+            }
+          ],
+          "description": "顺序真正变化时给出完整数据。"
+        },
+        {
+          "name": "onDragStart",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragStartEvent"
+            }
+          ],
+          "description": "越过起拖阈值后触发一次。"
+        },
+        {
+          "name": "onDragMove",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragMoveEvent"
+            }
+          ],
+          "description": "拖拽期间每次指针移动触发。"
+        },
+        {
+          "name": "onDragOver",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragOverEvent"
+            }
+          ],
+          "description": "over 目标变化时触发。"
+        },
+        {
+          "name": "onDrop",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDropEvent"
+            }
+          ],
+          "description": "松手且通过 canDrop 校验时触发。"
+        },
+        {
+          "name": "onDragEnd",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragEndEvent"
+            }
+          ],
+          "description": "每次拖拽以它收尾，dropped 表示是否提交。"
+        },
+        {
+          "name": "onDragCancel",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "SortableDragCancelEvent"
+            }
+          ],
+          "description": "Esc、pointercancel 或程序取消时触发，之后不再触发 dragEnd。"
+        }
+      ],
+      "slots": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "SortableRenderItem": "(id: SortableId, state: { index: number }) => ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "renderItem"
+          ],
+          "typeOverrides": {
+            "SortableStyles": "Partial<Record<SortableSemanticPart, StyleValue>>"
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "行内容作用域插槽，参数 { id, index }；行与浮层共用，未提供时渲染 id 文本。"
+            }
+          ],
+          "slotLabel": "Slots",
+          "events": [
+            {
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": "SortableItems"
+                }
+              ],
+              "description": "顺序真正变化时给出完整数据。"
+            },
+            {
+              "name": "drag-start",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragStartEvent"
+                }
+              ],
+              "description": "越过起拖阈值后触发一次。"
+            },
+            {
+              "name": "drag-move",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragMoveEvent"
+                }
+              ],
+              "description": "拖拽期间每次指针移动触发。"
+            },
+            {
+              "name": "drag-over",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragOverEvent"
+                }
+              ],
+              "description": "over 目标变化时触发。"
+            },
+            {
+              "name": "drop",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDropEvent"
+                }
+              ],
+              "description": "松手且通过 canDrop 校验时触发。"
+            },
+            {
+              "name": "drag-end",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragEndEvent"
+                }
+              ],
+              "description": "每次拖拽以它收尾。"
+            },
+            {
+              "name": "drag-cancel",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragCancelEvent"
+                }
+              ],
+              "description": "取消拖拽时触发。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "SortableRenderItem": "(id: SortableId, state: { index: number }) => JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "SortableRenderItem": "Snippet<[{ id: string; index: number }]>",
+            "SortableStyles": "Partial<Record<SortableSemanticPart, string>>"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "renderItem"
+          ],
+          "typeOverrides": {
+            "SortableStyles": "Partial<Record<SortableSemanticPart, string>>"
+          },
+          "slots": [
+            {
+              "name": "#item",
+              "description": "行内容模板，上下文 { $implicit, id, index }；行与浮层共用，省略时渲染 id 文本。"
+            }
+          ],
+          "slotLabel": "Content projection",
+          "events": [
+            {
+              "name": "itemsChange",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": "SortableItems"
+                }
+              ],
+              "description": "顺序真正变化时给出完整数据。"
+            },
+            {
+              "name": "dragStart",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragStartEvent"
+                }
+              ],
+              "description": "越过起拖阈值后触发一次。"
+            },
+            {
+              "name": "dragMove",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragMoveEvent"
+                }
+              ],
+              "description": "拖拽期间每次指针移动触发。"
+            },
+            {
+              "name": "dragOver",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragOverEvent"
+                }
+              ],
+              "description": "over 目标变化时触发。"
+            },
+            {
+              "name": "drop",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDropEvent"
+                }
+              ],
+              "description": "松手且通过 canDrop 校验时触发。"
+            },
+            {
+              "name": "dragEnd",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragEndEvent"
+                }
+              ],
+              "description": "每次拖拽以它收尾。"
+            },
+            {
+              "name": "dragCancel",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "SortableDragCancelEvent"
+                }
+              ],
+              "description": "取消拖拽时触发。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SortableHandle",
+      "slug": "sortable-handle",
+      "layer": "ui",
+      "status": "stable",
+      "description": "拖拽把手：由调用方放进行内容的任意位置，可替换内部图标。",
+      "nativeElement": "button",
+      "importPath": {
+        "react": "@fex-design/react/ui/sortable",
+        "vue": "@fex-design/vue/ui/sortable",
+        "solid": "@fex-design/solid/ui/sortable",
+        "svelte": "@fex-design/svelte/ui/sortable",
+        "angular": "@fex-design/angular/ui/sortable"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "把手内容；省略时渲染内置抓取图标。"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "把手内容，未提供时渲染内置图标。"
+            }
+          ],
+          "slotLabel": "Slots"
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "children",
+              "description": "把手内容，未提供时渲染内置图标。"
+            }
+          ],
+          "slotLabel": "Snippet"
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "把手内容投影，未投影时渲染内置图标。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    }
+  ],
+  "frameworks": {
+    "react": {
+      "typeOverrides": {
+        "FrameworkNode": "ReactNode"
+      }
+    },
+    "vue": {
+      "typeOverrides": {
+        "FrameworkNode": "VNode"
+      }
+    },
+    "solid": {
+      "typeOverrides": {
+        "FrameworkNode": "JSX.Element"
+      }
+    },
+    "svelte": {
+      "typeOverrides": {
+        "FrameworkNode": "Snippet"
+      }
+    },
+    "angular": {
+      "typeOverrides": {
+        "FrameworkNode": "TemplateRef<unknown>"
+      }
+    }
+  }
+}

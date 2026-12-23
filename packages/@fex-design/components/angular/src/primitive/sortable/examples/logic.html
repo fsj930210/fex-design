@@ -1,0 +1,23 @@
+<div class="grid w-full gap-3">
+  <div #container class="grid gap-2">
+    @for (id of previewIds(); track id) {
+    <div
+      #item
+      (pointerdown)="onPointerDown($event, id)"
+      [class]="itemClass"
+      [style]="styleOf(id)"
+      [attr.data-active]="sortable.getItemState(id).active ? 'true' : null"
+    >
+      <span [class]="classNames.rowTitle">{{ rowOf(id).title }}</span>
+      <span [class]="classNames.rowMeta">{{ rowOf(id).meta }}</span>
+    </div>
+    }
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button button variant="outlined" (click)="shiftFirst()">arrayMove(0 → 末位)</button>
+    <span [class]="classNames.feedback">
+      activeId={{ sortable.snapshot().activeId ?? 'null' }} / dragging={{
+      sortable.snapshot().dragging }}
+    </span>
+  </div>
+</div>

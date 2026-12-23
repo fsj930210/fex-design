@@ -1,14 +1,18 @@
-import type { SortableId } from '@fex-design/core/sortable/types'
-import type { createSortableAction } from '@fex-design/svelte/actions/sortable'
+import type { SortableControllerSnapshot, SortableItems } from '@fex-design/core/sortable/types'
+import type { createSortableAction } from './sortable-action'
 
 export const sortableContextKey = Symbol('sortable')
 
-export interface SortableContext {
-  sortable: ReturnType<typeof createSortableAction<any>>
-  snapshot: () => ReturnType<
-    ReturnType<typeof createSortableAction<any>>['controller']['getSnapshot']
-  >
-  styleToString: (style: object) => string
+export interface SortableContextValue {
+  sortable: ReturnType<typeof createSortableAction<SortableItems>>
+  snapshot: () => SortableControllerSnapshot
 }
 
-export type SortableOverlaySnippet = [{ activeId: SortableId; style: string }]
+export function styleToString(style: object) {
+  return Object.entries(style as Record<string, string | number | undefined>)
+    .filter(([, value]) => value !== undefined)
+    .map(
+      ([key, value]) => `${key.replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`)}:${value}`,
+    )
+    .join(';')
+}

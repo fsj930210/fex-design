@@ -2,6 +2,8 @@ import type { RectLike, SortableId, SortableMotionOptions, SortableMotionStyle }
 
 export interface SortableMotionTarget {
   getRect: () => RectLike | null
+  /** 可选元素引用：用于去重与清理已脱离文档的旧目标（节点重建时旧 ref 不一定会被清理）。 */
+  element?: Element
 }
 
 export class SortableMotionRegistry {
@@ -11,6 +13,15 @@ export class SortableMotionRegistry {
 
   register(id: SortableId, target: SortableMotionTarget) {
     const targets = this.targets.get(id) ?? new Set<SortableMotionTarget>()
+    // 同一元素重复注册（框架每次渲染都传新的内联 ref）直接忽略，避免 Set 无限增长。
+    // 注意不能在这里清理脱离文档的目标：Solid 等框架会先创建脱离文档的节点并触发 ref，
+    // 随后才插入文档，提前清理会把刚注册的有效目标删掉。
+    if (
+      target.element &&
+      Array.from(targets).some((existing) => existing.element === target.element)
+    ) {
+      return () => {}
+    }
     targets.add(target)
     this.targets.set(id, targets)
 
@@ -23,10 +34,10 @@ export class SortableMotionRegistry {
   }
 
   measureFirst() {
+    this.prune()
     this.firstRects.clear()
     for (const [id, targets] of this.targets) {
-      const firstTarget = targets.values().next().value as SortableMotionTarget | undefined
-      const rect = firstTarget?.getRect()
+      const rect = pickRect(targets)
       if (rect) {
         this.firstRects.set(id, rect)
       }
@@ -34,15 +45,15 @@ export class SortableMotionRegistry {
   }
 
   measureLast(options: SortableMotionOptions = {}, notify?: () => void) {
-    const duration = options.duration ?? 180
-    const easing = options.easing ?? 'cubic-bezier(.2, 0, 0, 1)'
+    this.prune()
+    const duration = options.duration ?? 250
+    const easing = options.easing ?? 'ease'
     const nextStyles = new Map<SortableId, SortableMotionStyle>()
     const movingIds: SortableId[] = []
 
     for (const [id, targets] of this.targets) {
-      const firstTarget = targets.values().next().value as SortableMotionTarget | undefined
       const first = this.firstRects.get(id)
-      const last = firstTarget?.getRect()
+      const last = pickRect(targets)
       if (!first || !last) {
         continue
       }
@@ -88,4 +99,35 @@ export class SortableMotionRegistry {
     this.firstRects.clear()
     this.styles.clear()
   }
+
+  /** 移除已脱离文档的旧目标（节点重建的框架旧 ref 不一定会执行 cleanup）。 */
+  private prune() {
+    const stale: Array<[SortableId, SortableMotionTarget]> = []
+    for (const [id, targets] of this.targets) {
+      for (const target of targets) {
+        if (target.element && !target.element.isConnected) stale.push([id, target])
+      }
+    }
+    for (const [id, target] of stale) {
+      const targets = this.targets.get(id)
+      targets?.delete(target)
+      if (targets && targets.size === 0) this.targets.delete(id)
+    }
+  }
+}
+
+/**
+ * 取该 id 当前仍挂在文档里的最后一个有效目标矩形。
+ * 取最后一个是因为节点重建的框架会先登记旧节点、再把新节点追加到末尾；
+ * 仍存活的旧节点（未被清理的重复注册）与新节点位置一致，取末尾始终对应最新 DOM。
+ */
+function pickRect(targets: Set<SortableMotionTarget>): RectLike | null {
+  let picked: RectLike | null = null
+  for (const target of targets) {
+    if (target.element && !target.element.isConnected) continue
+    const rect = target.getRect()
+    if (!rect || (rect.width <= 0 && rect.height <= 0)) continue
+    picked = rect
+  }
+  return picked
 }

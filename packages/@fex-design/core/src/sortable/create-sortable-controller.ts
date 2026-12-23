@@ -1,61 +1,57 @@
 import {
   DEFAULT_SORTABLE_CONTAINER_ID,
   findSortableLocation,
-  moveSortableItem,
+  isSameSortableItems,
   normalizeSortableItems,
   restoreSortableItems,
 } from './containers'
+import { resolveDropTarget, type ResolvedDropTarget } from './drop-target'
+import { acceptDropTarget } from './drop-acceptance'
+import { commitDrop, toOverLocation } from './drop-commit'
+import { getDragOffset, hasPassedActivationDistance } from './drag-offset'
+import { toRect } from './geometry'
+import { isSortableActivationAllowed, isSortableDisabled } from './handle'
+import { captureLayout, type SortableLayout } from './layout'
 import { SortableMotionRegistry } from './motion'
+import { createSortableEventEmitter, type SortableDragSource } from './events'
+import { createSortableRegistry, getItemKey } from './registry'
+import { itemStyle, motionStyle, overlayStyle } from './styles'
+import { resetSortableSnapshot } from './snapshot'
+import type { SortablePointerInput, SortablePointerMoveInput } from './pointer'
 import type {
+  SortableActivation,
   SortableAxis,
+  SortableCancelReason,
+  SortableControllerOptions,
   SortableControllerSnapshot,
+  SortableDragLocation,
   SortableId,
   SortableItems,
   SortableMotionOptions,
   SortableOverlayRect,
+  SortablePoint,
 } from './types'
 
-// 相邻换位使用重叠阈值，而不是指针刚过中心点就换位，避免拖动时来回抖动。
-const SORTABLE_SWAP_OVERLAP_RATIO = 0.35
-const POINTER_ACTIVATION_DISTANCE = 4
+export { SORTABLE_OVERLAY_Z_INDEX } from './styles'
+export type { SortableControllerOptions } from './types'
 
-export interface SortableControllerOptions<TItems extends SortableItems> {
-  items: TItems
-  axis?: SortableAxis | undefined
-  animation?: SortableMotionOptions | undefined
-  onChange?: ((items: TItems) => void) | undefined
+interface PointerDrag extends SortableDragSource {
+  /**
+   * 拖拽开始时冻结的布局。
+   *
+   * 命中判定必须只读这份快照：换位动画期间元素带着位移补偿，实时矩形会漂移
+   * 上百像素，阈值跟着漂移就会在临界点来回横跳。
+   */
+  layout: SortableLayout
+  start: SortablePoint
 }
 
-export interface SortablePointerInput {
-  button: number
-  clientX: number
-  clientY: number
-  currentTarget: HTMLElement
-  preventDefault?: () => void
-}
-
-export interface SortablePointerMoveInput {
-  clientX: number
-  clientY: number
-  preventDefault?: () => void
-}
-
-interface SortablePointerDrag {
-  id: SortableId
-  containerId: string
-  activeRect: SortableOverlayRect
-}
-
-type Listener = () => void
-
-export function createSortableController<TItems extends SortableItems>({
-  items,
-  axis,
-  animation,
-  onChange,
-}: SortableControllerOptions<TItems>) {
-  let originalItems = items
-  let previewItems = normalizeSortableItems(items)
+export function createSortableController<TItems extends SortableItems>(
+  initialOptions: SortableControllerOptions<TItems>,
+) {
+  let options = initialOptions
+  let sourceItems = normalizeSortableItems(options.items)
+  let previewItems = sourceItems
   let snapshot: SortableControllerSnapshot = {
     activeId: null,
     activeContainerId: null,
@@ -67,20 +63,34 @@ export function createSortableController<TItems extends SortableItems>({
     activeRect: null,
     motionVersion: 0,
   }
-  let pointerDrag: SortablePointerDrag | null = null
-  let pointerStart = { x: 0, y: 0 }
+  let pointerDrag: PointerDrag | null = null
+  /**
+   * 最近一次被接受的落点。
+   *
+   * 预览顺序与 over 都从这里出：两套判定会各走各的，出现「顺序换了但固定区
+   * 没换」这类不一致。
+   */
+  let accepted: ResolvedDropTarget | null = null
 
-  const listeners = new Set<Listener>()
-  let listenersQueued = false
-  const itemElements = new Map<string, HTMLElement>()
-  const containerElements = new Map<string, HTMLElement>()
+  const listeners = new Set<() => void>()
   const motion = new SortableMotionRegistry()
+  const registry = createSortableRegistry(motion)
+  const { itemElements, handleElements } = registry
+  let listenersQueued = false
+
+  const emitter = createSortableEventEmitter<TItems>({
+    getOptions: () => options,
+    getSnapshot: () => snapshot,
+    getPreviewItems: () => restoreSortableItems(options.items, previewItems),
+    findSourceLocation: (id) => findSourceLocation(id),
+    getOverLocation: () => getOverLocation(),
+  })
 
   function getSnapshot() {
     return snapshot
   }
 
-  function subscribe(listener: Listener) {
+  function subscribe(listener: () => void) {
     listeners.add(listener)
     return () => listeners.delete(listener)
   }
@@ -90,12 +100,11 @@ export function createSortableController<TItems extends SortableItems>({
     listenersQueued = true
     queueMicrotask(() => {
       listenersQueued = false
-      for (const listener of listeners) {
-        listener()
-      }
+      for (const listener of listeners) listener()
     })
   }
 
+  /** 只通知“快照变化”，不承载业务语义；pointer 驱动下才递增 motionVersion。 */
   function notify() {
     snapshot = { ...snapshot, motionVersion: snapshot.motionVersion + 1 }
     scheduleListeners()
@@ -106,86 +115,86 @@ export function createSortableController<TItems extends SortableItems>({
     scheduleListeners()
   }
 
+  /**
+   * 同步外部配置。拖拽中冻结数据源快照，受控 props 回流不会改写当前手势。
+   * 这里只更新 controller 内部状态、不主动通知：pull 型绑定（React 的
+   * useSyncExternalStore）会在 render 时读取新快照，push 型绑定（Vue / Solid /
+   * Angular）由各自的响应式 effect 在配置变化后主动刷新本地快照。
+   */
   function updateOptions(next: SortableControllerOptions<TItems>) {
-    originalItems = next.items
-    axis = next.axis
-    animation = next.animation
-    onChange = next.onChange
+    options = next
+    if (snapshot.dragging || pointerDrag) return
 
-    // 拖拽中保留 previewItems，避免受控 props 回流把当前手势中的预览顺序冲掉。
-    if (!snapshot.dragging) {
-      previewItems = normalizeSortableItems(next.items)
-      // React adapters synchronize options during their existing props render.
-      // Update the readable snapshot without notifying subscribers during render;
-      // pointer-driven changes still use setSnapshot/notify normally.
-      snapshot = { ...snapshot, items: previewItems }
-    }
+    sourceItems = normalizeSortableItems(next.items)
+    previewItems = sourceItems
+    snapshot = { ...snapshot, items: previewItems }
   }
 
   function getPreviewItems() {
-    return restoreSortableItems(originalItems, previewItems)
+    return restoreSortableItems(options.items, previewItems)
   }
 
   function registerItem(id: SortableId, containerId: string, element: HTMLElement) {
-    itemElements.set(getItemKey(id, containerId), element)
-    const cleanupMotion = motion.register(id, {
-      getRect: () => element.getBoundingClientRect(),
-    })
-
-    return () => {
-      itemElements.delete(getItemKey(id, containerId))
-      cleanupMotion()
-    }
+    return registry.registerItem(id, containerId, element)
   }
 
   function registerMotionTarget(id: SortableId, element: HTMLElement | null) {
-    if (!element) {
-      return undefined
-    }
-
-    return motion.register(id, {
-      getRect: () => element.getBoundingClientRect(),
-    })
+    return registry.registerMotionTarget(id, element)
   }
 
   function registerContainer(containerId: string, element: HTMLElement) {
-    containerElements.set(containerId, element)
-    return () => {
-      containerElements.delete(containerId)
-    }
+    return registry.registerContainer(containerId, element)
+  }
+
+  function registerHandle(id: SortableId, element: HTMLElement) {
+    return registry.registerHandle(id, element)
   }
 
   function startPointerDrag(input: SortablePointerInput, id: SortableId, containerId: string) {
-    if (input.button !== 0) {
-      return false
-    }
+    // 同一手势只允许一个会话：handle 上的 pointerdown 会冒泡到 item，
+    // 这里挡住第二次调用，避免开两条指针会话。
+    if (input.button !== 0 || pointerDrag) return false
+    if (isSortableDisabled(options.disabled, id)) return false
+    const allowed = isSortableActivationAllowed(
+      options.activation,
+      input.target ?? input.currentTarget,
+      handleElements.get(id) ?? [],
+    )
+    if (!allowed) return false
 
-    const rect = input.currentTarget.getBoundingClientRect()
-    const activeRect = toOverlayRect(rect)
-    pointerDrag = { id, containerId, activeRect }
-    pointerStart = { x: input.clientX, y: input.clientY }
+    pointerDrag = {
+      id,
+      containerId,
+      // activeRect 必须量 item 元素本身：从 handle 起拖时 currentTarget 是把手，
+      // 只有 20px 宽。占位样式（width/height）和浮层尺寸都来自这里，
+      // 用把手的矩形会把原位占位压扁、浮层缩成小方块。
+      activeRect: toOverlayRect(
+        (itemElements.get(getItemKey(id, containerId)) ?? input.currentTarget).getBoundingClientRect(),
+      ),
+      // 冻结当前布局：整个拖拽过程的命中判定都基于这份快照。
+      layout: captureLayout(itemElements),
+      start: { x: input.clientX, y: input.clientY },
+      nativeEvent: input.nativeEvent,
+    }
+    accepted = null
 
     return true
   }
 
   function updatePointer(input: SortablePointerMoveInput) {
     const active = pointerDrag
-    if (!active) {
-      return
-    }
+    if (!active) return
 
-    const dragOffset = {
-      x: axis === 'y' ? 0 : input.clientX - pointerStart.x,
-      y: axis === 'x' ? 0 : input.clientY - pointerStart.y,
-    }
+    const dragOffset = getDragOffset({
+      axis: options.axis,
+      start: active.start,
+      clientX: input.clientX,
+      clientY: input.clientY,
+    })
+
     if (!snapshot.dragging) {
-      const activationDistance =
-        axis === 'x'
-          ? Math.abs(dragOffset.x)
-          : axis === 'y'
-            ? Math.abs(dragOffset.y)
-            : Math.hypot(dragOffset.x, dragOffset.y)
-      if (activationDistance < POINTER_ACTIVATION_DISTANCE) return
+      if (!hasPassedActivationDistance(options.axis, dragOffset)) return
+
       motion.measureFirst()
       setSnapshot({
         activeId: active.id,
@@ -197,93 +206,122 @@ export function createSortableController<TItems extends SortableItems>({
         dragOffset: { x: 0, y: 0 },
         items: previewItems,
       })
+      emitter.emitDragStart(active)
     }
-    input.preventDefault?.()
-    const containerId = getContainerIdAtPoint(input.clientX, input.clientY) ?? active.containerId
-    const nextItems = getNextItemsFromPointer(active, containerId, dragOffset)
 
-    setSnapshot({
+    input.preventDefault?.()
+    const containerId =
+      registry.getContainerIdAtPoint(input.clientX, input.clientY) ?? active.containerId
+    const resolved = resolveDropTarget({
+      layout: active.layout,
+      sourceItems,
       activeId: active.id,
       activeContainerId: active.containerId,
-      overId: getOverId(containerId, input.clientX, input.clientY),
-      overContainerId: containerId,
-      dragging: true,
+      containerId,
+      activeRect: toRect(active.activeRect),
+      dragOffset,
+      axis: options.axis,
+      reorderMode: options.reorderMode ?? 'insert',
+    })
+
+    // canDrop 看到的是候选落点：顺序与 over 来自同一次解析。
+    // 拒绝时整份落点一起回退：顺序与 over 必须始终描述同一个状态。
+    const acceptance = acceptDropTarget({
+      options,
+      snapshot,
+      resolved,
+      sourceItems,
+      previewItems,
+    })
+    accepted = acceptance.accepted
+    if (acceptance.changed) {
+      scheduleMotion(acceptance.items)
+    }
+
+    const overChanged =
+      (accepted?.overId ?? null) !== snapshot.overId ||
+      (accepted?.overContainerId ?? null) !== snapshot.overContainerId
+    setSnapshot({
+      overId: accepted?.overId ?? null,
+      overContainerId: accepted?.overContainerId ?? null,
       dragOffset,
     })
 
-    if (nextItems !== previewItems) {
-      scheduleMotion(nextItems)
-    }
+    emitter.emitDragMove(active, dragOffset, input.nativeEvent)
+    if (overChanged) emitter.emitDragOver(active)
   }
 
-  function endPointerDrag() {
-    const wasDragging = snapshot.dragging
-    if (!pointerDrag) return false
-    const nextItems = previewItems
+  function endPointerDrag(nativeEvent?: Event) {
+    const active = pointerDrag
+    if (!active) return false
     pointerDrag = null
-    if (!wasDragging) return false
-    setSnapshot({
-      activeId: null,
-      activeContainerId: null,
-      overId: null,
-      overContainerId: null,
-      dragging: false,
-      activeRect: null,
-      dragOffset: { x: 0, y: 0 },
+
+    if (!snapshot.dragging) {
+      previewItems = sourceItems
+      accepted = null
+      resetSnapshot()
+      return false
+    }
+
+    const activeLocation = findSourceLocation(active.id)
+    const commit = commitDrop({
+      options,
+      snapshot,
+      accepted,
+      sourceItems,
+      previewItems,
+      activeLocation,
     })
-    motion.clear()
-    notify()
-    onChange?.(restoreSortableItems(originalItems, nextItems))
+    const { overLocation, dropped, changed, committedItems } = commit
+    const delta = snapshot.dragOffset
+
+    // 提交成功后把预览顺序固化为新的数据源：notify() 先于父组件 onChange 的回流发生，
+    // 若这里回滚到拖拽前的 sourceItems，依赖 snapshot.items 渲染的绑定层会先显示旧顺序，
+    // 直到下一次 syncOptions 才补上，表现为「第一次拖拽不生效、第二次才生效」。
+    // 取消或未改变顺序时保持回滚语义。
+    if (changed) {
+      sourceItems = previewItems
+    }
+    finishDrag()
+
+    if (!activeLocation) return false
+    if (dropped && changed) options.onChange?.(committedItems)
+    if (dropped) emitter.emitDrop(activeLocation, overLocation!, delta, committedItems, nativeEvent)
+    emitter.emitDragEnd(activeLocation, overLocation, dropped, committedItems, nativeEvent)
     return true
   }
 
-  function getItemStyle(id: SortableId) {
-    if (snapshot.activeId === id && snapshot.dragging) {
-      return {
-        width: toPx(snapshot.activeRect?.width),
-        height: toPx(snapshot.activeRect?.height),
-        minWidth: toPx(snapshot.activeRect?.width),
-        minHeight: toPx(snapshot.activeRect?.height),
-        boxSizing: 'border-box',
-        flexShrink: 0,
-        visibility: 'hidden',
-        transition: 'none',
-      } as const
-    }
-
-    return motion.getStyle(id)
+  /** 结束拖拽的收尾：预览复位、快照复位、清动画、通知绑定层。 */
+  function finishDrag() {
+    previewItems = sourceItems
+    accepted = null
+    resetSnapshot()
+    motion.clear()
+    notify()
   }
 
-  function getMotionStyle(id: SortableId) {
-    return motion.getStyle(id)
-  }
+  function cancelPointerDrag(reason: SortableCancelReason = 'programmatic') {
+    const active = pointerDrag
+    if (!active) return false
+    pointerDrag = null
 
-  function getOverlayStyle() {
-    if (!snapshot.activeRect || !snapshot.dragging) {
-      return { display: 'none' } as const
+    const wasDragging = snapshot.dragging
+    const activeLocation = findSourceLocation(active.id)
+    finishDrag()
+
+    if (wasDragging && activeLocation) {
+      emitter.emitDragCancel(
+        activeLocation,
+        restoreSortableItems(options.items, sourceItems),
+        reason,
+      )
     }
 
-    return {
-      position: 'fixed',
-      top: toPx(snapshot.activeRect.top),
-      left: toPx(snapshot.activeRect.left),
-      width: toPx(snapshot.activeRect.width),
-      height: toPx(snapshot.activeRect.height),
-      transform: `translate3d(${snapshot.dragOffset.x}px, ${snapshot.dragOffset.y}px, 0)`,
-      opacity: 1,
-      visibility: 'visible',
-      backgroundColor: 'var(--card-background, var(--background, #fff))',
-      color: 'var(--foreground, #111827)',
-      boxShadow: '0 18px 40px rgb(15 23 42 / 18%), 0 2px 8px rgb(15 23 42 / 10%)',
-      borderRadius: 'var(--radius-md, 8px)',
-      outline: '1px solid var(--border, #e5e7eb)',
-      overflow: 'hidden',
-      isolation: 'isolate',
-      contain: 'layout paint',
-      pointerEvents: 'none',
-      zIndex: '2147483647',
-      willChange: 'transform',
-    } as const
+    return wasDragging
+  }
+
+  function resetSnapshot() {
+    snapshot = resetSortableSnapshot(snapshot, sourceItems)
   }
 
   function scheduleMotion(nextItems: Record<string, SortableId[]>) {
@@ -292,196 +330,39 @@ export function createSortableController<TItems extends SortableItems>({
     previewItems = nextItems
     setSnapshot({ items: nextItems })
     requestAnimationFrame(() => {
-      motion.measureLast(animation, notify)
+      motion.measureLast(options.animation, notify)
       notify()
     })
   }
 
-  function getNextItemsFromPointer(
-    active: SortablePointerDrag,
-    containerId: string,
-    dragOffset: { x: number; y: number },
-  ) {
-    const from = findSortableLocation(previewItems, active.id)
-    if (!from) {
-      return previewItems
-    }
-
-    const containerItems = previewItems[containerId]
-    if (!containerItems) {
-      return previewItems
-    }
-
-    const activeRect = {
-      left: active.activeRect.left + dragOffset.x,
-      right: active.activeRect.left + active.activeRect.width + dragOffset.x,
-      top: active.activeRect.top + dragOffset.y,
-      bottom: active.activeRect.top + active.activeRect.height + dragOffset.y,
-      width: active.activeRect.width,
-      height: active.activeRect.height,
-    }
-    const toIndex = getNextIndexByAdjacentOverlap(
-      containerItems,
-      active.id,
-      containerId,
-      activeRect,
-      dragOffset,
-    )
-    if (toIndex === null) {
-      return previewItems
-    }
-
-    if (from.containerId === containerId && from.index === toIndex) {
-      return previewItems
-    }
-
-    return moveSortableItem(previewItems, from, { containerId, index: toIndex })
+  function findSourceLocation(id: SortableId): SortableDragLocation | null {
+    const location = findSortableLocation(sourceItems, id)
+    return location ? { id, containerId: location.containerId, index: location.index } : null
   }
 
-  function getNextIndexByAdjacentOverlap(
-    containerItems: SortableId[],
-    activeId: SortableId,
-    containerId: string,
-    activeRect: {
-      left: number
-      right: number
-      top: number
-      bottom: number
-      width: number
-      height: number
-    },
-    dragOffset: { x: number; y: number },
-  ) {
-    const activeIndex = containerItems.indexOf(activeId)
-
-    if (activeIndex >= 0) {
-      const previousRect = getItemRect(containerItems[activeIndex - 1], containerId)
-      const nextRect = getItemRect(containerItems[activeIndex + 1], containerId)
-      const mainOffset = axis === 'x' ? dragOffset.x : dragOffset.y
-
-      if (
-        mainOffset > 0 &&
-        nextRect &&
-        getMainAxisOverlap(activeRect, nextRect) >=
-          getMainAxisSize(nextRect) * SORTABLE_SWAP_OVERLAP_RATIO
-      ) {
-        return activeIndex + 1
-      }
-      if (
-        mainOffset < 0 &&
-        previousRect &&
-        getMainAxisOverlap(activeRect, previousRect) >=
-          getMainAxisSize(previousRect) * SORTABLE_SWAP_OVERLAP_RATIO
-      ) {
-        return activeIndex - 1
-      }
-
-      return null
-    }
-
-    const activeCenter = getMainAxisCenter(activeRect)
-    const insertionIndex = containerItems.reduce((index, id) => {
-      const center = getItemMainAxisCenter(id, containerId)
-      return center !== null && activeCenter > center ? index + 1 : index
-    }, 0)
-
-    return Math.max(0, Math.min(insertionIndex, containerItems.length))
+  /**
+   * 落点位置。
+   *
+   * 同容器是 over 项在已提交顺序里的下标；跨容器是目标容器里的插入下标。
+   */
+  function getOverLocation(): SortableDragLocation | null {
+    return toOverLocation(accepted)
   }
 
-  function getItemRect(id: SortableId | undefined, containerId: string) {
-    if (!id) {
-      return null
-    }
-
-    const rect = itemElements.get(getItemKey(id, containerId))?.getBoundingClientRect()
-    return rect
-      ? {
-          left: rect.left,
-          right: rect.left + rect.width,
-          top: rect.top,
-          bottom: rect.top + rect.height,
-          width: rect.width,
-          height: rect.height,
-        }
-      : null
+  function getItemStyle(id: SortableId) {
+    return itemStyle(id, snapshot, motion)
   }
 
-  function getItemMainAxisCenter(id: SortableId | undefined, containerId: string) {
-    if (!id) {
-      return null
-    }
-
-    const rect = itemElements.get(getItemKey(id, containerId))?.getBoundingClientRect()
-    return rect ? getMainAxisCenter(rect) : null
+  function getMotionStyle(id: SortableId) {
+    return motionStyle(id, snapshot, motion)
   }
 
-  function getMainAxisCenter(rect: { left: number; top: number; width: number; height: number }) {
-    return axis === 'x' ? rect.left + rect.width / 2 : rect.top + rect.height / 2
-  }
-
-  function getMainAxisSize(rect: { width: number; height: number }) {
-    return axis === 'x' ? rect.width : rect.height
-  }
-
-  function getMainAxisOverlap(
-    activeRect: { left: number; right: number; top: number; bottom: number },
-    targetRect: { left: number; right: number; top: number; bottom: number },
-  ) {
-    if (axis === 'x') {
-      return Math.max(
-        0,
-        Math.min(activeRect.right, targetRect.right) - Math.max(activeRect.left, targetRect.left),
-      )
-    }
-
-    return Math.max(
-      0,
-      Math.min(activeRect.bottom, targetRect.bottom) - Math.max(activeRect.top, targetRect.top),
-    )
-  }
-
-  function getContainerIdAtPoint(clientX: number, clientY: number) {
-    let matchedContainerId: string | null = null
-    let matchedArea = Number.POSITIVE_INFINITY
-
-    for (const [containerId, element] of containerElements) {
-      const rect = element.getBoundingClientRect()
-      const inside =
-        clientX >= rect.left &&
-        clientX <= rect.left + rect.width &&
-        clientY >= rect.top &&
-        clientY <= rect.top + rect.height
-
-      if (!inside) {
-        continue
-      }
-
-      const area = rect.width * rect.height
-      if (area < matchedArea) {
-        matchedContainerId = containerId
-        matchedArea = area
-      }
-    }
-
-    return matchedContainerId
-  }
-
-  function getOverId(containerId: string, clientX: number, clientY: number) {
-    for (const itemId of previewItems[containerId] ?? []) {
-      const element = itemElements.get(getItemKey(itemId, containerId))
-      const rect = element?.getBoundingClientRect()
-      if (
-        rect &&
-        clientX >= rect.left &&
-        clientX <= rect.left + rect.width &&
-        clientY >= rect.top &&
-        clientY <= rect.top + rect.height
-      ) {
-        return itemId
-      }
-    }
-
-    return null
+  /**
+   * 只输出定位与交互相关的几何样式；背景、阴影、圆角等视觉由
+   * components-styles 的 sortableOverlayClassName 承担，避免两处样式源。
+   */
+  function getOverlayStyle() {
+    return overlayStyle(snapshot)
   }
 
   return {
@@ -491,10 +372,12 @@ export function createSortableController<TItems extends SortableItems>({
     getPreviewItems,
     registerItem,
     registerContainer,
+    registerHandle,
     registerMotionTarget,
     startPointerDrag,
     updatePointer,
     endPointerDrag,
+    cancelPointerDrag,
     getItemStyle,
     getMotionStyle,
     getOverlayStyle,
@@ -502,20 +385,8 @@ export function createSortableController<TItems extends SortableItems>({
 }
 
 function toOverlayRect(rect: DOMRect): SortableOverlayRect {
-  return {
-    top: rect.top,
-    left: rect.left,
-    width: rect.width,
-    height: rect.height,
-  }
-}
-
-function getItemKey(id: SortableId, containerId: string) {
-  return `${containerId}:${id}`
-}
-
-function toPx(value: number | undefined) {
-  return value === undefined ? undefined : `${value}px`
+  return { top: rect.top, left: rect.left, width: rect.width, height: rect.height }
 }
 
 export { DEFAULT_SORTABLE_CONTAINER_ID }
+export type { SortablePointerInput, SortablePointerMoveInput }

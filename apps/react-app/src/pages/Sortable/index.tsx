@@ -1,7 +1,7 @@
-import { useSortable } from '@fex-design/react/hooks/use-sortable'
+import { useSortable } from '@fex-design/react/primitive/sortable'
 import * as Sortable from '@fex-design/react/primitive/sortable'
 import { Card } from '@fex-design/react/ui/card'
-import { cn } from '@fex/utils'
+import { cn } from '@fex-design/utils'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
@@ -106,6 +106,7 @@ export function SortablePage() {
                     <div
                       key={item}
                       {...panelSortable.getItemProps(item, containerId)}
+                      style={panelSortable.getItemStyle(item)}
                       className={cn(
                         'mb-1.5 flex min-h-11 cursor-grab touch-none select-none items-center gap-1.5 rounded-md border border-border bg-elevated-background px-2 text-sm font-medium shadow-sm transition-[transform,box-shadow,background-color,opacity] hover:bg-muted-background hover:shadow-md active:cursor-grabbing',
                         panelSortable.activeId === item && 'shadow-lg',
@@ -151,6 +152,7 @@ export function SortablePage() {
                       <th
                         key={column}
                         {...tableSortable.getItemProps(column)}
+                        style={tableSortable.getItemStyle(column)}
                         className={cn(
                           'cursor-grab touch-none select-none border-b border-border bg-elevated-background px-2 py-2 text-left font-medium text-muted-foreground transition-[transform,background-color,box-shadow,opacity] hover:bg-muted-background active:cursor-grabbing',
                           tableSortable.activeId === column && 'shadow-lg',

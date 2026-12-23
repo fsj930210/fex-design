@@ -1,20 +1,31 @@
 import { sortableItemClassName } from '@fex-design/components-styles/sortable'
-import { cn } from '@fex-design/utils'
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
 import type { SortableId } from '@fex-design/core/sortable/types'
+import { useComposedRef } from '@fex-design/react/hooks/use-composed-ref'
+import { cn } from '@fex-design/utils'
+import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react'
 import { useSortableContext } from './sortable-context'
 
-export interface SortableItemRenderState {
+type DataAttributes = {
+  [key: `data-${string}`]: string | undefined
+}
+
+export interface SortableItemState {
   active: boolean
+  dragging: boolean
+}
+
+export interface SortableItemRenderProps extends HTMLAttributes<HTMLDivElement>, DataAttributes {
+  ref?: Ref<HTMLDivElement>
   style: CSSProperties
-  props: HTMLAttributes<HTMLElement>
-  handleProps: HTMLAttributes<HTMLElement>
 }
 
 export interface SortableItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   id: SortableId
   containerId?: string
-  children?: ReactNode | ((state: SortableItemRenderState) => ReactNode)
+  ref?: Ref<HTMLDivElement>
+  children?:
+    | ReactNode
+    | ((state: { props: SortableItemRenderProps; state: SortableItemState }) => ReactNode)
 }
 
 export function SortableItem({
@@ -22,30 +33,31 @@ export function SortableItem({
   containerId = 'default',
   className,
   children,
+  style,
+  ref,
   ...props
 }: SortableItemProps) {
   const sortable = useSortableContext()
   const itemProps = sortable.getItemProps(id, containerId)
-  const handleProps = sortable.getHandleProps()
-  const active = sortable.activeId === id
-  const state = {
-    active,
-    style: itemProps.style ?? {},
-    props: itemProps,
-    handleProps,
+  const composedRef = useComposedRef<HTMLDivElement>(itemProps.ref, ref)
+  const state = sortable.getItemState(id)
+  // 行为属性：注册、几何、状态钩子；外观类只在默认壳里加，函数式子项由调用方决定行元素。
+  const behaviorProps: SortableItemRenderProps = {
+    ...props,
+    ...itemProps,
+    ref: composedRef,
+    className,
+    'data-active': state.active ? 'true' : undefined,
+    'data-dragging': state.dragging ? 'true' : undefined,
+    style: { ...style, ...itemProps.style },
   }
 
   if (typeof children === 'function') {
-    return children(state)
+    return children({ props: behaviorProps, state })
   }
 
   return (
-    <div
-      {...props}
-      {...itemProps}
-      className={cn(sortableItemClassName, className)}
-      data-active={active || undefined}
-    >
+    <div {...behaviorProps} className={cn(sortableItemClassName, className)}>
       {children}
     </div>
   )

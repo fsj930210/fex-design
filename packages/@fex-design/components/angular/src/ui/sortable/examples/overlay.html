@@ -1,0 +1,10 @@
+<div class="grid w-full gap-3">
+  <!-- 不给 overlay 就自动沿用 item 样式；这里额外加重一档，演示 overlay 可以单独覆盖。 -->
+  <div
+    sortable
+    [items]="items()"
+    [classNames]="rowClassNames"
+    (itemsChange)="onChange($event)"
+  ></div>
+  <p [class]="classNames.feedback">浮层复用行内容与行样式，只把阴影和描边加重一档</p>
+</div>

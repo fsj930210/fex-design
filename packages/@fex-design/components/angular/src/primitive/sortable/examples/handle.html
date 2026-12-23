@@ -1,0 +1,73 @@
+<div class="grid w-full gap-3">
+  <!-- 行内容只写一份：把手在行首 / 行中 / 行尾由这段排版决定，行与浮层都渲染它。
+       组件不知道把手在哪，所以同一个列表里三种位置可以同时存在。 -->
+  <ng-template #handleRow let-id>
+    @if (slotOf(id) === 'start') {
+    <button
+      button
+      variant="text"
+      sortableHandle
+      [class]="classNames.handle"
+      [attr.aria-label]="'拖动 ' + titleOf(id) + ' 调整顺序'"
+    >
+      <svg gripVerticalIcon class="size-4"></svg>
+    </button>
+    <span [class]="classNames.rowTitle">{{ titleOf(id) }}</span>
+    <span [class]="classNames.rowSpacer"></span>
+    <span [class]="classNames.rowMeta">{{ metaOf(id) }}</span>
+    } @else if (slotOf(id) === 'middle') {
+    <span [class]="classNames.rowTitle">{{ titleOf(id) }}</span>
+    <span [class]="classNames.rowSpacer"></span>
+    <button
+      button
+      variant="text"
+      sortableHandle
+      [class]="classNames.handle"
+      [attr.aria-label]="'拖动 ' + titleOf(id) + ' 调整顺序'"
+    >
+      <svg gripVerticalIcon class="size-4"></svg>
+    </button>
+    <span [class]="classNames.rowSpacer"></span>
+    <span [class]="classNames.rowMeta">{{ metaOf(id) }}</span>
+    } @else {
+    <span [class]="classNames.rowTitle">{{ titleOf(id) }}</span>
+    <span [class]="classNames.rowSpacer"></span>
+    <span [class]="classNames.rowMeta">{{ metaOf(id) }}</span>
+    <button
+      button
+      variant="text"
+      sortableHandle
+      [class]="classNames.handle"
+      [attr.aria-label]="'拖动 ' + titleOf(id) + ' 调整顺序'"
+    >
+      <svg gripVerticalIcon class="size-4"></svg>
+    </button>
+    }
+  </ng-template>
+
+  <!-- activation 是允许集合：只写 handle 时，item 其他位置不响应拖拽。 -->
+  <div
+    sortable
+    #root="sortable"
+    [class]="classNames.list"
+    [items]="items()"
+    [activation]="activation"
+    (itemsChange)="onChange($event)"
+  >
+    @for (id of root.previewItemsOf(); track id) {
+    <div [sortableItem]="id" [class]="handleRowClass">
+      <ng-container [ngTemplateOutlet]="handleRow" [ngTemplateOutletContext]="{ $implicit: id }" />
+    </div>
+    }
+    <!-- 浮层复用同一段行内容与同一份行样式，改排版也不会和 item 脱节。 -->
+    <div sortableOverlay #overlay="sortableOverlay" [class]="handleRowClass">
+      @if (overlay.activeId(); as activeId) {
+      <ng-container
+        [ngTemplateOutlet]="handleRow"
+        [ngTemplateOutletContext]="{ $implicit: activeId }"
+      />
+      }
+    </div>
+  </div>
+  <p [class]="classNames.feedback">{{ hint() }}</p>
+</div>

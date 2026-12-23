@@ -1,0 +1,32 @@
+<div
+  sortable
+  [items]="items()"
+  [canDrop]="canDrop"
+  [classNames]="overlayClassNames"
+  [class]="treeClass"
+  (itemsChange)="onChange($event)"
+>
+  <!-- 行区自己拼树：浮层只拿 id，用同一份行内件渲染成同样的行 -->
+  <ng-template #rows let-items="items">
+    <div sortableRegion [sortableRegion]="rootContainerId" [class]="classNames.children">
+      @for (id of items[rootContainerId] ?? []; track id) {
+        <sortable-tree-node
+          [id]="id"
+          [containerId]="rootContainerId"
+          [items]="items"
+          [expandedKeys]="expandedKeys()"
+          [onToggle]="toggle"
+        />
+      }
+    </div>
+  </ng-template>
+  <ng-template #item let-id>
+    <div [class]="overlayRowClass" [style]="overlayRowStyle(id)">
+      <span aria-hidden="true" class="size-5 shrink-0"></span>
+      <span
+        class="inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 text-sm"
+        >{{ title(id) }}</span
+      >
+    </div>
+  </ng-template>
+</div>

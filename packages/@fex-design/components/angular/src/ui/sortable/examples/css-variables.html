@@ -1,0 +1,18 @@
+<div class="grid w-full gap-3">
+  <div [class]="classNames.presetRow">
+    <button button variant="outlined" (click)="indigo.set(!indigo())">
+      切换为{{ indigo() ? '紫色' : '靛蓝' }}主题
+    </button>
+    <span [class]="classNames.presetValue">
+      当前：{{ indigo() ? '靛蓝' : '紫色' }}；变量从 Root 继承到 Item 与 Overlay。
+    </span>
+  </div>
+  <div
+    sortable
+    [style]="cssVariables()"
+    [items]="items()"
+    [classNames]="rowClassNames"
+    (itemsChange)="onChange($event)"
+  ></div>
+  <p [class]="classNames.feedback">拖动任一项，变量统一改变背景、边框、圆角与文字颜色。</p>
+</div>

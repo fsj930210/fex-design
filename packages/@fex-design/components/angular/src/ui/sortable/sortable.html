@@ -1,0 +1,60 @@
+@if (rowsTemplate(); as rowsTpl) {
+<ng-container
+  [ngTemplateOutlet]="rowsTpl"
+  [ngTemplateOutletContext]="{ $implicit: previewItems(), items: previewItems() }"
+/>
+} @else {
+@if (isFlat()) { @for (id of flatItems(); track id; let i = $index) {
+<div sortableItem [sortableItem]="id" [class]="classNames().item" [style]="styles().item">
+  @if (itemTemplate(); as itemTpl) {
+  <ng-container
+    [ngTemplateOutlet]="itemTpl"
+    [ngTemplateOutletContext]="{ $implicit: id, id, index: i }"
+  />
+  } @else { {{ id }} }
+</div>
+} } @else { @for (region of resolvedRegions(); track region.containerId) {
+<div
+  sortableRegion
+  [sortableRegion]="region.containerId"
+  [class]="classNames().region"
+  [style]="styles().region"
+>
+  @if (region.label) {
+  <span [class]="classNames().regionLabel" [style]="styles().regionLabel">
+    {{ region.label }}
+  </span>
+  } @for (id of regionItems(region.containerId); track id; let i = $index) {
+  <div
+    sortableItem
+    [sortableItem]="id"
+    [containerId]="region.containerId"
+    [class]="classNames().item"
+    [style]="styles().item"
+  >
+    @if (itemTemplate(); as itemTpl) {
+    <ng-container
+      [ngTemplateOutlet]="itemTpl"
+      [ngTemplateOutletContext]="{ $implicit: id, id, index: i }"
+    />
+    } @else { {{ id }} }
+  </div>
+  }
+</div>
+} }
+}
+@if (overlay()) {
+<!-- 浮层是 item 的副本：没单独给 overlay 样式时沿用 item 的，避免手抄一份必然漂移。 -->
+<div
+  sortableOverlay
+  [class]="classNames().overlay ?? classNames().item"
+  [style]="styles().overlay ?? styles().item"
+>
+  @if (activeId(); as currentId) { @if (itemTemplate(); as itemTpl) {
+  <ng-container
+    [ngTemplateOutlet]="itemTpl"
+    [ngTemplateOutletContext]="{ $implicit: currentId, id: currentId, index: activeIndex() }"
+  />
+  } @else { {{ currentId }} } }
+</div>
+}

@@ -1,0 +1,24 @@
+<div class="grid w-full gap-3">
+  <div
+    sortable
+    #root="sortable"
+    [class]="ui.list"
+    [items]="items()"
+    (itemsChange)="onChange($event)"
+  >
+    @for (id of root.previewItemsOf(); track id; let i = $index) {
+    <!-- 指令直接贴在已有组件宿主上，不额外包一层 DOM -->
+    <sortable-task-card
+      [sortableItem]="id"
+      [class]="ui.card"
+      [taskId]="id"
+      [taskIndex]="i + 1"
+    ></sortable-task-card>
+    }
+    <!-- 浮层沿用 itemShell 这层透明外壳，里面的卡片和行里是同一个组件 -->
+    <div sortableOverlay [class]="ui.itemShell">
+      <sortable-task-card [taskId]="activeId()" [taskIndex]="activeIndex()"></sortable-task-card>
+    </div>
+  </div>
+  <p [class]="ui.feedback">拖动卡片调整发布顺序：{{ titlesOf(items()) }}</p>
+</div>

@@ -8,7 +8,7 @@ import {
   sliderTrackClassName,
 } from '@fex-design/components-styles/slider'
 import { cn } from '@fex-design/utils'
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, input, output, forwardRef } from '@angular/core'
 import { NG_VALUE_ACCESSOR } from '@angular/forms'
 import {
   SliderMark,
@@ -32,7 +32,7 @@ export interface SliderMarkItem {
   host: { style: 'display: contents', '[class]': "''" },
   imports: [SliderRoot, SliderTrack, SliderRange, SliderThumb, SliderMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: Slider, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Slider), multi: true }],
   templateUrl: './slider.html',
 })
 export class Slider extends FormControlBase<SliderValue> {

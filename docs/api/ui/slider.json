@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/slider",
     "solid": "@fex-design/solid/ui/slider",
     "svelte": "@fex-design/svelte/ui/slider",
-    "angular": "@fex-design/angular/ui/slider"
+    "angular": "@fex-design/angular/ui/slider",
+    "lit": "@fex-design/lit/ui/slider"
   },
   "props": [
     {
@@ -22,8 +23,18 @@
       "type": "number | readonly number[]",
       "description": "非受控初始值。"
     },
-    { "name": "min", "type": "number", "default": 0, "description": "最小值。" },
-    { "name": "max", "type": "number", "default": 100, "description": "最大值。" },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 0,
+      "description": "最小值。"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100,
+      "description": "最大值。"
+    },
     {
       "name": "step",
       "type": "number | null",
@@ -35,7 +46,12 @@
       "type": "readonly SliderMarkItem[]",
       "description": "可动态更新的刻度数据。"
     },
-    { "name": "dots", "type": "boolean", "default": false, "description": "显示所有 step 点。" },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "default": false,
+      "description": "显示所有 step 点。"
+    },
     {
       "name": "included",
       "type": "boolean",
@@ -54,7 +70,12 @@
       "default": "ltr",
       "description": "文字与键盘方向。"
     },
-    { "name": "reverse", "type": "boolean", "default": false, "description": "反转数值方向。" },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": false,
+      "description": "反转数值方向。"
+    },
     {
       "name": "disabled",
       "type": "boolean | readonly boolean[]",
@@ -91,8 +112,17 @@
       "default": 0,
       "description": "最少节点数；0 时允许删除最后一个节点，值与事件结果保留为空数组。"
     },
-    { "name": "maxCount", "type": "number", "description": "最多节点数。" },
-    { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "md", "description": "尺寸。" },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "description": "最多节点数。"
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "description": "尺寸。"
+    },
     {
       "name": "classNames",
       "type": "Partial<Record<SliderPart, string>>",
@@ -108,16 +138,28 @@
     {
       "name": "change",
       "parameters": [
-        { "name": "value", "type": "number | number[]" },
-        { "name": "meta", "type": "SliderChangeMeta" }
+        {
+          "name": "value",
+          "type": "number | number[]"
+        },
+        {
+          "name": "meta",
+          "type": "SliderChangeMeta"
+        }
       ],
       "description": "用户改变值时实时触发。"
     },
     {
       "name": "end",
       "parameters": [
-        { "name": "value", "type": "number | number[]" },
-        { "name": "meta", "type": "SliderChangeMeta" }
+        {
+          "name": "value",
+          "type": "number | number[]"
+        },
+        {
+          "name": "meta",
+          "type": "SliderChangeMeta"
+        }
       ],
       "description": "一次指针或键盘交互结束后触发。"
     }
@@ -133,8 +175,16 @@
       "title": "权重分配",
       "description": "一个值派生左右占比，并为两侧使用不同颜色。"
     },
-    { "id": "range", "title": "范围与多节点", "description": "数组值自动生成多个 Thumb。" },
-    { "id": "disabled", "title": "禁用状态", "description": "整体禁用和按索引禁用 Thumb。" },
+    {
+      "id": "range",
+      "title": "范围与多节点",
+      "description": "数组值自动生成多个 Thumb。"
+    },
+    {
+      "id": "disabled",
+      "title": "禁用状态",
+      "description": "整体禁用和按索引禁用 Thumb。"
+    },
     {
       "id": "draggable-range",
       "title": "范围可拖拽",
@@ -155,7 +205,11 @@
       "title": "方向",
       "description": "对照 horizontal、vertical、LTR、RTL 与 reverse。"
     },
-    { "id": "sizes", "title": "尺寸", "description": "对照 sm、md 与 lg 三种尺寸。" },
+    {
+      "id": "sizes",
+      "title": "尺寸",
+      "description": "对照 sm、md 与 lg 三种尺寸。"
+    },
     {
       "id": "css-variables",
       "title": "实例 CSS Variables",
@@ -168,112 +222,194 @@
     }
   ],
   "cssVariables": [
-    { "name": "--slider-track-height", "description": "轨道厚度。" },
-    { "name": "--slider-track-background", "description": "轨道背景。" },
-    { "name": "--slider-range-background", "description": "范围背景。" },
-    { "name": "--slider-thumb-size", "description": "Thumb 尺寸。" },
-    { "name": "--slider-thumb-background", "description": "Thumb 背景。" },
-    { "name": "--slider-thumb-border-color", "description": "Thumb 边框。" }
+    {
+      "name": "--slider-track-height",
+      "description": "轨道厚度。"
+    },
+    {
+      "name": "--slider-track-background",
+      "description": "轨道背景。"
+    },
+    {
+      "name": "--slider-range-background",
+      "description": "范围背景。"
+    },
+    {
+      "name": "--slider-thumb-size",
+      "description": "Thumb 尺寸。"
+    },
+    {
+      "name": "--slider-thumb-background",
+      "description": "Thumb 背景。"
+    },
+    {
+      "name": "--slider-thumb-border-color",
+      "description": "Thumb 边框。"
+    }
   ],
   "frameworks": {
     "react": {
-      "typeOverrides": { "FrameworkStyle": "CSSProperties" },
+      "typeOverrides": {
+        "FrameworkStyle": "CSSProperties"
+      },
       "events": [
         {
           "name": "onChange",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "值变化时实时触发。"
         },
         {
           "name": "onEnd",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "一次交互结束后触发。"
         }
       ]
     },
     "vue": {
-      "typeOverrides": { "FrameworkStyle": "StyleValue" },
+      "typeOverrides": {
+        "FrameworkStyle": "StyleValue"
+      },
       "events": [
         {
           "name": "change",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "值变化时实时触发。"
         },
         {
           "name": "end",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "一次交互结束后触发。"
         }
       ]
     },
     "solid": {
-      "typeOverrides": { "FrameworkStyle": "JSX.CSSProperties" },
+      "typeOverrides": {
+        "FrameworkStyle": "JSX.CSSProperties"
+      },
       "events": [
         {
           "name": "onChange",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "值变化时实时触发。"
         },
         {
           "name": "onEnd",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "一次交互结束后触发。"
         }
       ]
     },
     "svelte": {
-      "typeOverrides": { "FrameworkStyle": "string" },
+      "typeOverrides": {
+        "FrameworkStyle": "string"
+      },
       "events": [
         {
           "name": "onChange",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "值变化时实时触发。"
         },
         {
           "name": "onEnd",
           "parameters": [
-            { "name": "value", "type": "number | number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number | number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "一次交互结束后触发。"
         }
       ]
     },
     "angular": {
-      "typeOverrides": { "FrameworkStyle": "string" },
+      "typeOverrides": {
+        "FrameworkStyle": "string"
+      },
       "events": [
         {
           "name": "change",
           "parameters": [
-            { "name": "event", "type": "{ value: number | number[]; meta: SliderChangeMeta }" }
+            {
+              "name": "event",
+              "type": "{ value: number | number[]; meta: SliderChangeMeta }"
+            }
           ],
           "description": "值变化时输出 value 与 meta。"
         },
         {
           "name": "end",
           "parameters": [
-            { "name": "event", "type": "{ value: number | number[]; meta: SliderChangeMeta }" }
+            {
+              "name": "event",
+              "type": "{ value: number | number[]; meta: SliderChangeMeta }"
+            }
           ],
           "description": "交互结束时输出 value 与 meta。"
         }

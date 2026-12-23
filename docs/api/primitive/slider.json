@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/slider",
     "solid": "@fex-design/solid/primitive/slider",
     "svelte": "@fex-design/svelte/primitive/slider",
-    "angular": "@fex-design/angular/primitive/slider"
+    "angular": "@fex-design/angular/primitive/slider",
+    "lit": "@fex-design/lit/primitive/slider"
   },
   "props": [],
   "events": [],
@@ -24,8 +25,16 @@
       "title": "权重分配",
       "description": "一个值派生左右占比，并为两侧使用不同颜色。"
     },
-    { "id": "range", "title": "范围与多节点", "description": "数组值自动生成多个 Thumb。" },
-    { "id": "disabled", "title": "禁用状态", "description": "整体禁用和按索引禁用 Thumb。" },
+    {
+      "id": "range",
+      "title": "范围与多节点",
+      "description": "数组值自动生成多个 Thumb。"
+    },
+    {
+      "id": "disabled",
+      "title": "禁用状态",
+      "description": "整体禁用和按索引禁用 Thumb。"
+    },
     {
       "id": "draggable-range",
       "title": "范围可拖拽",
@@ -46,7 +55,11 @@
       "title": "方向",
       "description": "对照 horizontal、vertical、LTR、RTL 与 reverse。"
     },
-    { "id": "sizes", "title": "尺寸", "description": "对照 sm、md 与 lg 三种尺寸。" },
+    {
+      "id": "sizes",
+      "title": "尺寸",
+      "description": "对照 sm、md 与 lg 三种尺寸。"
+    },
     {
       "id": "css-variables",
       "title": "实例 CSS Variables",
@@ -75,17 +88,39 @@
         "angular": "@fex-design/angular/primitive/slider"
       },
       "props": [
-        { "name": "value", "type": "readonly number[]", "description": "受控值。" },
-        { "name": "defaultValue", "type": "readonly number[]", "description": "非受控初始值。" },
-        { "name": "min", "type": "number", "default": 0, "description": "最小值。" },
-        { "name": "max", "type": "number", "default": 100, "description": "最大值。" },
+        {
+          "name": "value",
+          "type": "readonly number[]",
+          "description": "受控值。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly number[]",
+          "description": "非受控初始值。"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": 0,
+          "description": "最小值。"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 100,
+          "description": "最大值。"
+        },
         {
           "name": "step",
           "type": "number | null",
           "default": 1,
           "description": "步长；null 时仅允许 marks、min、max。"
         },
-        { "name": "marks", "type": "readonly number[]", "description": "离散合法值和 Mark 数值。" },
+        {
+          "name": "marks",
+          "type": "readonly number[]",
+          "description": "离散合法值和 Mark 数值。"
+        },
         {
           "name": "minStepsBetweenThumbs",
           "type": "number",
@@ -104,7 +139,12 @@
           "default": "ltr",
           "description": "文字与键盘方向。"
         },
-        { "name": "reverse", "type": "boolean", "default": false, "description": "反转数值方向。" },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "default": false,
+          "description": "反转数值方向。"
+        },
         {
           "name": "disabled",
           "type": "boolean",
@@ -140,8 +180,17 @@
           "default": 0,
           "description": "editable 最少节点数；0 时允许删除最后一个节点，值与事件结果保留为空数组。"
         },
-        { "name": "maxCount", "type": "number", "description": "editable 最多节点数。" },
-        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "md", "description": "尺寸。" },
+        {
+          "name": "maxCount",
+          "type": "number",
+          "description": "editable 最多节点数。"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
+          "description": "尺寸。"
+        },
         {
           "name": "children",
           "type": "FrameworkNode",
@@ -152,16 +201,28 @@
         {
           "name": "change",
           "parameters": [
-            { "name": "value", "type": "number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "用户改变值时实时触发。"
         },
         {
           "name": "end",
           "parameters": [
-            { "name": "value", "type": "number[]" },
-            { "name": "meta", "type": "SliderChangeMeta" }
+            {
+              "name": "value",
+              "type": "number[]"
+            },
+            {
+              "name": "meta",
+              "type": "SliderChangeMeta"
+            }
           ],
           "description": "一次指针或键盘交互结束后触发。"
         }
@@ -170,21 +231,35 @@
       "demos": [],
       "frameworks": {
         "react": {
-          "typeOverrides": { "FrameworkNode": "ReactNode" },
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
           "events": [
             {
               "name": "onChange",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "值变化时实时触发。"
             },
             {
               "name": "onEnd",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "一次交互结束后触发。"
             }
@@ -192,45 +267,76 @@
           "slots": []
         },
         "vue": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "events": [
             {
               "name": "change",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "值变化时实时触发。"
             },
             {
               "name": "end",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "一次交互结束后触发。"
             }
           ],
           "slots": [
-            { "name": "default", "description": "Track、Range、Thumb、Mark 或自定义组合内容。" }
+            {
+              "name": "default",
+              "description": "Track、Range、Thumb、Mark 或自定义组合内容。"
+            }
           ]
         },
         "solid": {
-          "typeOverrides": { "FrameworkNode": "JSX.Element" },
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
           "events": [
             {
               "name": "onChange",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "值变化时实时触发。"
             },
             {
               "name": "onEnd",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "一次交互结束后触发。"
             }
@@ -238,21 +344,35 @@
           "slots": []
         },
         "svelte": {
-          "typeOverrides": { "FrameworkNode": "Snippet" },
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
           "events": [
             {
               "name": "onChange",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "值变化时实时触发。"
             },
             {
               "name": "onEnd",
               "parameters": [
-                { "name": "value", "type": "number[]" },
-                { "name": "meta", "type": "SliderChangeMeta" }
+                {
+                  "name": "value",
+                  "type": "number[]"
+                },
+                {
+                  "name": "meta",
+                  "type": "SliderChangeMeta"
+                }
               ],
               "description": "一次交互结束后触发。"
             }
@@ -260,26 +380,37 @@
           "slots": []
         },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "events": [
             {
               "name": "change",
               "parameters": [
-                { "name": "event", "type": "{ value: number[]; meta: SliderChangeMeta }" }
+                {
+                  "name": "event",
+                  "type": "{ value: number[]; meta: SliderChangeMeta }"
+                }
               ],
               "description": "值变化时输出 value 与 meta。"
             },
             {
               "name": "end",
               "parameters": [
-                { "name": "event", "type": "{ value: number[]; meta: SliderChangeMeta }" }
+                {
+                  "name": "event",
+                  "type": "{ value: number[]; meta: SliderChangeMeta }"
+                }
               ],
               "description": "一次交互结束后输出 value 与 meta。"
             }
           ],
           "slotLabel": "内容投影",
           "slots": [
-            { "name": "默认内容", "description": "Track、Range、Thumb、Mark 或自定义组合内容。" }
+            {
+              "name": "默认内容",
+              "description": "Track、Range、Thumb、Mark 或自定义组合内容。"
+            }
           ]
         }
       }
@@ -315,20 +446,45 @@
       "slots": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
         "vue": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slots": [
-            { "name": "default", "description": "SliderRange、SliderMark 或自定义轨道内容。" }
+            {
+              "name": "default",
+              "description": "SliderRange、SliderMark 或自定义轨道内容。"
+            }
           ]
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slotLabel": "内容投影",
           "slots": [
-            { "name": "默认内容", "description": "SliderRange、SliderMark 或自定义轨道内容。" }
+            {
+              "name": "默认内容",
+              "description": "SliderRange、SliderMark 或自定义轨道内容。"
+            }
           ]
         }
       }
@@ -374,7 +530,12 @@
         "angular": "@fex-design/angular/primitive/slider"
       },
       "props": [
-        { "name": "index", "type": "number", "default": 0, "description": "对应 values 索引。" },
+        {
+          "name": "index",
+          "type": "number",
+          "default": 0,
+          "description": "对应 values 索引。"
+        },
         {
           "name": "disabled",
           "type": "boolean",
@@ -387,23 +548,56 @@
           "default": "slider-thumb",
           "description": "稳定的节点部件标识。"
         },
-        { "name": "children", "type": "FrameworkNode", "description": "可选的 Thumb 内部内容。" }
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "可选的 Thumb 内部内容。"
+        }
       ],
       "events": [],
       "slots": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "可选的 Thumb 内部内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "可选的 Thumb 内部内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slotLabel": "内容投影",
-          "slots": [{ "name": "默认内容", "description": "可选的 Thumb 内部内容。" }]
+          "slots": [
+            {
+              "name": "默认内容",
+              "description": "可选的 Thumb 内部内容。"
+            }
+          ]
         }
       }
     },
@@ -433,33 +627,84 @@
           "default": "slider-mark",
           "description": "稳定的刻度部件标识。"
         },
-        { "name": "children", "type": "FrameworkNode", "description": "刻度标签内容。" }
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "刻度标签内容。"
+        }
       ],
       "events": [],
       "slots": [],
       "demos": [],
       "frameworks": {
-        "react": { "typeOverrides": { "FrameworkNode": "ReactNode" }, "slots": [] },
-        "vue": {
-          "omitProps": ["children"],
-          "slots": [{ "name": "default", "description": "刻度标签内容。" }]
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
         },
-        "solid": { "typeOverrides": { "FrameworkNode": "JSX.Element" }, "slots": [] },
-        "svelte": { "typeOverrides": { "FrameworkNode": "Snippet" }, "slots": [] },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "刻度标签内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slotLabel": "内容投影",
-          "slots": [{ "name": "默认内容", "description": "刻度标签内容。" }]
+          "slots": [
+            {
+              "name": "默认内容",
+              "description": "刻度标签内容。"
+            }
+          ]
         }
       }
     }
   ],
   "cssVariables": [
-    { "name": "--slider-track-height", "description": "轨道厚度。" },
-    { "name": "--slider-track-background", "description": "轨道背景。" },
-    { "name": "--slider-range-background", "description": "范围背景。" },
-    { "name": "--slider-thumb-size", "description": "Thumb 尺寸。" },
-    { "name": "--slider-thumb-background", "description": "Thumb 背景。" },
-    { "name": "--slider-thumb-border-color", "description": "Thumb 边框。" }
+    {
+      "name": "--slider-track-height",
+      "description": "轨道厚度。"
+    },
+    {
+      "name": "--slider-track-background",
+      "description": "轨道背景。"
+    },
+    {
+      "name": "--slider-range-background",
+      "description": "范围背景。"
+    },
+    {
+      "name": "--slider-thumb-size",
+      "description": "Thumb 尺寸。"
+    },
+    {
+      "name": "--slider-thumb-background",
+      "description": "Thumb 背景。"
+    },
+    {
+      "name": "--slider-thumb-border-color",
+      "description": "Thumb 边框。"
+    }
   ]
 }

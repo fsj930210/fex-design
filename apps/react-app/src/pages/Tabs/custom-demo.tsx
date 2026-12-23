@@ -1,6 +1,6 @@
 import { TabsContent, TabsItem, TabsList, TabsRoot } from '@fex-design/react/primitive/tabs'
 import { Card } from '@fex-design/react/ui/card'
-import { cn } from '@fex/utils'
+import { cn } from '@fex-design/utils'
 
 const itemClassName =
   'justify-start data-[state=active]:bg-primary data-[state=active]:text-primary-foreground'

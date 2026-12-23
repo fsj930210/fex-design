@@ -1,4 +1,4 @@
-import { EllipsisIcon } from '@fex-design/react/icons/more'
+import { MoreIcon } from '@fex-design/react/icons/more'
 import * as Sortable from '@fex-design/react/primitive/sortable'
 import { TabsContent, TabsItem, TabsList, TabsRoot } from '@fex-design/react/primitive/tabs'
 import { Card } from '@fex-design/react/ui/card'
@@ -43,7 +43,7 @@ export function SortableTabsDemo() {
                     <Sortable.SortableItem key={value} id={value}>
                       {({ props }) => (
                         <TabsItem value={value} {...props} className={sortableItemClassName}>
-                          <EllipsisIcon className="size-3 rotate-90 text-muted-foreground" />
+                          <MoreIcon className="size-3 rotate-90 text-muted-foreground" />
                           {item.label}
                         </TabsItem>
                       )}
@@ -61,7 +61,7 @@ export function SortableTabsDemo() {
             <Sortable.SortableOverlay className="!box-border !inline-flex !h-7 !min-h-0 !items-center !rounded-md !border-0 !bg-muted-background !p-0 !text-muted-foreground !shadow-sm !outline-none !ring-0">
               {({ activeId }) => (
                 <div className="flex h-7 items-center gap-1.5 px-2.5 text-sm">
-                  <EllipsisIcon className="size-3 rotate-90" />
+                  <MoreIcon className="size-3 rotate-90" />
                   {byValue.get(String(activeId))?.label}
                 </div>
               )}

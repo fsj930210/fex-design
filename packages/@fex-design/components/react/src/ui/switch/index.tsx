@@ -70,3 +70,5 @@ export function Switch({
     </SwitchRoot>
   )
 }
+
+export { SwitchRoot, SwitchThumb } from '@fex-design/react/primitive/switch'

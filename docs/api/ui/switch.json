@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/switch",
     "solid": "@fex-design/solid/ui/switch",
     "svelte": "@fex-design/svelte/ui/switch",
-    "angular": "@fex-design/angular/ui/switch"
+    "angular": "@fex-design/angular/ui/switch",
+    "lit": "@fex-design/lit/ui/switch"
   },
   "props": [
     {
@@ -215,7 +216,10 @@
       ]
     },
     "vue": {
-      "omitProps": ["checkedContent", "uncheckedContent"],
+      "omitProps": [
+        "checkedContent",
+        "uncheckedContent"
+      ],
       "typeOverrides": {
         "FrameworkContent": "slot",
         "FrameworkStyle": "StyleValue"

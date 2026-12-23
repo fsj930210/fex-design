@@ -17,6 +17,7 @@ import {
   Component,
   type OnInit,
   computed,
+  forwardRef,
   input,
   output,
   signal,
@@ -34,7 +35,7 @@ import { FormControlBase } from '../../forms/form-control-base'
   standalone: true,
   imports: [NgTemplateOutlet, Spinner, SwitchContent, SwitchThumb],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: Switch, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => Switch), multi: true }],
   host: {
     type: 'button',
     role: 'switch',

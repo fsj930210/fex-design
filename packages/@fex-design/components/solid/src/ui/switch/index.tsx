@@ -73,3 +73,4 @@ export function Switch(props: SwitchProps) {
     </SwitchRoot>
   )
 }
+export { SwitchRoot, SwitchThumb } from '@fex-design/solid/primitive/switch'

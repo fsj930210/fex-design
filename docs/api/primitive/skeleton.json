@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/skeleton",
     "solid": "@fex-design/solid/primitive/skeleton",
     "svelte": "@fex-design/svelte/primitive/skeleton",
-    "angular": "@fex-design/angular/primitive/skeleton"
+    "angular": "@fex-design/angular/primitive/skeleton",
+    "lit": "@fex-design/lit/primitive/skeleton"
   },
   "props": [
     {
@@ -31,12 +32,36 @@
     }
   ],
   "demos": [
-    { "id": "basic", "title": "基本", "description": "标明每个基础占位组件。" },
-    { "id": "list", "title": "列表", "description": "头像与文本列表。" },
-    { "id": "table", "title": "表格", "description": "表格骨架。" },
-    { "id": "image", "title": "图片内容", "description": "图片内容骨架。" },
-    { "id": "form", "title": "表单", "description": "表单骨架。" },
-    { "id": "animation", "title": "动画", "description": "三种动画模式。" },
+    {
+      "id": "basic",
+      "title": "基本",
+      "description": "标明每个基础占位组件。"
+    },
+    {
+      "id": "list",
+      "title": "列表",
+      "description": "头像与文本列表。"
+    },
+    {
+      "id": "table",
+      "title": "表格",
+      "description": "表格骨架。"
+    },
+    {
+      "id": "image",
+      "title": "图片内容",
+      "description": "图片内容骨架。"
+    },
+    {
+      "id": "form",
+      "title": "表单",
+      "description": "表单骨架。"
+    },
+    {
+      "id": "animation",
+      "title": "动画",
+      "description": "三种动画模式。"
+    },
     {
       "id": "css-variables",
       "title": "CSS 变量",
@@ -95,7 +120,12 @@
           "default": "'none'",
           "description": "占位动画。"
         },
-        { "name": "round", "type": "boolean", "default": "false", "description": "使用全圆角。" }
+        {
+          "name": "round",
+          "type": "boolean",
+          "default": "false",
+          "description": "使用全圆角。"
+        }
       ],
       "events": [],
       "demos": []
@@ -167,7 +197,12 @@
           "type": "'round' | 'square' | 'circle'",
           "description": "不传为普通矩形。"
         },
-        { "name": "block", "type": "boolean", "default": "false", "description": "占满容器宽度。" }
+        {
+          "name": "block",
+          "type": "boolean",
+          "default": "false",
+          "description": "占满容器宽度。"
+        }
       ],
       "events": [],
       "demos": []
@@ -192,7 +227,12 @@
           "default": "'none'",
           "description": "占位动画。"
         },
-        { "name": "block", "type": "boolean", "default": "false", "description": "占满容器宽度。" }
+        {
+          "name": "block",
+          "type": "boolean",
+          "default": "false",
+          "description": "占满容器宽度。"
+        }
       ],
       "events": [],
       "demos": []

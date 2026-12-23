@@ -157,3 +157,5 @@ export function InputNumber(props: ParentProps<InputNumberProps>) {
     />
   )
 }
+
+export { useInputNumber } from '@fex-design/solid/primitive/input-number'

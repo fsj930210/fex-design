@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core'
+import { ChangeDetectionStrategy, Component, input, output, forwardRef } from '@angular/core'
 import { NG_VALUE_ACCESSOR } from '@angular/forms'
 import {
   InputNumberActions,
@@ -22,7 +22,7 @@ import { FormControlBase } from '../../forms/form-control-base'
     InputNumberIncrement,
     InputNumberDecrement,
   ],
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: InputNumber, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => InputNumber), multi: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './input-number.html',
 })

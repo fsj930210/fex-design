@@ -9,19 +9,10 @@
     "vue": "@fex-design/vue/ui/input-number",
     "solid": "@fex-design/solid/ui/input-number",
     "svelte": "@fex-design/svelte/ui/input-number",
-    "angular": "@fex-design/angular/ui/input-number"
+    "angular": "@fex-design/angular/ui/input-number",
+    "lit": "@fex-design/lit/ui/input-number"
   },
-  "components": [
-    {
-      "name": "InputNumber",
-      "layer": "ui",
-      "description": "使用默认 Control、Clear、Suffix 与增减操作的快捷组件。",
-      "props": [],
-      "events": [],
-      "slots": [],
-      "demos": []
-    }
-  ],
+  "components": [],
   "props": [
     {
       "name": "value",

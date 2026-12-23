@@ -171,3 +171,4 @@ export function InputNumber(inputNumberProps: InputNumberProps) {
 }
 
 export type { InputNumberPart } from '@fex-design/core/input-number/types'
+export { useInputNumber, type UseInputNumberOptions } from '@fex-design/react/primitive/input-number'

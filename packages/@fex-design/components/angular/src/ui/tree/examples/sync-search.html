@@ -13,22 +13,36 @@
       [expandedKeys]="expandedKeys()"
       (expand)="expandedKeys.set($event.keys)"
     >
-      <ng-template let-item let-tree="tree"
-        >@if(!item.isLeaf){<button
-          type="button"
-          [class]="triggerClass"
-          [attr.aria-expanded]="expandedKeys().includes(item.key)"
-          [attr.aria-label]="'展开或收起 ' + item.data.title"
-          (click)="$event.stopPropagation(); toggle(tree, item.key)"
+      <ng-template let-item let-tree="tree">
+        @if (!item.isLeaf) {
+          <button
+            type="button"
+            class="inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50"
+            [attr.aria-expanded]="expandedKeys().includes(item.key)"
+            [attr.aria-label]="'展开或收起 ' + item.data.title"
+            (click)="$event.stopPropagation(); toggle(tree, item.key)"
+          >
+            <svg
+              chevronDownIcon
+              [class]="
+                expandedKeys().includes(item.key)
+                  ? 'size-4 transition-transform'
+                  : 'size-4 transition-transform -rotate-90'
+              "
+            ></svg>
+          </button>
+        } @else {
+          <span aria-hidden="true" class="size-5 shrink-0"></span>
+        }
+        <span
+          class="inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 text-sm transition-colors hover:bg-muted-background"
+          >{{ split(item.data.title, keyword()).before }}@if (split(item.data.title,
+          keyword()).match) {<mark class="rounded-sm bg-warning/20 px-0.5 text-inherit">{{
+            split(item.data.title, keyword()).match
+          }}</mark
+          >}{{ split(item.data.title, keyword()).after }}</span
         >
-          <svg chevronDownIcon class="size-4"></svg></button
-        >}@else{<span class="size-5 shrink-0"></span>}<span [class]="titleClass"
-          >{{split(item.data.title, keyword()).before}}@if(split(item.data.title,
-          keyword()).match){<mark class="rounded-sm bg-warning/20 px-0.5 text-inherit"
-            >{{split(item.data.title, keyword()).match}}</mark
-          >}{{split(item.data.title, keyword()).after}}</span
-        ></ng-template
-      >
+      </ng-template>
     </div>
   </div>
 </div>

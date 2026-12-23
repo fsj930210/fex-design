@@ -2,7 +2,7 @@ import type { FocusFeatureApi } from '@fex-design/core/tree/features/focus'
 import type { TreeKey, TreeNodeData, TreeVisibleItem } from '@fex-design/core/tree/types'
 import { cn } from '@fex-design/utils'
 import { createVirtualizer } from '@tanstack/solid-virtual'
-import { For, Show, splitProps, type JSX } from 'solid-js'
+import { createEffect, For, on, Show, splitProps, type JSX } from 'solid-js'
 import { createTreeVisibleItems } from './create-tree-visible-items'
 import { useTreeContext } from './tree-context'
 
@@ -49,6 +49,14 @@ export function TreeVirtualViewport<TNode extends TreeNodeData>(
     },
     getItemKey: (index) => items()[index]?.key ?? index,
   })
+  // Changing estimateSize does not invalidate cached sizes on its own.
+  createEffect(
+    on(
+      rowHeight,
+      () => virtualizer.measure(),
+      { defer: true },
+    ),
+  )
   const handle: TreeVirtualViewportHandle = {
     scrollTo(key, options) {
       if (options?.reveal) tree.getFeature<FocusFeatureApi>('focus')?.reveal(key)

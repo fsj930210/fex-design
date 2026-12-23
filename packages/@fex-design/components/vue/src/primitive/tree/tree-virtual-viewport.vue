@@ -3,7 +3,7 @@ import type { FocusFeatureApi } from '@fex-design/core/tree/features/focus'
 import type { TreeKey, TreeNodeData } from '@fex-design/core/tree/types'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { cn } from '@fex-design/utils'
-import { computed, shallowRef, useAttrs } from 'vue'
+import { computed, shallowRef, useAttrs, watch } from 'vue'
 import { useTreeContext } from './context'
 import { useTreeVisibleItems } from './use-tree-visible-items'
 
@@ -34,6 +34,8 @@ const virtualizer = useVirtualizer(
     getItemKey: (index: number) => items.value[index]?.key ?? index,
   })),
 )
+// Changing estimateSize does not invalidate cached sizes on its own.
+watch(rowHeight, () => virtualizer.value.measure())
 
 function scrollTo(
   key: TreeKey,

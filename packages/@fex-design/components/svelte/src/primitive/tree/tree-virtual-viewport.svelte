@@ -53,10 +53,17 @@
       get(virtualizer).setOptions({
         count: tree.getVisibleCount(),
         overscan,
+        estimateSize: () => rowHeight(),
         getItemKey: (index) => tree.getVisibleItemAt(index)?.key ?? index,
       });
     updateVirtualizer();
     return tree.subscribeVisible(updateVirtualizer);
+  });
+
+  // Changing estimateSize does not invalidate cached sizes on its own.
+  $effect(() => {
+    rowHeight();
+    untrack(() => get(virtualizer).measure());
   });
 
   export function scrollTo(

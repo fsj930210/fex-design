@@ -1,9 +1,8 @@
-import { ChevronDownIcon } from '@fex-design/solid/icons/chevron-down'
-import { treeTriggerClassName, treeTitleClassName } from '@fex-design/components-styles/tree'
-
 import { createSignal, createMemo, Show } from 'solid-js'
+import { ChevronRightIcon } from '@fex-design/solid/icons/chevron'
 import { Tree } from '@fex-design/solid/ui/tree'
 import { Input } from '@fex-design/solid/ui/input'
+import { cn } from '@fex-design/utils'
 import {
   filterTreeDemoData,
   getTreeSearchExpandedKeys,
@@ -25,7 +24,7 @@ export default function Example() {
   const title = (text: string) => {
     const parts = createMemo(() => splitTreeSearchTitle(text, keyword()))
     return (
-      <span class={treeTitleClassName}>
+      <span class="inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 text-sm transition-colors hover:bg-muted-background">
         {parts().before}
         <Show when={parts().match}>
           <mark class="rounded-sm bg-warning/20 px-0.5 text-inherit">{parts().match}</mark>
@@ -47,12 +46,14 @@ export default function Example() {
           {...treeProps()}
           renderItem={(item, tree) => (
             <>
-              <Show when={!item.isLeaf} fallback={<span class="size-5 shrink-0" />}>
+              {item.isLeaf ? (
+                <span aria-hidden="true" class="size-5 shrink-0" />
+              ) : (
                 <button
                   type="button"
-                  class={treeTriggerClassName}
+                  class="inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50"
                   aria-expanded={expandedKeys().includes(item.key)}
-                  aria-label={'展开或收起 ' + item.data.title}
+                  aria-label={'展开或收起 ' + String(item.data.title)}
                   onClick={(event) => {
                     event.stopPropagation()
                     tree
@@ -60,9 +61,14 @@ export default function Example() {
                       ?.toggle(item.key)
                   }}
                 >
-                  <ChevronDownIcon class="size-4" />
+                  <ChevronRightIcon
+                    class={cn(
+                      'size-4 transition-transform',
+                      expandedKeys().includes(item.key) && 'rotate-90',
+                    )}
+                  />
                 </button>
-              </Show>
+              )}
               {title(String(item.data.title))}
             </>
           )}

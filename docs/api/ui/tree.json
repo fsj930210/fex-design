@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/tree",
     "solid": "@fex-design/solid/ui/tree",
     "svelte": "@fex-design/svelte/ui/tree",
-    "angular": "@fex-design/angular/ui/tree"
+    "angular": "@fex-design/angular/ui/tree",
+    "lit": "@fex-design/lit/ui/tree"
   },
   "props": [
     {

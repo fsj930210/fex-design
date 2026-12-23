@@ -1,10 +1,9 @@
-import { ChevronDownIcon } from '@fex-design/react/icons/chevron-down'
-import { treeTriggerClassName, treeTitleClassName } from '@fex-design/components-styles/tree'
-
 import { useState } from 'react'
 
+import { ChevronRightIcon } from '@fex-design/react/icons/chevron'
 import { Input } from '@fex-design/react/ui/input'
 import { Tree } from '@fex-design/react/ui/tree'
+import { cn } from '@fex-design/utils'
 import { filterTreeDemoData, getTreeSearchExpandedKeys } from './_data/tree-search-demo'
 import AsyncSearchExample from './async-search'
 function highlight(title: string, keyword: string) {
@@ -44,31 +43,36 @@ export default function TreeSearchExample() {
               treeData={filteredTree}
               expandedKeys={expandedKeys}
               onExpand={setExpandedKeys}
-              renderItem={(item, tree) => (
-                <>
-                  {item.isLeaf ? (
-                    <span className="size-5 shrink-0" />
-                  ) : (
-                    <button
-                      type="button"
-                      className={treeTriggerClassName}
-                      aria-expanded={expandedKeys.includes(item.key)}
-                      aria-label={'展开或收起 ' + item.data.title}
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        tree
-                          .getFeature<{ toggle(key: string | number): void }>('expansion')
-                          ?.toggle(item.key)
-                      }}
-                    >
-                      <ChevronDownIcon className="size-4" />
-                    </button>
-                  )}
-                  <span className={treeTitleClassName}>
-                    {highlight(String(item.data.title), value)}
-                  </span>
-                </>
-              )}
+              renderItem={(item, tree) => {
+                const expanded = expandedKeys.includes(item.key)
+                return (
+                  <>
+                    {item.isLeaf ? (
+                      <span aria-hidden="true" className="size-5 shrink-0" />
+                    ) : (
+                      <button
+                        type="button"
+                        className="inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50"
+                        aria-expanded={expanded}
+                        aria-label={'展开或收起 ' + String(item.data.title)}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          tree
+                            .getFeature<{ toggle(key: string | number): void }>('expansion')
+                            ?.toggle(item.key)
+                        }}
+                      >
+                        <ChevronRightIcon
+                          className={cn('size-4 transition-transform', expanded && 'rotate-90')}
+                        />
+                      </button>
+                    )}
+                    <span className="inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 text-sm transition-colors hover:bg-muted-background">
+                      {highlight(String(item.data.title), value)}
+                    </span>
+                  </>
+                )
+              }}
             />
           </div>
         </div>

@@ -130,10 +130,7 @@ defineExpose(
         ><div
           :ref="state.setItemRef"
           v-bind="state.itemProps"
-          @click="
-            state.itemProps.onClick?.($event)
-            props.onItemClick?.($event, item)
-          "
+          @click="state.itemProps.onClick?.($event); props.onItemClick?.($event, item)"
           @dblclick="props.onItemDoubleClick?.($event, item)"
           @contextmenu="props.onItemContextMenu?.($event, item)"
         >
@@ -177,10 +174,7 @@ defineExpose(
         ><div
           :ref="state.setItemRef"
           v-bind="state.itemProps"
-          @click="
-            state.itemProps.onClick?.($event)
-            props.onItemClick?.($event, item)
-          "
+          @click="state.itemProps.onClick?.($event); props.onItemClick?.($event, item)"
           @dblclick="props.onItemDoubleClick?.($event, item)"
           @contextmenu="props.onItemContextMenu?.($event, item)"
         >

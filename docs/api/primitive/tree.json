@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/tree",
     "solid": "@fex-design/solid/primitive/tree",
     "svelte": "@fex-design/svelte/primitive/tree",
-    "angular": "@fex-design/angular/primitive/tree"
+    "angular": "@fex-design/angular/primitive/tree",
+    "lit": "@fex-design/lit/primitive/tree"
   },
   "props": [],
   "events": [],

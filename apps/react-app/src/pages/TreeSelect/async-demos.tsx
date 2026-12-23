@@ -54,8 +54,7 @@ function ResultList({
 }) {
   return (
     <ListboxRoot
-      items={results}
-      getItemValue={(result) => result.node.id}
+      selectable
       value={selectedValues}
       {...(multiple === undefined ? {} : { multiple })}
     >

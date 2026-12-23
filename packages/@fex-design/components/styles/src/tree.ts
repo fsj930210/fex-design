@@ -34,7 +34,7 @@ export const treeTriggerClassName = [
 ].join(' ')
 
 export const treeTitleClassName = [
-  'inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 transition-colors text-[color:var(--tree-title-color,var(--color-foreground))] group-hover/tree-item:bg-[var(--tree-hover-background,var(--color-muted-background))] [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed',
+  'inline-flex min-w-0 w-max max-w-full items-center truncate rounded-md px-2 py-1 transition-colors text-[color:var(--tree-title-color,var(--color-foreground))] hover:bg-[var(--tree-hover-background,var(--color-muted-background))] [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed',
   'group-data-[selected=true]/tree-item:bg-[var(--tree-selected-background,color-mix(in_oklab,var(--color-primary)_10%,transparent))] group-data-[selected=true]/tree-item:text-[color:var(--tree-selected-color,var(--color-primary))]',
   'group-data-[block=true]/tree-item:flex-1',
 ].join(' ')

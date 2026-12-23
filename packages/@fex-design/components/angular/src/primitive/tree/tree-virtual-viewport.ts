@@ -3,9 +3,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  effect,
   ElementRef,
   inject,
   input,
+  untracked,
   viewChild,
   TemplateRef,
 } from '@angular/core'
@@ -36,6 +38,13 @@ export class TreeVirtualViewport<T extends TreeNodeData = TreeNodeData> {
     overscan: this.overscan(),
     getItemKey: (index) => this.root.visibleItems()[index]?.key ?? index,
   }))
+  constructor() {
+    // Changing estimateSize does not invalidate cached sizes on its own.
+    effect(() => {
+      this.root.rowHeight()
+      untracked(() => this.virtualizer.measure())
+    })
+  }
   scrollTo(
     key: string | number,
     options?: { align?: 'auto' | 'start' | 'center' | 'end'; reveal?: boolean },

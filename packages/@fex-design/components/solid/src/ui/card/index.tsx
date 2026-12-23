@@ -117,3 +117,4 @@ export function Card(props: CardProps) {
     </PrimitiveCard>
   )
 }
+export { CardContent, CardDescription, CardExtra, CardFooter, CardHeader, CardTitle } from '@fex-design/solid/primitive/card'

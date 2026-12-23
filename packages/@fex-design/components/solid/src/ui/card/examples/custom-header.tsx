@@ -1,5 +1,4 @@
-import { Card } from '@fex-design/solid/ui/card'
-import { CardDescription, CardExtra, CardHeader, CardTitle } from '@fex-design/solid/primitive/card'
+import { Card, CardDescription, CardExtra, CardHeader, CardTitle } from '@fex-design/solid/ui/card'
 export function CustomHeaderExample() {
   return (
     <Card

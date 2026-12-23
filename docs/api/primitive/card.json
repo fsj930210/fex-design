@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/card",
     "solid": "@fex-design/solid/primitive/card",
     "svelte": "@fex-design/svelte/primitive/card",
-    "angular": "@fex-design/angular/primitive/card"
+    "angular": "@fex-design/angular/primitive/card",
+    "lit": "@fex-design/lit/primitive/card"
   },
   "props": [],
   "events": [],

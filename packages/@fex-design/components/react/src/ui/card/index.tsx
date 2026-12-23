@@ -108,3 +108,5 @@ export function Card({
     </PrimitiveCard>
   )
 }
+
+export { CardContent, CardDescription, CardExtra, CardFooter, CardHeader, CardTitle } from '@fex-design/react/primitive/card'

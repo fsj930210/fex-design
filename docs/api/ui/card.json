@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/card",
     "solid": "@fex-design/solid/ui/card",
     "svelte": "@fex-design/svelte/ui/card",
-    "angular": "@fex-design/angular/ui/card"
+    "angular": "@fex-design/angular/ui/card",
+    "lit": "@fex-design/lit/ui/card"
   },
   "props": [
     {
@@ -340,7 +341,6 @@
       "title": "自定义 Header",
       "description": "完整替换默认 Header。"
     },
-
     {
       "id": "css-variables",
       "title": "实例 CSS Variables",

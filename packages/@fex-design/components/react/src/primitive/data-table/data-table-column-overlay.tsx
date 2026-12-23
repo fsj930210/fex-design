@@ -2,7 +2,7 @@ import {
   getDataTableColumnSize,
   getDataTableRenderedCells,
   type DataTableRowRenderingSource,
-} from '@fex-design/core/data-table/layout'
+} from '@fex-design/core/table/layout'
 import {
   dataTableCellClassName,
   dataTableCellContentClassName,

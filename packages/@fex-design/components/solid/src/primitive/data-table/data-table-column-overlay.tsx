@@ -1,7 +1,7 @@
 import {
   getDataTableColumnSize,
   getDataTableRenderedCells,
-} from '@fex-design/core/data-table/layout'
+} from '@fex-design/core/table/layout'
 import {
   dataTableBodyClassName,
   dataTableCellClassName,

@@ -55,7 +55,7 @@ function UsersGrid({ data }: { data: User[] }) {
 
 ## Feature 与组合
 
-每个能力从 `@fex-design/core/data-table/features/*` 独立导入：sorting、filtering、client/server pagination、selection、expansion、visibility、ordering、column/row pinning、sizing/resizing、grouping。选择列、展开列、排序按钮、筛选输入、分页和可见性控制均从同一 primitive 入口按需导入。
+每个能力从 `@fex-design/core/table/features/*` 独立导入：sorting、filtering、client/server pagination、selection、expansion、visibility、ordering、column/row pinning、sizing/resizing、grouping。选择列、展开列、排序按钮、筛选输入、分页和可见性控制均从同一 primitive 入口按需导入。
 
 列 DnD 与行 DnD 不绑定到 DataTable 策略；调用方使用项目 Sortable，并通过 part props 连接。固定列、固定行、表头分组、宽度和边界样式均使用 core 与 `@fex-design/components-styles/data-table`，其它框架共享同一规则。
 

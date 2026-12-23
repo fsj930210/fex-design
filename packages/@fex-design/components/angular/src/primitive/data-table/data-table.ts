@@ -12,7 +12,7 @@ import {
   ElementRef,
   effect,
 } from '@angular/core'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import {
   getDataTableColumnLayout,
   getDataTableHeaderLayout,
@@ -27,7 +27,7 @@ import {
   type DataTablePinningTableSource,
   type DataTableRenderingTableSource,
   type DataTableRowRenderingSource,
-} from '@fex-design/core/data-table/layout'
+} from '@fex-design/core/table/layout'
 import {
   dataTableAlignClassName,
   dataTableBodyClassName,
@@ -80,12 +80,12 @@ export type DataTablePartAction<TItem> = {
   bivarianceHack(element: HTMLElement, item: TItem): DataTablePartCleanup
 }['bivarianceHack']
 
-@Directive({ selector: '[fexDataTablePartAction]', standalone: true })
+@Directive({ selector: '[dataTablePartAction]', standalone: true })
 export class DataTablePartActionDirective {
   readonly action = input<DataTablePartAction<never> | undefined>(undefined, {
-    alias: 'fexDataTablePartAction',
+    alias: 'dataTablePartAction',
   })
-  readonly item = input<unknown>(undefined, { alias: 'fexDataTablePartItem' })
+  readonly item = input<unknown>(undefined, { alias: 'dataTablePartItem' })
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef)
 
   constructor() {
@@ -99,22 +99,22 @@ export class DataTablePartActionDirective {
   }
 }
 
-@Directive({ selector: 'ng-template[fexDataTableHeader]', standalone: true })
+@Directive({ selector: 'ng-template[dataTableHeader]', standalone: true })
 export class DataTableHeaderTemplate {
   readonly template = inject<TemplateRef<{ $implicit: DataTableHeader }>>(TemplateRef)
 }
 
-@Directive({ selector: 'ng-template[fexDataTableCell]', standalone: true })
+@Directive({ selector: 'ng-template[dataTableCell]', standalone: true })
 export class DataTableCellTemplate {
   readonly template = inject<TemplateRef<{ $implicit: DataTableCell }>>(TemplateRef)
 }
 
-@Directive({ selector: 'ng-template[fexDataTableGroupRow]', standalone: true })
+@Directive({ selector: 'ng-template[dataTableGroupRow]', standalone: true })
 export class DataTableGroupRowTemplate {
   readonly template = inject<TemplateRef<{ $implicit: DataTableRow }>>(TemplateRef)
 }
 
-@Directive({ selector: 'ng-template[fexDataTableSubComponent]', standalone: true })
+@Directive({ selector: 'ng-template[dataTableSubComponent]', standalone: true })
 export class DataTableSubComponentTemplate {
   readonly template = inject<TemplateRef<{ $implicit: DataTableRow }>>(TemplateRef)
 }
@@ -140,7 +140,7 @@ interface VirtualOptions {
 }
 
 @Component({
-  selector: 'fex-data-table',
+  selector: 'div[data-table]',
   standalone: true,
   imports: [NgStyle, NgTemplateOutlet, DataTablePartActionDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,

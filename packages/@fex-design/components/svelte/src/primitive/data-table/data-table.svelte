@@ -2,7 +2,7 @@
   lang="ts"
   generics="TFeatures extends TableFeatures, TData extends RowData"
 >
-  import type { DataTableColumnMeta } from "@fex-design/core/data-table/types";
+  import type { DataTableColumnMeta } from "@fex-design/core/table/types";
   import {
     getDataTableColumnLayout,
     getDataTableHeaderLayout,
@@ -17,7 +17,7 @@
     type DataTablePinningTableSource,
     type DataTableRenderingTableSource,
     type DataTableRowRenderingSource,
-  } from "@fex-design/core/data-table/layout";
+  } from "@fex-design/core/table/layout";
   import {
     dataTableAlignClassName,
     dataTableBodyClassName,

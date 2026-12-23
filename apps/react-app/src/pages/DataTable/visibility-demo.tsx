@@ -1,5 +1,5 @@
-import { columnVisibilityFeature } from '@fex-design/core/data-table/features/column-visibility'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import { columnVisibilityFeature } from '@fex-design/core/table/features/column-visibility'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

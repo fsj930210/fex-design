@@ -1,8 +1,8 @@
 import {
   columnOrderingFeature,
   moveDataTableColumn,
-} from '@fex-design/core/data-table/features/column-ordering'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+} from '@fex-design/core/table/features/column-ordering'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

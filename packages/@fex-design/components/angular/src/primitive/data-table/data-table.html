@@ -20,8 +20,8 @@
       <tr [class]="headerRowClass()">
         @for (header of headerGroup.headers; track header.id; let index = $index) {
         <th
-          [fexDataTablePartAction]="headerAction()"
-          [fexDataTablePartItem]="header"
+          [dataTablePartAction]="headerAction()"
+          [dataTablePartItem]="header"
           [attr.colspan]="header.colSpan"
           [class]="headerClass(header, index, headerGroup.headers)"
           [ngStyle]="headerStyle(header)"
@@ -63,8 +63,8 @@
       </tr>
       } @for (row of rows(); track row.id) {
       <tr
-        [fexDataTablePartAction]="rowAction()"
-        [fexDataTablePartItem]="row"
+        [dataTablePartAction]="rowAction()"
+        [dataTablePartItem]="row"
         [attr.data-pinned]="rowPinned(row) || null"
         [attr.data-grouped]="isGrouped(row) || null"
         [class]="rowClass(row)"
@@ -79,8 +79,8 @@
         </td>
         } @else { @for (cell of cells(row); track cell.id) {
         <td
-          [fexDataTablePartAction]="cellAction()"
-          [fexDataTablePartItem]="cell"
+          [dataTablePartAction]="cellAction()"
+          [dataTablePartItem]="cell"
           [class]="cellClass(cell)"
           [ngStyle]="cellStyle(cell)"
         >

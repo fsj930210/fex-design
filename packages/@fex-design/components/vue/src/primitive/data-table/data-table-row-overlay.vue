@@ -3,7 +3,7 @@ import {
   getDataTableRenderedCells,
   getDataTableVisibleLeafColumns,
   type DataTableRenderingTableSource,
-} from '@fex-design/core/data-table/layout'
+} from '@fex-design/core/table/layout'
 import {
   dataTableCellClassName,
   dataTableCellContentClassName,

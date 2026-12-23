@@ -1,4 +1,4 @@
-import { createDataTableController } from '@fex-design/core/data-table/create-data-table-controller'
+import { createDataTableController } from '@fex-design/core/table/create-data-table-controller'
 import type { RowData, Table, TableFeatures, TableOptions } from '@tanstack/table-core'
 import type { ShallowRef } from 'vue'
 import { useCoreStore } from './use-core-store'

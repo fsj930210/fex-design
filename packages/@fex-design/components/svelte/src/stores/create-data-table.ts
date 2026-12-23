@@ -1,8 +1,8 @@
-import { createDataTableController } from '@fex-design/core/data-table/create-data-table-controller'
+import { createDataTableController } from '@fex-design/core/table/create-data-table-controller'
 import type {
   DataTableController,
   DataTableControllerSnapshot,
-} from '@fex-design/core/data-table/create-data-table-controller'
+} from '@fex-design/core/table/create-data-table-controller'
 import type { RowData, Table, TableFeatures, TableOptions } from '@tanstack/table-core'
 import type { Readable } from 'svelte/store'
 

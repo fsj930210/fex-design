@@ -1,8 +1,8 @@
 import {
   columnResizingFeature,
   columnSizingFeature,
-} from '@fex-design/core/data-table/features/column-sizing'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+} from '@fex-design/core/table/features/column-sizing'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

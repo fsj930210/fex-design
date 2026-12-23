@@ -4,9 +4,9 @@ import {
   rowSortingFeature,
   type SortFn,
   type SortingState,
-} from '@fex-design/core/data-table/features/row-sorting'
+} from '@fex-design/core/table/features/row-sorting'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import {
   DataTable,
   DataTableSortButton,

@@ -3,9 +3,9 @@ import {
   createFilteredRowModel,
   type ColumnFiltersState,
   type FilterFn,
-} from '@fex-design/core/data-table/features/column-filtering'
+} from '@fex-design/core/table/features/column-filtering'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import {
   DataTable,
   DataTableFilterInput,

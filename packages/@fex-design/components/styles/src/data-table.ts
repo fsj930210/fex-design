@@ -41,7 +41,7 @@ export const dataTableHeaderRowClassName = cva('border-b border-border', {
   defaultVariants: { bordered: false },
 })
 export const dataTableHeaderSeparatorClassName =
-  'after:pointer-events-none after:absolute after:inset-y-2 after:end-0 after:w-px after:bg-border after:content-[""]'
+  'after:pointer-events-none after:absolute after:top-1/2 after:end-0 after:h-[30%] after:w-[2px] after:-translate-y-1/2 after:bg-foreground/15 after:content-[""]'
 export const dataTableHeaderCellClassName =
   'relative select-none bg-muted-background text-left align-middle font-semibold whitespace-nowrap text-foreground'
 export const dataTableHeaderContentClassName = 'min-w-0 overflow-hidden text-ellipsis font-semibold'

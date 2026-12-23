@@ -1,6 +1,6 @@
-import { dataTableRemoteFilterFn } from '@fex-design/core/data-table/features/column-filtering'
-import { dataTableRemoteSortFn } from '@fex-design/core/data-table/features/row-sorting'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import { dataTableRemoteFilterFn } from '@fex-design/core/table/features/column-filtering'
+import { dataTableRemoteSortFn } from '@fex-design/core/table/features/row-sorting'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { ColumnDef, RowData, TableFeatures } from '@tanstack/react-table'
 import { useRef } from 'react'
 

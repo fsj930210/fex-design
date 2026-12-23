@@ -1,6 +1,6 @@
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 /* oxlint-disable react/no-unstable-nested-components -- TanStack cell renderers are configuration callbacks stabilized by useDataTable. */
-import { columnSizingFeature } from '@fex-design/core/data-table/features/column-sizing'
+import { columnSizingFeature } from '@fex-design/core/table/features/column-sizing'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

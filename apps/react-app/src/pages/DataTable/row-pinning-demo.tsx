@@ -1,6 +1,6 @@
 /* oxlint-disable react/no-unstable-nested-components -- TanStack cell renderers are configuration callbacks stabilized by useDataTable. */
-import { rowPinningFeature } from '@fex-design/core/data-table/features/row-pinning'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import { rowPinningFeature } from '@fex-design/core/table/features/row-pinning'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

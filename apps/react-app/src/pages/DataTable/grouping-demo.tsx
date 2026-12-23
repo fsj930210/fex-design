@@ -2,12 +2,12 @@ import {
   aggregationFn_sum,
   columnGroupingFeature,
   createGroupedRowModel,
-} from '@fex-design/core/data-table/features/column-grouping'
+} from '@fex-design/core/table/features/column-grouping'
 import {
   createExpandedRowModel,
   rowExpandingFeature,
-} from '@fex-design/core/data-table/features/row-expanding'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+} from '@fex-design/core/table/features/row-expanding'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

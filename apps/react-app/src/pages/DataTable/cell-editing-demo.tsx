@@ -1,5 +1,5 @@
 /* oxlint-disable react/no-unstable-nested-components -- The cell renderer is a TanStack callback stabilized by useDataTable. */
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

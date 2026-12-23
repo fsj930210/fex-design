@@ -1,5 +1,5 @@
-import { createDataTableController } from '@fex-design/core/data-table/create-data-table-controller'
-import type { DataTableController } from '@fex-design/core/data-table/create-data-table-controller'
+import { createDataTableController } from '@fex-design/core/table/create-data-table-controller'
+import type { DataTableController } from '@fex-design/core/table/create-data-table-controller'
 import type { RowData, Table, TableFeatures, TableOptions } from '@tanstack/table-core'
 import type { Accessor } from 'solid-js'
 import { createCoreStoreSignal } from './create-core-store-signal'

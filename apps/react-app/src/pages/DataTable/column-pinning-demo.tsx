@@ -1,7 +1,7 @@
 /* oxlint-disable react/no-unstable-nested-components -- TanStack header renderers are configuration callbacks stabilized by useDataTable. */
-import { columnPinningFeature } from '@fex-design/core/data-table/features/column-pinning'
-import { columnSizingFeature } from '@fex-design/core/data-table/features/column-sizing'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import { columnPinningFeature } from '@fex-design/core/table/features/column-pinning'
+import { columnSizingFeature } from '@fex-design/core/table/features/column-sizing'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
 import {
   DataTable,

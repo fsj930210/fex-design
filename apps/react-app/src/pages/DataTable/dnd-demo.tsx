@@ -1,10 +1,10 @@
 /* oxlint-disable react/no-unstable-nested-components -- TanStack column renderers are configuration callbacks; useDataTable stabilizes them and reads their latest implementation. */
-import { columnOrderingFeature } from '@fex-design/core/data-table/features/column-ordering'
-import { columnPinningFeature } from '@fex-design/core/data-table/features/column-pinning'
-import { columnSizingFeature } from '@fex-design/core/data-table/features/column-sizing'
-import type { DataTableColumnMeta } from '@fex-design/core/data-table/types'
+import { columnOrderingFeature } from '@fex-design/core/table/features/column-ordering'
+import { columnPinningFeature } from '@fex-design/core/table/features/column-pinning'
+import { columnSizingFeature } from '@fex-design/core/table/features/column-sizing'
+import type { DataTableColumnMeta } from '@fex-design/core/table/types'
 import type { TableFeatures } from '@fex-design/react/primitive/data-table'
-import { useSortable } from '@fex-design/react/hooks/use-sortable'
+import { useSortable } from '@fex-design/react/primitive/sortable'
 import {
   DataTable,
   DataTableColumnOverlay,
@@ -13,8 +13,8 @@ import {
   useDataTable,
   type ColumnDef,
 } from '@fex-design/react/primitive/data-table'
-import { cn } from '@fex/utils'
-import { EllipsisIcon } from '@fex-design/react/icons/more'
+import { cn } from '@fex-design/utils'
+import { MoreIcon } from '@fex-design/react/icons/more'
 import { useCallback, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { DataTableDemoSection, DemoBranch } from './demo-section'
@@ -94,7 +94,7 @@ function ColumnDndGrid({ constrained }: { constrained: boolean }) {
       size: id === 'name' ? 180 : id === 'department' ? 170 : 140,
       header: () => (
         <span className="inline-flex min-w-0 items-center gap-2">
-          <EllipsisIcon className="size-4 rotate-90 text-muted-foreground" />
+          <MoreIcon className="size-4 rotate-90 text-muted-foreground" />
           <span className="truncate">{labels[id]}</span>
         </span>
       ),
@@ -196,7 +196,7 @@ function RowDndGrid() {
     {
       id: '__drag__',
       header: '',
-      cell: () => <EllipsisIcon className="size-4 rotate-90 cursor-grab text-muted-foreground" />,
+      cell: () => <MoreIcon className="size-4 rotate-90 cursor-grab text-muted-foreground" />,
       size: 44,
     },
     { accessorKey: 'name', header: 'Name' },

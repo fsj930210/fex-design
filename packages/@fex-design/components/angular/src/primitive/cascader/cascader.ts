@@ -30,7 +30,7 @@ import {
   cascaderValueContainerClassName,
 } from '@fex-design/components-styles/cascader'
 import {
-  checkboxClassName,
+  checkboxControlClassName,
   checkboxIndicatorClassName,
 } from '@fex-design/components-styles/checkbox'
 import {
@@ -275,7 +275,7 @@ export class CascaderPanel {
   readonly optionIconClass = cascaderOptionIconClassName
   readonly emptyClass = cascaderEmptyClassName
   readonly loadingClass = cascaderLoadingClassName
-  readonly checkboxClass = checkboxClassName()
+  readonly checkboxClass = checkboxControlClassName
   readonly checkboxIndicatorClass = checkboxIndicatorClassName
   panelHeight() {
     const snapshot = this.cascader.snapshot()

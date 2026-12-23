@@ -13,7 +13,7 @@
   } from "@fex-design/components-styles/cascader";
   import {
     checkboxCheckIconClassName,
-    checkboxClassName,
+    checkboxControlClassName,
     checkboxIndicatorClassName,
     checkboxMinusIconClassName,
   } from "@fex-design/components-styles/checkbox";
@@ -85,7 +85,7 @@
           ? "indeterminate"
           : state(node).checked}
         disabled={node.disabled}
-        class={checkboxClassName()}
+        class={checkboxControlClassName}
         onclick={(event) => {
           event.stopPropagation();
           cascader.controller.toggleCheck(node.key);

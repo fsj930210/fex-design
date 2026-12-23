@@ -1,5 +1,4 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { tagClassName, tagActionClassName } from './tag'
 
 export const cascaderTriggerClassName = cva(
   [
@@ -25,10 +24,6 @@ export const cascaderValueClassName = 'min-w-0 flex-1 truncate'
 export const cascaderPlaceholderClassName = 'truncate text-muted-foreground'
 export const cascaderInputClassName =
   'min-w-8 flex-1 bg-transparent outline-none placeholder:text-muted-foreground'
-/** @deprecated Use the Tag primitive. */
-export const cascaderTagClassName = tagClassName({ size: 'sm' })
-/** @deprecated Use the Tag primitive. */
-export const cascaderTagRemoveClassName = tagActionClassName
 export const cascaderSuffixClassName =
   'ml-auto inline-flex h-5 shrink-0 items-center justify-center pr-2.5 text-muted-foreground [&_svg]:size-4'
 export const cascaderIndicatorClassName =

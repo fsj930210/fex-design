@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/progress",
     "solid": "@fex-design/solid/ui/progress",
     "svelte": "@fex-design/svelte/ui/progress",
-    "angular": "@fex-design/angular/ui/progress"
+    "angular": "@fex-design/angular/ui/progress",
+    "lit": "@fex-design/lit/ui/progress"
   },
   "props": [
     {
@@ -510,7 +511,6 @@
     {
       "id": "direction"
     },
-
     {
       "id": "custom-gap"
     },

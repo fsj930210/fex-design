@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/progress",
     "solid": "@fex-design/solid/primitive/progress",
     "svelte": "@fex-design/svelte/primitive/progress",
-    "angular": "@fex-design/angular/primitive/progress"
+    "angular": "@fex-design/angular/primitive/progress",
+    "lit": "@fex-design/lit/primitive/progress"
   },
   "components": [
     {

@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/tag",
     "solid": "@fex-design/solid/primitive/tag",
     "svelte": "@fex-design/svelte/primitive/tag",
-    "angular": "@fex-design/angular/primitive/tag"
+    "angular": "@fex-design/angular/primitive/tag",
+    "lit": "@fex-design/lit/primitive/tag"
   },
   "props": [
     {
@@ -18,7 +19,11 @@
       "default": "filled",
       "description": "标签视觉变体。",
       "editor": "enum",
-      "options": ["filled", "solid", "outlined"]
+      "options": [
+        "filled",
+        "solid",
+        "outlined"
+      ]
     },
     {
       "name": "color",
@@ -31,7 +36,11 @@
       "default": "md",
       "description": "标签尺寸。",
       "editor": "enum",
-      "options": ["sm", "md", "lg"]
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
     },
     {
       "name": "disabled",
@@ -156,7 +165,9 @@
           "slots": []
         },
         "vue": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slots": [
             {
               "name": "default",
@@ -177,7 +188,9 @@
           "slots": []
         },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slots": [
             {
               "name": "default",
@@ -225,7 +238,9 @@
           "slots": []
         },
         "vue": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slots": [
             {
               "name": "default",
@@ -246,7 +261,9 @@
           "slots": []
         },
         "angular": {
-          "omitProps": ["children"],
+          "omitProps": [
+            "children"
+          ],
           "slots": [
             {
               "name": "default",
@@ -266,7 +283,9 @@
       "slots": []
     },
     "vue": {
-      "omitProps": ["children"],
+      "omitProps": [
+        "children"
+      ],
       "slots": [
         {
           "name": "default",
@@ -287,7 +306,9 @@
       "slots": []
     },
     "angular": {
-      "omitProps": ["children"],
+      "omitProps": [
+        "children"
+      ],
       "slots": [
         {
           "name": "default",

@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/tag",
     "solid": "@fex-design/solid/ui/tag",
     "svelte": "@fex-design/svelte/ui/tag",
-    "angular": "@fex-design/angular/ui/tag"
+    "angular": "@fex-design/angular/ui/tag",
+    "lit": "@fex-design/lit/ui/tag"
   },
   "props": [
     {
@@ -18,7 +19,11 @@
       "default": "filled",
       "description": "标签视觉变体。",
       "editor": "enum",
-      "options": ["filled", "solid", "outlined"]
+      "options": [
+        "filled",
+        "solid",
+        "outlined"
+      ]
     },
     {
       "name": "color",
@@ -31,7 +36,11 @@
       "default": "md",
       "description": "标签尺寸。",
       "editor": "enum",
-      "options": ["sm", "md", "lg"]
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
     },
     {
       "name": "disabled",
@@ -164,7 +173,10 @@
       ]
     },
     "vue": {
-      "omitProps": ["children", "closeIcon"],
+      "omitProps": [
+        "children",
+        "closeIcon"
+      ],
       "slots": [
         {
           "name": "default",
@@ -225,7 +237,10 @@
       ]
     },
     "angular": {
-      "omitProps": ["children", "closeIcon"],
+      "omitProps": [
+        "children",
+        "closeIcon"
+      ],
       "slots": [
         {
           "name": "default",

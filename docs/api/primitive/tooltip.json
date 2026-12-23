@@ -9,10 +9,15 @@
     "vue": "@fex-design/vue/primitive/tooltip",
     "solid": "@fex-design/solid/primitive/tooltip",
     "svelte": "@fex-design/svelte/primitive/tooltip",
-    "angular": "@fex-design/angular/primitive/tooltip"
+    "angular": "@fex-design/angular/primitive/tooltip",
+    "lit": "@fex-design/lit/primitive/tooltip"
   },
   "props": [
-    { "name": "open", "type": "boolean", "description": "受控打开状态。" },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "受控打开状态。"
+    },
     {
       "name": "defaultOpen",
       "type": "boolean",
@@ -49,7 +54,12 @@
       "default": "100",
       "description": "hover 关闭延迟，单位 ms。"
     },
-    { "name": "disabled", "type": "boolean", "default": "false", "description": "禁用触发。" },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "禁用触发。"
+    },
     {
       "name": "getPopupContainer",
       "type": "(trigger: HTMLElement | null) => HTMLElement",
@@ -60,20 +70,34 @@
     {
       "name": "onOpenChange",
       "parameters": [
-        { "name": "open", "type": "boolean" },
-        { "name": "info", "type": "DisclosureChangeInfo" }
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "info",
+          "type": "DisclosureChangeInfo"
+        }
       ],
       "description": "请求改变打开状态。"
     }
   ],
   "demos": [
-    { "id": "basic", "title": "基本使用", "description": "hover、focus 和内容可悬停。" },
+    {
+      "id": "basic",
+      "title": "基本使用",
+      "description": "hover、focus 和内容可悬停。"
+    },
     {
       "id": "placement",
       "title": "十二个位置",
       "description": "四个方向分别支持 start、center、end 对齐。"
     },
-    { "id": "controlled", "title": "受控状态", "description": "外部控制打开状态。" },
+    {
+      "id": "controlled",
+      "title": "受控状态",
+      "description": "外部控制打开状态。"
+    },
     {
       "id": "color",
       "title": "自定义颜色",
@@ -102,8 +126,14 @@
         {
           "name": "openChange",
           "parameters": [
-            { "name": "open", "type": "boolean" },
-            { "name": "info", "type": "DisclosureChangeInfo" }
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "info",
+              "type": "DisclosureChangeInfo"
+            }
           ],
           "description": "开关请求。"
         }
@@ -113,7 +143,12 @@
       "events": [
         {
           "name": "openChange",
-          "parameters": [{ "name": "open", "type": "boolean" }],
+          "parameters": [
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
           "description": "开关请求。"
         }
       ]
@@ -152,7 +187,11 @@
         "angular": "@fex-design/angular/primitive/tooltip"
       },
       "props": [
-        { "name": "container", "type": "HTMLElement | null", "description": "指定挂载元素。" }
+        {
+          "name": "container",
+          "type": "HTMLElement | null",
+          "description": "指定挂载元素。"
+        }
       ],
       "events": [],
       "slots": [],
@@ -172,9 +211,21 @@
         "angular": "@fex-design/angular/primitive/tooltip"
       },
       "props": [
-        { "name": "color", "type": "string", "description": "设置面板与箭头背景色。" },
-        { "name": "className / class", "type": "string", "description": "追加 CSS 类名。" },
-        { "name": "style", "type": "原生样式类型", "description": "设置内联样式。" }
+        {
+          "name": "color",
+          "type": "string",
+          "description": "设置面板与箭头背景色。"
+        },
+        {
+          "name": "className / class",
+          "type": "string",
+          "description": "追加 CSS 类名。"
+        },
+        {
+          "name": "style",
+          "type": "原生样式类型",
+          "description": "设置内联样式。"
+        }
       ],
       "events": [],
       "slots": [],
@@ -194,8 +245,16 @@
         "angular": "@fex-design/angular/primitive/tooltip"
       },
       "props": [
-        { "name": "className / class", "type": "string", "description": "追加 CSS 类名。" },
-        { "name": "style", "type": "原生样式类型", "description": "设置内联样式。" }
+        {
+          "name": "className / class",
+          "type": "string",
+          "description": "追加 CSS 类名。"
+        },
+        {
+          "name": "style",
+          "type": "原生样式类型",
+          "description": "设置内联样式。"
+        }
       ],
       "events": [],
       "slots": [],
@@ -203,9 +262,21 @@
     }
   ],
   "cssVariables": [
-    { "name": "--tooltip-background", "description": "面板和箭头背景，默认 var(--foreground)。" },
-    { "name": "--tooltip-foreground", "description": "文字颜色，默认 var(--background)。" },
-    { "name": "--tooltip-content-max-width", "description": "最大宽度，默认 280px。" },
-    { "name": "--tooltip-motion-duration", "description": "动画时长，默认 100ms。" }
+    {
+      "name": "--tooltip-background",
+      "description": "面板和箭头背景，默认 var(--foreground)。"
+    },
+    {
+      "name": "--tooltip-foreground",
+      "description": "文字颜色，默认 var(--background)。"
+    },
+    {
+      "name": "--tooltip-content-max-width",
+      "description": "最大宽度，默认 280px。"
+    },
+    {
+      "name": "--tooltip-motion-duration",
+      "description": "动画时长，默认 100ms。"
+    }
   ]
 }

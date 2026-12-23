@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/tooltip",
     "solid": "@fex-design/solid/ui/tooltip",
     "svelte": "@fex-design/svelte/ui/tooltip",
-    "angular": "@fex-design/angular/ui/tooltip"
+    "angular": "@fex-design/angular/ui/tooltip",
+    "lit": "@fex-design/lit/ui/tooltip"
   },
   "props": [
     {
@@ -18,9 +19,22 @@
       "required": true,
       "description": "简短、非交互式提示内容。"
     },
-    { "name": "color", "type": "string", "description": "设置面板与箭头背景，不自动计算前景色。" },
-    { "name": "arrow", "type": "boolean", "default": "true", "description": "是否显示箭头。" },
-    { "name": "open", "type": "boolean", "description": "受控打开状态。" },
+    {
+      "name": "color",
+      "type": "string",
+      "description": "设置面板与箭头背景，不自动计算前景色。"
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": "true",
+      "description": "是否显示箭头。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "受控打开状态。"
+    },
     {
       "name": "defaultOpen",
       "type": "boolean",
@@ -33,28 +47,54 @@
       "default": "'top'",
       "description": "提示位置。"
     },
-    { "name": "classNames", "type": "TooltipClassNames", "description": "root 和 arrow 的类名。" },
-    { "name": "styles", "type": "FrameworkStyles", "description": "root 和 arrow 的原生内联样式。" }
+    {
+      "name": "classNames",
+      "type": "TooltipClassNames",
+      "description": "root 和 arrow 的类名。"
+    },
+    {
+      "name": "styles",
+      "type": "FrameworkStyles",
+      "description": "root 和 arrow 的原生内联样式。"
+    }
   ],
   "events": [
     {
       "name": "onOpenChange",
       "parameters": [
-        { "name": "open", "type": "boolean" },
-        { "name": "info", "type": "DisclosureChangeInfo" }
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "info",
+          "type": "DisclosureChangeInfo"
+        }
       ],
       "description": "请求改变打开状态。"
     }
   ],
   "demos": [
-    { "id": "basic", "title": "基本使用", "description": "title 快捷调用。" },
+    {
+      "id": "basic",
+      "title": "基本使用",
+      "description": "title 快捷调用。"
+    },
     {
       "id": "placement",
       "title": "十二个位置",
       "description": "四个方向分别支持 start、center、end 对齐。"
     },
-    { "id": "controlled", "title": "受控状态", "description": "外部控制打开状态。" },
-    { "id": "color", "title": "自定义颜色", "description": "使用 color 设置面板与箭头背景色。" },
+    {
+      "id": "controlled",
+      "title": "受控状态",
+      "description": "外部控制打开状态。"
+    },
+    {
+      "id": "color",
+      "title": "自定义颜色",
+      "description": "使用 color 设置面板与箭头背景色。"
+    },
     {
       "id": "css-variables",
       "title": "CSS Variables",
@@ -84,8 +124,14 @@
         "FrameworkStyles": "Partial<Record<TooltipSemanticPart, CSSProperties>>"
       },
       "slots": [
-        { "name": "default", "description": "一个触发元素。" },
-        { "name": "title", "description": "提示内容。" }
+        {
+          "name": "default",
+          "description": "一个触发元素。"
+        },
+        {
+          "name": "title",
+          "description": "提示内容。"
+        }
       ]
     },
     "solid": {
@@ -108,16 +154,33 @@
       "events": [
         {
           "name": "openChange",
-          "parameters": [{ "name": "open", "type": "boolean" }],
+          "parameters": [
+            {
+              "name": "open",
+              "type": "boolean"
+            }
+          ],
           "description": "开关请求。"
         }
       ]
     }
   },
   "cssVariables": [
-    { "name": "--tooltip-background", "description": "面板和箭头背景，默认 var(--foreground)。" },
-    { "name": "--tooltip-foreground", "description": "文字颜色，默认 var(--background)。" },
-    { "name": "--tooltip-content-max-width", "description": "最大宽度，默认 280px。" },
-    { "name": "--tooltip-motion-duration", "description": "动画时长，默认 100ms。" }
+    {
+      "name": "--tooltip-background",
+      "description": "面板和箭头背景，默认 var(--foreground)。"
+    },
+    {
+      "name": "--tooltip-foreground",
+      "description": "文字颜色，默认 var(--background)。"
+    },
+    {
+      "name": "--tooltip-content-max-width",
+      "description": "最大宽度，默认 280px。"
+    },
+    {
+      "name": "--tooltip-motion-duration",
+      "description": "动画时长，默认 100ms。"
+    }
   ]
 }

@@ -1,49 +1,39 @@
-import { useRef } from 'react'
-import { useIsomorphicLayoutEffect } from '@fex-design/react/hooks/use-isomorphic-layout-effect'
-import { Scrollbar } from '@fex-design/react/ui/scrollbar'
 import {
-  scrollbarColumns,
-  scrollbarRows,
-  observeScrollbarHeader,
-} from '@fex-design/docs-shared/scrollbar-demo'
+  TableRoot,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@fex-design/react/primitive/table'
+import { scrollbarColumns, scrollbarRows } from '@fex-design/docs-shared/scrollbar-demo'
 
+/** 完整 Table 自带横纵滚动条；UI Scrollbar 示例展示它与滚动表格的组合关系。 */
 export function ScrollbarTableExample() {
-  const root = useRef<HTMLDivElement>(null)
-  const header = useRef<HTMLTableSectionElement>(null)
-  // Subscribe to native table layout changes; cleanup releases the ResizeObserver.
-  useIsomorphicLayoutEffect(() => {
-    if (root.current && header.current) return observeScrollbarHeader(root.current, header.current)
-  }, [])
   return (
-    <Scrollbar
-      ref={root}
-      className="h-64 w-full max-w-xl rounded-md border"
-      autoHide="never"
-      viewportProps={{ role: 'region', 'aria-label': 'Orders', tabIndex: 0 }}
-      styles={{ barY: { top: 'var(--table-header-height)' } }}
-    >
-      <table className="w-full min-w-[900px] table-fixed border-separate border-spacing-0 text-left text-sm">
-        <thead ref={header} className="sticky top-0 z-10 bg-background">
-          <tr>
+    <div className="w-full max-w-xl">
+      <TableRoot scroll={{ x: 900, y: 256 }}>
+        <TableHeader>
+          <TableRow>
             {scrollbarColumns.map((column) => (
-              <th scope="col" key={column} className="border-b px-4 py-3">
+              <TableHead scope="col" key={column}>
                 {column}
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {scrollbarRows.map((row) => (
-            <tr key={row.id}>
-              <td className="border-b px-4 py-3">{row.id}</td>
-              <td className="border-b px-4 py-3">{row.customer}</td>
-              <td className="border-b px-4 py-3">{row.address}</td>
-              <td className="border-b px-4 py-3">{row.status}</td>
-              <td className="border-b px-4 py-3">{row.amount}</td>
-            </tr>
+            <TableRow key={row.id}>
+              <TableCell>{row.id}</TableCell>
+              <TableCell>{row.customer}</TableCell>
+              <TableCell>{row.address}</TableCell>
+              <TableCell>{row.status}</TableCell>
+              <TableCell>{row.amount}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </Scrollbar>
+        </TableBody>
+      </TableRoot>
+    </div>
   )
 }

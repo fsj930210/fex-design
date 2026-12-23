@@ -10,7 +10,8 @@
     "vue": "@fex-design/vue/ui/scrollbar",
     "solid": "@fex-design/solid/ui/scrollbar",
     "svelte": "@fex-design/svelte/ui/scrollbar",
-    "angular": "@fex-design/angular/ui/scrollbar"
+    "angular": "@fex-design/angular/ui/scrollbar",
+    "lit": "@fex-design/lit/ui/scrollbar"
   },
   "props": [
     {
@@ -42,7 +43,11 @@
       "default": "auto",
       "description": "滚动条可见策略，优先于 autoHide。",
       "editor": "enum",
-      "options": ["auto", "always", "hidden"]
+      "options": [
+        "auto",
+        "always",
+        "hidden"
+      ]
     },
     {
       "name": "autoHide",
@@ -50,7 +55,12 @@
       "default": "scroll",
       "description": "持续显示、滚动后隐藏、移动后隐藏或离开后隐藏。",
       "editor": "enum",
-      "options": ["never", "scroll", "move", "leave"]
+      "options": [
+        "never",
+        "scroll",
+        "move",
+        "leave"
+      ]
     },
     {
       "name": "autoHideDelay",
@@ -72,7 +82,11 @@
       "default": false,
       "description": "轨道点击行为：禁用、翻页或跳转。",
       "editor": "enum",
-      "options": [false, "page", "jump"]
+      "options": [
+        false,
+        "page",
+        "jump"
+      ]
     },
     {
       "name": "minThumbSize",
@@ -250,7 +264,6 @@
       "title": "Track 与 Thumb",
       "description": "显式组合 Bar、Track、Thumb 和 Corner，保持默认外观。"
     },
-
     {
       "id": "css-variables",
       "title": "CSS 变量",
@@ -280,7 +293,9 @@
   ],
   "frameworks": {
     "react": {
-      "omitProps": ["class"],
+      "omitProps": [
+        "class"
+      ],
       "props": [
         {
           "name": "showTrack",
@@ -311,7 +326,11 @@
           "default": "auto",
           "description": "滚动条可见策略，优先于 autoHide。",
           "editor": "enum",
-          "options": ["auto", "always", "hidden"]
+          "options": [
+            "auto",
+            "always",
+            "hidden"
+          ]
         },
         {
           "name": "autoHide",
@@ -319,7 +338,12 @@
           "default": "scroll",
           "description": "持续显示、滚动后隐藏、移动后隐藏或离开后隐藏。",
           "editor": "enum",
-          "options": ["never", "scroll", "move", "leave"]
+          "options": [
+            "never",
+            "scroll",
+            "move",
+            "leave"
+          ]
         },
         {
           "name": "autoHideDelay",
@@ -341,7 +365,11 @@
           "default": false,
           "description": "轨道点击行为：禁用、翻页或跳转。",
           "editor": "enum",
-          "options": [false, "page", "jump"]
+          "options": [
+            false,
+            "page",
+            "jump"
+          ]
         },
         {
           "name": "minThumbSize",
@@ -436,7 +464,11 @@
           "default": "auto",
           "description": "滚动条可见策略，优先于 autoHide。",
           "editor": "enum",
-          "options": ["auto", "always", "hidden"]
+          "options": [
+            "auto",
+            "always",
+            "hidden"
+          ]
         },
         {
           "name": "autoHide",
@@ -444,7 +476,12 @@
           "default": "scroll",
           "description": "持续显示、滚动后隐藏、移动后隐藏或离开后隐藏。",
           "editor": "enum",
-          "options": ["never", "scroll", "move", "leave"]
+          "options": [
+            "never",
+            "scroll",
+            "move",
+            "leave"
+          ]
         },
         {
           "name": "autoHideDelay",
@@ -466,7 +503,11 @@
           "default": false,
           "description": "轨道点击行为：禁用、翻页或跳转。",
           "editor": "enum",
-          "options": [false, "page", "jump"]
+          "options": [
+            false,
+            "page",
+            "jump"
+          ]
         },
         {
           "name": "minThumbSize",
@@ -549,7 +590,11 @@
           "default": "auto",
           "description": "滚动条可见策略，优先于 autoHide。",
           "editor": "enum",
-          "options": ["auto", "always", "hidden"]
+          "options": [
+            "auto",
+            "always",
+            "hidden"
+          ]
         },
         {
           "name": "autoHide",
@@ -557,7 +602,12 @@
           "default": "scroll",
           "description": "持续显示、滚动后隐藏、移动后隐藏或离开后隐藏。",
           "editor": "enum",
-          "options": ["never", "scroll", "move", "leave"]
+          "options": [
+            "never",
+            "scroll",
+            "move",
+            "leave"
+          ]
         },
         {
           "name": "autoHideDelay",
@@ -579,7 +629,11 @@
           "default": false,
           "description": "轨道点击行为：禁用、翻页或跳转。",
           "editor": "enum",
-          "options": [false, "page", "jump"]
+          "options": [
+            false,
+            "page",
+            "jump"
+          ]
         },
         {
           "name": "minThumbSize",
@@ -674,7 +728,11 @@
           "default": "auto",
           "description": "滚动条可见策略，优先于 autoHide。",
           "editor": "enum",
-          "options": ["auto", "always", "hidden"]
+          "options": [
+            "auto",
+            "always",
+            "hidden"
+          ]
         },
         {
           "name": "autoHide",
@@ -682,7 +740,12 @@
           "default": "scroll",
           "description": "持续显示、滚动后隐藏、移动后隐藏或离开后隐藏。",
           "editor": "enum",
-          "options": ["never", "scroll", "move", "leave"]
+          "options": [
+            "never",
+            "scroll",
+            "move",
+            "leave"
+          ]
         },
         {
           "name": "autoHideDelay",
@@ -704,7 +767,11 @@
           "default": false,
           "description": "轨道点击行为：禁用、翻页或跳转。",
           "editor": "enum",
-          "options": [false, "page", "jump"]
+          "options": [
+            false,
+            "page",
+            "jump"
+          ]
         },
         {
           "name": "minThumbSize",
@@ -774,7 +841,9 @@
       }
     },
     "angular": {
-      "omitProps": ["viewportProps"],
+      "omitProps": [
+        "viewportProps"
+      ],
       "slots": [
         {
           "name": "[scrollbarViewport]",

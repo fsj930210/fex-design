@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Badge } from '@fex-design/vue/ui/badge'
-import { SwitchRoot, SwitchThumb } from '@fex-design/vue/primitive/switch'
+import { SwitchRoot, SwitchThumb } from '@fex-design/vue/ui/switch'
 const showZero = ref(false)
 </script>
 <template>

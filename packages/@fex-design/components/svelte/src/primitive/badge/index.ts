@@ -1,4 +1,8 @@
 export { default as Badge } from './badge.svelte'
+export { default as BadgeContainer } from './badge-container.svelte'
+export { default as BadgeContent } from './badge-content.svelte'
 export { default as BadgeDot } from './badge-dot.svelte'
 export { default as BadgeGroup } from './badge-group.svelte'
 export { default as BadgeRibbon } from './badge-ribbon.svelte'
+export { default as BadgeRibbonContainer } from './badge-ribbon-container.svelte'
+export { default as BadgeRibbonContent } from './badge-ribbon-content.svelte'

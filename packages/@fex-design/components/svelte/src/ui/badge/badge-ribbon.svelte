@@ -1,8 +1,8 @@
 <script lang="ts">
   import PrimitiveBadgeRibbon from "@fex-design/svelte/primitive/badge/badge-ribbon.svelte";
+  import PrimitiveBadgeRibbonContainer from "@fex-design/svelte/primitive/badge/badge-ribbon-container.svelte";
+  import PrimitiveBadgeRibbonContent from "@fex-design/svelte/primitive/badge/badge-ribbon-content.svelte";
   import type { BadgeRibbonOptions } from "@fex-design/core";
-  import { badgeRibbonRootClassName } from "@fex-design/components-styles/badge";
-  import { cn } from "@fex-design/utils";
   import type { Snippet } from "svelte";
 
   let {
@@ -18,14 +18,11 @@
   } = $props();
 </script>
 
-<div
-  data-slot="badge-ribbon-root"
-  class={cn(badgeRibbonRootClassName, className)}
->
-  <div data-slot="badge-ribbon-content">{@render children?.()}</div>
+<PrimitiveBadgeRibbonContainer class={className}>
+  <PrimitiveBadgeRibbonContent>{@render children?.()}</PrimitiveBadgeRibbonContent>
   <PrimitiveBadgeRibbon
     {...color !== undefined ? { color } : {}}
     {...placement !== undefined ? { placement } : {}}
     >{#if typeof text === "function"}{@render text()}{:else}{text}{/if}</PrimitiveBadgeRibbon
   >
-</div>
+</PrimitiveBadgeRibbonContainer>

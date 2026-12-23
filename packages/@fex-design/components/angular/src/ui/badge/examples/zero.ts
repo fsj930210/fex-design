@@ -1,5 +1,5 @@
 import { Badge } from '@fex-design/angular/ui/badge'
-import { SwitchRoot, SwitchThumb } from '@fex-design/angular/primitive/switch'
+import { SwitchRoot, SwitchThumb } from '@fex-design/angular/ui/switch'
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 @Component({
   selector: 'badge-ui-zero-example',

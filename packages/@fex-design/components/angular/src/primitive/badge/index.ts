@@ -128,6 +128,15 @@ export class BadgeDot {
 }
 
 @Component({
+  selector: 'div[badgeRibbonContent]',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { 'data-slot': 'badge-ribbon-content' },
+  template: '<ng-content />',
+})
+export class BadgeRibbonContent {}
+
+@Component({
   selector: 'span[badgeRibbon]',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,

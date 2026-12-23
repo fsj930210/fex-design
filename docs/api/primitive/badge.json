@@ -9,18 +9,40 @@
     "vue": "@fex-design/vue/primitive/badge",
     "solid": "@fex-design/solid/primitive/badge",
     "svelte": "@fex-design/svelte/primitive/badge",
-    "angular": "@fex-design/angular/primitive/badge"
+    "angular": "@fex-design/angular/primitive/badge",
+    "lit": "@fex-design/lit/primitive/badge"
   },
   "props": [],
   "events": [],
   "cssVariables": [
-    { "name": "--badge-height", "description": "当前 Badge 实例高度。" },
-    { "name": "--badge-min-width", "description": "当前 Badge 实例最小宽度。" },
-    { "name": "--badge-padding-inline", "description": "当前 Badge 实例行内间距。" },
-    { "name": "--badge-font-size", "description": "当前 Badge 实例字号。" },
-    { "name": "--badge-dot-size", "description": "当前 BadgeDot 实例直径。" },
-    { "name": "--badge-color", "description": "Badge 或 BadgeDot 背景色。" },
-    { "name": "--badge-color-foreground", "description": "Badge 前景色。" },
+    {
+      "name": "--badge-height",
+      "description": "当前 Badge 实例高度。"
+    },
+    {
+      "name": "--badge-min-width",
+      "description": "当前 Badge 实例最小宽度。"
+    },
+    {
+      "name": "--badge-padding-inline",
+      "description": "当前 Badge 实例行内间距。"
+    },
+    {
+      "name": "--badge-font-size",
+      "description": "当前 Badge 实例字号。"
+    },
+    {
+      "name": "--badge-dot-size",
+      "description": "当前 BadgeDot 实例直径。"
+    },
+    {
+      "name": "--badge-color",
+      "description": "Badge 或 BadgeDot 背景色。"
+    },
+    {
+      "name": "--badge-color-foreground",
+      "description": "Badge 前景色。"
+    },
     {
       "name": "--badge-color-{primary|info|success|warning|danger}",
       "description": "在组件作用域内覆盖对应 Badge 语义背景色。"
@@ -36,8 +58,16 @@
       "title": "基础用法",
       "description": "展示数字附着、自定义内容附着和独立 BadgeDot 小圆点。"
     },
-    { "id": "custom", "title": "自定义内容", "description": "直接显示自定义短内容。" },
-    { "id": "sizes", "title": "尺寸", "description": "对比 sm、md、lg 三种徽标和小圆点尺寸。" },
+    {
+      "id": "custom",
+      "title": "自定义内容",
+      "description": "直接显示自定义短内容。"
+    },
+    {
+      "id": "sizes",
+      "title": "尺寸",
+      "description": "对比 sm、md、lg 三种徽标和小圆点尺寸。"
+    },
     {
       "id": "css-variables",
       "title": "CSS 变量",
@@ -48,16 +78,36 @@
       "title": "零值显示",
       "description": "count 为 0 时默认隐藏，showZero 后显示。"
     },
-    { "id": "overflow", "title": "封顶数字", "description": "超过 overflowCount 后显示为 N+。" },
-    { "id": "dot", "title": "小圆点", "description": "附着没有数字内容的小圆点。" },
-    { "id": "colors", "title": "语义颜色", "description": "使用内置颜色表达状态。" },
-    { "id": "ribbon", "title": "Ribbon", "description": "将 Ribbon 附着到卡片或容器边缘。" },
+    {
+      "id": "overflow",
+      "title": "封顶数字",
+      "description": "超过 overflowCount 后显示为 N+。"
+    },
+    {
+      "id": "dot",
+      "title": "小圆点",
+      "description": "附着没有数字内容的小圆点。"
+    },
+    {
+      "id": "colors",
+      "title": "语义颜色",
+      "description": "使用内置颜色表达状态。"
+    },
+    {
+      "id": "ribbon",
+      "title": "Ribbon",
+      "description": "将 Ribbon 附着到卡片或容器边缘。"
+    },
     {
       "id": "group",
       "title": "BadgeGroup 集合溢出",
       "description": "使用 maxCount 收起过多的徽标，并显示 +N。"
     },
-    { "id": "direction", "title": "LTR 与 RTL", "description": "对比逻辑行内结束侧的附着位置。" },
+    {
+      "id": "direction",
+      "title": "LTR 与 RTL",
+      "description": "对比逻辑行内结束侧的附着位置。"
+    },
     {
       "id": "semantic-styles",
       "title": "结构化样式",
@@ -83,9 +133,22 @@
           "default": "md",
           "description": "徽标尺寸。"
         },
-        { "name": "count", "type": "framework-native content", "description": "显示内容。" },
-        { "name": "overflowCount", "type": "number", "description": "数字封顶为 N+。" },
-        { "name": "showZero", "type": "boolean", "default": false, "description": "是否显示零值。" }
+        {
+          "name": "count",
+          "type": "framework-native content",
+          "description": "显示内容。"
+        },
+        {
+          "name": "overflowCount",
+          "type": "number",
+          "description": "数字封顶为 N+。"
+        },
+        {
+          "name": "showZero",
+          "type": "boolean",
+          "default": false,
+          "description": "是否显示零值。"
+        }
       ],
       "frameworks": {}
     },
@@ -95,7 +158,11 @@
       "layer": "primitive",
       "description": "独立点状态标记。",
       "props": [
-        { "name": "color", "type": "BadgeColor", "description": "点标记颜色。" },
+        {
+          "name": "color",
+          "type": "BadgeColor",
+          "description": "点标记颜色。"
+        },
         {
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
@@ -111,7 +178,11 @@
       "layer": "primitive",
       "description": "由使用者定位的独立 Ribbon 标记，内容通过 children、slot 或 content projection 传入。",
       "props": [
-        { "name": "color", "type": "BadgeColor", "description": "Ribbon 颜色。" },
+        {
+          "name": "color",
+          "type": "BadgeColor",
+          "description": "Ribbon 颜色。"
+        },
         {
           "name": "placement",
           "type": "'start' | 'end'",
@@ -126,7 +197,13 @@
       "slug": "badge-group",
       "layer": "primitive",
       "description": "管理 Badge 集合布局、maxCount 和 +N 溢出内容。",
-      "props": [{ "name": "maxCount", "type": "number", "description": "最多显示的子项数量。" }],
+      "props": [
+        {
+          "name": "maxCount",
+          "type": "number",
+          "description": "最多显示的子项数量。"
+        }
+      ],
       "frameworks": {}
     }
   ]

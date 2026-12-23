@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import PrimitiveBadge from '@fex-design/vue/primitive/badge/badge.vue'
+import PrimitiveBadgeContainer from '@fex-design/vue/primitive/badge/badge-container.vue'
+import PrimitiveBadgeContent from '@fex-design/vue/primitive/badge/badge-content.vue'
 import PrimitiveBadgeDot from '@fex-design/vue/primitive/badge/badge-dot.vue'
 import {
   getBadgeOffsetTransform,
@@ -8,7 +10,6 @@ import {
   type BadgeOptions,
   type BadgeStyles,
 } from '@fex-design/core'
-import { badgeRootClassName } from '@fex-design/components-styles/badge'
 import { computed, type StyleValue } from 'vue'
 defineOptions({ name: 'Badge', inheritAttrs: false })
 const props = withDefaults(
@@ -50,19 +51,17 @@ const dotProps = computed(() => ({
     :style="props.styles?.root"
     ><slot
   /></PrimitiveBadge>
-  <span
+  <PrimitiveBadgeContainer
     v-else-if="$slots.default"
     v-bind="$attrs"
-    data-slot="badge-root"
-    :class="[badgeRootClassName, props.class, props.classNames?.root]"
+    :class="[props.class, props.classNames?.root]"
     :style="props.styles?.root"
   >
-    <span
-      data-slot="badge-content"
+    <PrimitiveBadgeContent
       :class="props.classNames?.content"
       :style="props.styles?.content"
       ><slot
-    /></span>
+    /></PrimitiveBadgeContent>
     <PrimitiveBadgeDot
       v-if="props.dot"
       v-bind="dotProps"
@@ -75,7 +74,7 @@ const dotProps = computed(() => ({
       :class="props.classNames?.indicator"
       :style="[indicatorStyle, props.styles?.indicator]"
     />
-  </span>
+  </PrimitiveBadgeContainer>
   <PrimitiveBadgeDot
     v-else-if="props.dot"
     v-bind="{ ...$attrs, ...dotProps }"

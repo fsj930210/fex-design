@@ -1,10 +1,14 @@
 import {
   Badge as PrimitiveBadge,
+  BadgeContainer,
+  BadgeContent,
   BadgeDot,
   BadgeRibbon as PrimitiveBadgeRibbon,
+  BadgeRibbonContainer,
+  BadgeRibbonContent,
   type BadgeProps,
 } from '@fex-design/react/primitive/badge'
-export { BadgeGroup } from '@fex-design/react/primitive/badge'
+export { BadgeContent, BadgeContainer, BadgeDot, BadgeGroup, BadgeRibbonContainer, BadgeRibbonContent } from '@fex-design/react/primitive/badge'
 import {
   getBadgeOffsetTransform,
   type BadgeAttachmentOptions,
@@ -12,7 +16,6 @@ import {
   type BadgeRibbonOptions,
   type BadgeStyles,
 } from '@fex-design/core'
-import { badgeRibbonRootClassName, badgeRootClassName } from '@fex-design/components-styles/badge'
 import { cn } from '@fex-design/utils'
 import { type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 
@@ -64,14 +67,13 @@ export function Badge({
       />
     )
   return (
-    <span
-      data-slot="badge-root"
-      className={cn(badgeRootClassName, className, classNames?.root)}
+    <BadgeContainer
+      className={cn(className, classNames?.root)}
       style={{ ...style, ...styles?.root }}
     >
-      <span data-slot="badge-content" className={classNames?.content} style={styles?.content}>
+      <BadgeContent className={classNames?.content} style={styles?.content}>
         {children}
-      </span>
+      </BadgeContent>
       {dot ? (
         <BadgeDot {...props} className={classNames?.indicator} style={indicatorStyle} />
       ) : (
@@ -82,7 +84,7 @@ export function Badge({
           style={indicatorStyle}
         />
       )}
-    </span>
+    </BadgeContainer>
   )
 }
 
@@ -98,18 +100,14 @@ export function BadgeRibbon({
   ...props
 }: BadgeRibbonProps) {
   return (
-    <div
-      {...props}
-      data-slot="badge-ribbon-root"
-      className={cn(badgeRibbonRootClassName, className)}
-    >
-      <div data-slot="badge-ribbon-content">{children}</div>
+    <BadgeRibbonContainer {...props} className={className}>
+      <BadgeRibbonContent>{children}</BadgeRibbonContent>
       <PrimitiveBadgeRibbon
         {...(color !== undefined ? { color } : {})}
         {...(placement !== undefined ? { placement } : {})}
       >
         {text}
       </PrimitiveBadgeRibbon>
-    </div>
+    </BadgeRibbonContainer>
   )
 }

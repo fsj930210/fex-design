@@ -1,4 +1,8 @@
 export { default as Badge } from './badge.vue'
+export { default as BadgeContainer } from './badge-container.vue'
+export { default as BadgeContent } from './badge-content.vue'
 export { default as BadgeDot } from './badge-dot.vue'
 export { default as BadgeGroup } from './badge-group.vue'
 export { default as BadgeRibbon } from './badge-ribbon.vue'
+export { default as BadgeRibbonContainer } from './badge-ribbon-container.vue'
+export { default as BadgeRibbonContent } from './badge-ribbon-content.vue'

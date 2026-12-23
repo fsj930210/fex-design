@@ -25,7 +25,7 @@ import {
   input,
 } from '@angular/core'
 import { createHostClassName } from '@fex-design/angular/signals/host-class'
-import { BadgeRibbon as PrimitiveBadgeRibbon } from '@fex-design/angular/primitive/badge'
+import { BadgeRibbon as PrimitiveBadgeRibbon, BadgeRibbonContent } from '@fex-design/angular/primitive/badge'
 import { BADGE_ITEM } from '@fex-design/angular/primitive/badge/badge-item'
 export { BadgeGroup } from '@fex-design/angular/primitive/badge'
 
@@ -90,7 +90,7 @@ export class Badge {
 @Component({
   selector: 'div[badgeRibbon]',
   standalone: true,
-  imports: [PrimitiveBadgeRibbon],
+  imports: [PrimitiveBadgeRibbon, BadgeRibbonContent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClassName()', 'data-slot': 'badge-ribbon-root' },
   templateUrl: './badge-ribbon.html',

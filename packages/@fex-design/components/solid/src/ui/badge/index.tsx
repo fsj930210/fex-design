@@ -1,10 +1,14 @@
 import {
   Badge as PrimitiveBadge,
+  BadgeContainer,
+  BadgeContent,
   BadgeDot,
   BadgeRibbon as PrimitiveBadgeRibbon,
+  BadgeRibbonContainer,
+  BadgeRibbonContent,
   type BadgeProps,
 } from '@fex-design/solid/primitive/badge'
-export { BadgeGroup } from '@fex-design/solid/primitive/badge'
+export { BadgeContent, BadgeContainer, BadgeDot, BadgeGroup, BadgeRibbonContainer, BadgeRibbonContent } from '@fex-design/solid/primitive/badge'
 import {
   getBadgeOffsetTransform,
   type BadgeAttachmentOptions,
@@ -12,7 +16,6 @@ import {
   type BadgeRibbonOptions,
   type BadgeStyles,
 } from '@fex-design/core'
-import { badgeRibbonRootClassName, badgeRootClassName } from '@fex-design/components-styles/badge'
 import { cn } from '@fex-design/utils'
 import { Show, splitProps, type JSX, type ParentProps } from 'solid-js'
 import { mergeStyle } from '@fex-design/solid/primitives/merge-style'
@@ -74,18 +77,16 @@ export function Badge(props: BadgeUiProps) {
           </Show>
         }
       >
-        <span
-          data-slot="badge-root"
-          class={cn(badgeRootClassName, local.class, local.classNames?.root)}
+        <BadgeContainer
+          class={cn(local.class, local.classNames?.root)}
           style={mergeStyle(local.style, local.styles?.root)}
         >
-          <span
-            data-slot="badge-content"
+          <BadgeContent
             class={local.classNames?.content}
             style={local.styles?.content}
           >
             {local.children}
-          </span>
+          </BadgeContent>
           <Show
             when={local.dot}
             fallback={
@@ -99,7 +100,7 @@ export function Badge(props: BadgeUiProps) {
           >
             <BadgeDot {...rest} class={local.classNames?.indicator} style={indicatorStyle()} />
           </Show>
-        </span>
+        </BadgeContainer>
       </Show>
     </Show>
   )
@@ -110,14 +111,14 @@ export type BadgeRibbonProps = ParentProps<
 export function BadgeRibbon(props: BadgeRibbonProps) {
   const [local, rest] = splitProps(props, ['class', 'children', 'text', 'color', 'placement'])
   return (
-    <div {...rest} data-slot="badge-ribbon-root" class={cn(badgeRibbonRootClassName, local.class)}>
-      <div data-slot="badge-ribbon-content">{local.children}</div>
+    <BadgeRibbonContainer {...rest} class={local.class}>
+      <BadgeRibbonContent>{local.children}</BadgeRibbonContent>
       <PrimitiveBadgeRibbon
         {...(local.color !== undefined ? { color: local.color } : {})}
         {...(local.placement !== undefined ? { placement: local.placement } : {})}
       >
         {local.text}
       </PrimitiveBadgeRibbon>
-    </div>
+    </BadgeRibbonContainer>
   )
 }

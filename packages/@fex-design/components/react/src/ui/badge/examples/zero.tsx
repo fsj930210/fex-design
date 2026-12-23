@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Badge } from '@fex-design/react/ui/badge'
-import { SwitchRoot, SwitchThumb } from '@fex-design/react/primitive/switch'
+import { SwitchRoot, SwitchThumb } from '@fex-design/react/ui/switch'
 export function Zero() {
   const [showZero, setShowZero] = useState(false)
   return (

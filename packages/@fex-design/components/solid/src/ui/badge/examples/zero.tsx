@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
 import { Badge } from '@fex-design/solid/ui/badge'
-import { SwitchRoot, SwitchThumb } from '@fex-design/solid/primitive/switch'
+import { SwitchRoot, SwitchThumb } from '@fex-design/solid/ui/switch'
 export function Zero() {
   const [showZero, setShowZero] = createSignal(false)
   return (

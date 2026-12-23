@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/button",
     "solid": "@fex-design/solid/ui/button",
     "svelte": "@fex-design/svelte/ui/button",
-    "angular": "@fex-design/angular/ui/button"
+    "angular": "@fex-design/angular/ui/button",
+    "lit": "@fex-design/lit/ui/button"
   },
   "props": [
     {
@@ -32,7 +33,14 @@
       "default": "md",
       "description": "文本按钮或纯图标按钮的尺寸。",
       "editor": "enum",
-      "options": ["sm", "md", "lg", "icon-sm", "icon-md", "icon-lg"]
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "icon-sm",
+        "icon-md",
+        "icon-lg"
+      ]
     },
     {
       "name": "variant",
@@ -40,14 +48,27 @@
       "default": "outlined",
       "description": "与 Primitive 共用的结构变体。",
       "editor": "enum",
-      "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+      "options": [
+        "solid",
+        "outlined",
+        "dashed",
+        "filled",
+        "text",
+        "link"
+      ]
     },
     {
       "name": "color",
       "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
       "description": "与 Primitive 共用的可选语义配色；不设置时使用白底默认按钮。",
       "editor": "enum",
-      "options": ["primary", "danger", "warning", "success", "info"]
+      "options": [
+        "primary",
+        "danger",
+        "warning",
+        "success",
+        "info"
+      ]
     },
     {
       "name": "effect",
@@ -115,7 +136,10 @@
       }
     },
     "vue": {
-      "omitProps": ["icon", "loadingIndicator"],
+      "omitProps": [
+        "icon",
+        "loadingIndicator"
+      ],
       "slots": [
         {
           "name": "default",
@@ -132,7 +156,10 @@
       ]
     },
     "angular": {
-      "omitProps": ["icon", "loadingIndicator"],
+      "omitProps": [
+        "icon",
+        "loadingIndicator"
+      ],
       "slots": [
         {
           "name": "默认内容",
@@ -152,6 +179,35 @@
         }
       ],
       "slotLabel": "内容投影"
+    },
+    "lit": {
+      "omitProps": [
+        "icon",
+        "loadingIndicator",
+        "startIconProps",
+        "endIconProps",
+        "loadingIconProps"
+      ],
+      "slots": [
+        {
+          "name": "默认内容",
+          "description": "按钮文字或主体内容。"
+        },
+        {
+          "name": "[slot=start]",
+          "description": "未加载时投影到文本前的图标内容。"
+        },
+        {
+          "name": "[slot=end]",
+          "description": "未加载时投影到文本后的图标内容。"
+        },
+        {
+          "name": "[slot=loading-indicator]",
+          "description": "替换 loading 状态的默认指示器。"
+        }
+      ],
+      "slotLabel": "内容投影",
+      "notes": "Lit 双模式：light 模式宿主即按钮；shadow 模式内部 button 用 ::part(button) 或 classes.button 等覆盖；图标区 part 为 start-icon / end-icon。"
     }
   },
   "cssVariables": [

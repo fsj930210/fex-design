@@ -14,10 +14,10 @@ export function buttonPrimitiveClassName(className?: string) {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'hostClassName()',
-    'data-slot': 'button',
+    '[attr.data-slot]': 'dataSlot()',
     '[attr.data-variant]': 'variant()',
     '[attr.data-color]': 'color()',
-    type: 'button',
+    '[attr.type]': 'type()',
   },
   templateUrl: './button.html',
 })
@@ -26,6 +26,9 @@ export class Button {
   readonly element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement
   readonly variant = input<ButtonVariant>('outlined')
   readonly color = input<ButtonColor>()
+  readonly type = input<'button' | 'submit' | 'reset'>('button')
+  /** 覆盖 data-slot；透传子组件时用它替换默认的 `button`。 */
+  readonly dataSlot = input('button', { alias: 'data-slot' })
   protected readonly hostClassName = createHostClassName(
     () => buttonClassName({ variant: this.variant(), color: this.color() }),
     () => this.class(),

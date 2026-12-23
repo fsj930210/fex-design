@@ -80,9 +80,11 @@ export const buttonClassName = cva(buttonPrimitiveClassName, {
 const buttonIconBaseClassName = 'inline-flex shrink-0 items-center justify-center empty:hidden'
 
 const buttonExpandIconClassName = [
-  'group-data-[effect=expand-icon]/button:w-0 group-data-[effect=expand-icon]/button:overflow-hidden group-data-[effect=expand-icon]/button:opacity-0 group-data-[effect=expand-icon]/button:transition-all group-data-[effect=expand-icon]/button:duration-200',
-  'group-data-[effect=expand-icon]/button:group-hover/button:w-[calc(var(--button-icon-size)+var(--button-content-gap))] group-data-[effect=expand-icon]/button:group-hover/button:opacity-100',
-  'group-data-[effect=expand-icon]/button:group-focus-visible/button:w-[calc(var(--button-icon-size)+var(--button-content-gap))] group-data-[effect=expand-icon]/button:group-focus-visible/button:opacity-100',
+  // 宽度用 !important：Lit 图标组件（icon-plus 等）在宿主上写内联
+  // width: var(--button-icon-size)，只有 important 才能让收起/展开宽度生效。
+  'group-data-[effect=expand-icon]/button:w-0! group-data-[effect=expand-icon]/button:overflow-hidden group-data-[effect=expand-icon]/button:opacity-0 group-data-[effect=expand-icon]/button:transition-all group-data-[effect=expand-icon]/button:duration-200',
+  'group-data-[effect=expand-icon]/button:group-hover/button:w-[calc(var(--button-icon-size)+var(--button-content-gap))]! group-data-[effect=expand-icon]/button:group-hover/button:opacity-100',
+  'group-data-[effect=expand-icon]/button:group-focus-visible/button:w-[calc(var(--button-icon-size)+var(--button-content-gap))]! group-data-[effect=expand-icon]/button:group-focus-visible/button:opacity-100',
   'group-data-[effect=expand-icon]/button:motion-reduce:transition-none',
 ].join(' ')
 

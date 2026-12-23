@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/button",
     "solid": "@fex-design/solid/primitive/button",
     "svelte": "@fex-design/svelte/primitive/button",
-    "angular": "@fex-design/angular/primitive/button"
+    "angular": "@fex-design/angular/primitive/button",
+    "lit": "@fex-design/lit/primitive/button"
   },
   "props": [],
   "events": [],
@@ -147,14 +148,27 @@
           "default": "outlined",
           "description": "按钮的结构变体；与 color 正交组合。",
           "editor": "enum",
-          "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+          "options": [
+            "solid",
+            "outlined",
+            "dashed",
+            "filled",
+            "text",
+            "link"
+          ]
         },
         {
           "name": "color",
           "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
           "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
           "editor": "enum",
-          "options": ["primary", "danger", "warning", "success", "info"]
+          "options": [
+            "primary",
+            "danger",
+            "warning",
+            "success",
+            "info"
+          ]
         },
         {
           "name": "data-slot",
@@ -175,14 +189,27 @@
               "default": "outlined",
               "description": "按钮的结构变体；与 color 正交组合。",
               "editor": "enum",
-              "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+              "options": [
+                "solid",
+                "outlined",
+                "dashed",
+                "filled",
+                "text",
+                "link"
+              ]
             },
             {
               "name": "color",
               "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
               "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
               "editor": "enum",
-              "options": ["primary", "danger", "warning", "success", "info"]
+              "options": [
+                "primary",
+                "danger",
+                "warning",
+                "success",
+                "info"
+              ]
             },
             {
               "name": "data-slot",
@@ -210,14 +237,27 @@
               "default": "outlined",
               "description": "按钮的结构变体；与 color 正交组合。",
               "editor": "enum",
-              "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+              "options": [
+                "solid",
+                "outlined",
+                "dashed",
+                "filled",
+                "text",
+                "link"
+              ]
             },
             {
               "name": "color",
               "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
               "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
               "editor": "enum",
-              "options": ["primary", "danger", "warning", "success", "info"]
+              "options": [
+                "primary",
+                "danger",
+                "warning",
+                "success",
+                "info"
+              ]
             },
             {
               "name": "data-slot",
@@ -245,14 +285,27 @@
               "default": "outlined",
               "description": "按钮的结构变体；与 color 正交组合。",
               "editor": "enum",
-              "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+              "options": [
+                "solid",
+                "outlined",
+                "dashed",
+                "filled",
+                "text",
+                "link"
+              ]
             },
             {
               "name": "color",
               "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
               "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
               "editor": "enum",
-              "options": ["primary", "danger", "warning", "success", "info"]
+              "options": [
+                "primary",
+                "danger",
+                "warning",
+                "success",
+                "info"
+              ]
             },
             {
               "name": "data-slot",
@@ -280,14 +333,27 @@
               "default": "outlined",
               "description": "按钮的结构变体；与 color 正交组合。",
               "editor": "enum",
-              "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+              "options": [
+                "solid",
+                "outlined",
+                "dashed",
+                "filled",
+                "text",
+                "link"
+              ]
             },
             {
               "name": "color",
               "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
               "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
               "editor": "enum",
-              "options": ["primary", "danger", "warning", "success", "info"]
+              "options": [
+                "primary",
+                "danger",
+                "warning",
+                "success",
+                "info"
+              ]
             },
             {
               "name": "data-slot",
@@ -315,14 +381,27 @@
               "default": "outlined",
               "description": "按钮的结构变体；与 color 正交组合。",
               "editor": "enum",
-              "options": ["solid", "outlined", "dashed", "filled", "text", "link"]
+              "options": [
+                "solid",
+                "outlined",
+                "dashed",
+                "filled",
+                "text",
+                "link"
+              ]
             },
             {
               "name": "color",
               "type": "'primary' | 'danger' | 'warning' | 'success' | 'info'",
               "description": "可选的完整语义配色；不设置时使用白底默认按钮。",
               "editor": "enum",
-              "options": ["primary", "danger", "warning", "success", "info"]
+              "options": [
+                "primary",
+                "danger",
+                "warning",
+                "success",
+                "info"
+              ]
             },
             {
               "name": "data-slot",
@@ -597,5 +676,10 @@
         }
       }
     }
-  ]
+  ],
+  "frameworks": {
+    "lit": {
+      "notes": "Lit 双模式：light 模式宿主即按钮，class/style 直接作用于宿主；shadow 模式内部 button 用 ::part(button) 或 button-class / classes.button 覆盖，CSS 变量穿透 shadow。"
+    }
+  }
 }

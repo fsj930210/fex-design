@@ -46,7 +46,7 @@ defineExpose({
   <button
     v-bind="getButtonAttrs()"
     ref="button"
-    data-slot="button"
+    :data-slot="(attrs['data-slot'] as string | undefined) ?? 'button'"
     :data-variant="props.variant"
     :data-color="props.color"
     :type="props.type"

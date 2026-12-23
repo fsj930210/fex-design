@@ -10,13 +10,14 @@
     type = "button",
     variant = "outlined",
     color,
+    "data-slot": dataSlot = "button",
     ...rest
   }: ButtonProps = $props();
 </script>
 
 <button
   bind:this={ref}
-  data-slot="button"
+  data-slot={dataSlot}
   data-variant={variant}
   data-color={color}
   {...rest}

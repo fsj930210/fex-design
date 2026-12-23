@@ -2,804 +2,204 @@
 import type { Type } from '@angular/core'
 
 export const examples: Record<string, () => Promise<Type<unknown>>> = {
-  'primitive/tree/async-search': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/async-search').then(
-      (module) => module.TreeAsyncSearchExample,
-    ),
-  'primitive/tree/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/basic').then(
-      (module) => module.PrimitiveTreeBasicExample,
-    ),
-  'primitive/tree/basic-content': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/basic-content').then(
-      (module) => module.BasicContent,
-    ),
-  'primitive/tree/checkbox': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/checkbox').then(
-      (module) => module.PrimitiveTreeCheckboxExample,
-    ),
-  'primitive/tree/crud': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/crud').then(
-      (module) => module.TreeCrudExample,
-    ),
-  'primitive/tree/crud-row': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/crud-row').then(
-      (module) => module.TreeCrudRow,
-    ),
-  'primitive/tree/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/css-variables').then(
-      (module) => module.PrimitiveTreeCssVariablesExample,
-    ),
-  'primitive/tree/custom-render': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/custom-render').then(
-      (module) => module.PrimitiveTreeCustomRenderExample,
-    ),
-  'primitive/tree/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/direction').then(
-      (module) => module.PrimitiveTreeDirectionExample,
-    ),
-  'primitive/tree/dnd': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/dnd').then(
-      (module) => module.TreeDndExample,
-    ),
-  'primitive/tree/field-names': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/field-names').then(
-      (module) => module.TreeFieldNamesExample,
-    ),
-  'primitive/tree/keyboard': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/keyboard').then(
-      (module) => module.PrimitiveTreeKeyboardExample,
-    ),
-  'primitive/tree/logic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/logic').then(
-      (module) => module.PrimitiveTreeLogicExample,
-    ),
-  'primitive/tree/scroll-to': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/scroll-to').then(
-      (module) => module.PrimitiveTreeScrollToExample,
-    ),
-  'primitive/tree/search': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/search').then(
-      (module) => module.PrimitiveTreeSearchExample,
-    ),
-  'primitive/tree/selection': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/selection').then(
-      (module) => module.PrimitiveTreeSelectionExample,
-    ),
-  'primitive/tree/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/semantic-styles').then(
-      (module) => module.PrimitiveTreeSemanticStylesExample,
-    ),
-  'primitive/tree/state-demo': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/state-demo').then(
-      (module) => module.StateDemo,
-    ),
-  'primitive/tree/sync-search': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/sync-search').then(
-      (module) => module.SyncSearch,
-    ),
-  'primitive/tree/virtual': () =>
-    import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/virtual').then(
-      (module) => module.PrimitiveTreeVirtualExample,
-    ),
-  'ui/alert/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/basic').then(
-      (module) => module.AlertBasicExample,
-    ),
-  'ui/alert/carousel': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/carousel').then(
-      (module) => module.AlertCarouselExample,
-    ),
-  'ui/alert/closable': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/closable').then(
-      (module) => module.AlertClosableExample,
-    ),
-  'ui/alert/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/css-variables').then(
-      (module) => module.AlertCssVariablesExample,
-    ),
-  'ui/alert/custom': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/custom').then(
-      (module) => module.AlertCustomExample,
-    ),
-  'ui/alert/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/direction').then(
-      (module) => module.AlertDirectionExample,
-    ),
-  'ui/alert/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/semantic-styles').then(
-      (module) => module.AlertSemanticStylesExample,
-    ),
-  'ui/alert/types': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/types').then(
-      (module) => module.AlertTypesExample,
-    ),
-  'ui/alert/variants': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/variants').then(
-      (module) => module.AlertVariantsExample,
-    ),
-  'ui/anchor/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/basic').then(
-      (module) => module.AnchorUiBasicExample,
-    ),
-  'ui/anchor/click-lock': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/click-lock').then(
-      (module) => module.AnchorUiClickLockExample,
-    ),
-  'ui/anchor/controlled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/controlled').then(
-      (module) => module.AnchorUiControlledExample,
-    ),
-  'ui/anchor/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/css-variables').then(
-      (module) => module.AnchorCssVariablesExample,
-    ),
-  'ui/anchor/custom-click': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/custom-click').then(
-      (module) => module.AnchorUiCustomClickExample,
-    ),
-  'ui/anchor/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/direction').then(
-      (module) => module.AnchorUiDirectionExample,
-    ),
-  'ui/anchor/horizontal': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/horizontal').then(
-      (module) => module.AnchorUiHorizontalExample,
-    ),
-  'ui/anchor/offset': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/offset').then(
-      (module) => module.AnchorUiOffsetExample,
-    ),
-  'ui/anchor/progress': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/progress').then(
-      (module) => module.AnchorUiProgressExample,
-    ),
-  'ui/anchor/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/semantic-styles').then(
-      (module) => module.AnchorUiSemanticStylesExample,
-    ),
-  'ui/aspect-ratio/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/css-variables').then(
-      (module) => module.AspectRatioCssVariablesExample,
-    ),
-  'ui/aspect-ratio/landscape': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/landscape').then(
-      (module) => module.Landscape,
-    ),
-  'ui/aspect-ratio/portrait': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/portrait').then(
-      (module) => module.Portrait,
-    ),
-  'ui/aspect-ratio/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/semantic-styles').then(
-      (module) => module.AspectRatioSemanticStylesExample,
-    ),
-  'ui/aspect-ratio/square': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/square').then(
-      (module) => module.Square,
-    ),
-  'ui/avatar/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/avatar/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/css-variables').then(
-      (module) => module.CssVariablesExample,
-    ),
-  'ui/avatar/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/avatar/group': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group').then(
-      (module) => module.GroupExample,
-    ),
-  'ui/avatar/group-count': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-count').then(
-      (module) => module.GroupCountExample,
-    ),
-  'ui/avatar/group-shape': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-shape').then(
-      (module) => module.GroupShapeExample,
-    ),
-  'ui/avatar/group-with-icon': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-with-icon').then(
-      (module) => module.GroupWithIconExample,
-    ),
-  'ui/avatar/max-count': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/max-count').then(
-      (module) => module.MaxCountExample,
-    ),
-  'ui/avatar/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/semantic-styles').then(
-      (module) => module.AvatarSemanticStylesExample,
-    ),
-  'ui/avatar/shape': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/shape').then(
-      (module) => module.ShapeExample,
-    ),
-  'ui/avatar/sizes': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/sizes').then(
-      (module) => module.SizesExample,
-    ),
-  'ui/avatar/styling': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/styling').then(
-      (module) => module.StylingExample,
-    ),
-  'ui/badge/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/basic').then(
-      (module) => module.Basic,
-    ),
-  'ui/badge/colors': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/colors').then(
-      (module) => module.Colors,
-    ),
-  'ui/badge/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/css-variables').then(
-      (module) => module.CssVariables,
-    ),
-  'ui/badge/custom': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/custom').then(
-      (module) => module.Custom,
-    ),
-  'ui/badge/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/direction').then(
-      (module) => module.Direction,
-    ),
-  'ui/badge/dot': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/dot').then(
-      (module) => module.Dot,
-    ),
-  'ui/badge/group': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/group').then(
-      (module) => module.Group,
-    ),
-  'ui/badge/offset': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/offset').then(
-      (module) => module.Offset,
-    ),
-  'ui/badge/overflow': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/overflow').then(
-      (module) => module.Overflow,
-    ),
-  'ui/badge/ribbon': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/ribbon').then(
-      (module) => module.Ribbon,
-    ),
-  'ui/badge/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/semantic-styles').then(
-      (module) => module.BadgeSemanticStylesExample,
-    ),
-  'ui/badge/sizes': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/sizes').then(
-      (module) => module.Sizes,
-    ),
-  'ui/badge/standalone': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/standalone').then(
-      (module) => module.Standalone,
-    ),
-  'ui/badge/styling': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/styling').then(
-      (module) => module.Styling,
-    ),
-  'ui/badge/zero': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/zero').then(
-      (module) => module.Zero,
-    ),
-  'ui/button/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/button/combinations': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/combinations').then(
-      (module) => module.CombinationsExample,
-    ),
-  'ui/button/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/css-variables').then(
-      (module) => module.CssVariablesExample,
-    ),
-  'ui/button/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/button/effects': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/effects').then(
-      (module) => module.EffectsExample,
-    ),
-  'ui/button/group': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/group').then(
-      (module) => module.GroupExample,
-    ),
-  'ui/button/icons': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/icons').then(
-      (module) => module.IconsExample,
-    ),
-  'ui/button/loading': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/loading').then(
-      (module) => module.LoadingExample,
-    ),
-  'ui/button/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/semantic-styles').then(
-      (module) => module.ButtonSemanticStylesExample,
-    ),
-  'ui/button/sizes': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/sizes').then(
-      (module) => module.SizesExample,
-    ),
-  'ui/button/states': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/states').then(
-      (module) => module.StatesExample,
-    ),
-  'ui/button/variants': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/variants').then(
-      (module) => module.VariantsExample,
-    ),
-  'ui/calendar/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/calendar/card': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/card').then(
-      (module) => module.CardExample,
-    ),
-  'ui/calendar/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/css-variables').then(
-      (module) => module.CssVariablesExample,
-    ),
-  'ui/calendar/custom-header': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/custom-header').then(
-      (module) => module.CustomHeaderExample,
-    ),
-  'ui/calendar/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/calendar/footer': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/footer').then(
-      (module) => module.FooterExample,
-    ),
-  'ui/calendar/locale': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/locale').then(
-      (module) => module.LocaleExample,
-    ),
-  'ui/calendar/lunar': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/lunar').then(
-      (module) => module.LunarExample,
-    ),
-  'ui/calendar/notice-events': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/notice-events').then(
-      (module) => module.NoticeEventsExample,
-    ),
-  'ui/calendar/range-events': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/range-events').then(
-      (module) => module.RangeEventsExample,
-    ),
-  'ui/calendar/selection': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/selection').then(
-      (module) => module.SelectionExample,
-    ),
-  'ui/calendar/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/semantic-styles').then(
-      (module) => module.SemanticStylesExample,
-    ),
-  'ui/calendar/week': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/week').then(
-      (module) => module.WeekExample,
-    ),
-  'ui/card/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/card/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/css-variables').then(
-      (module) => module.CssVariablesExample,
-    ),
-  'ui/card/custom-header': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/custom-header').then(
-      (module) => module.CustomHeaderExample,
-    ),
-  'ui/card/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/card/extra': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/extra').then(
-      (module) => module.ExtraExample,
-    ),
-  'ui/card/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/semantic-styles').then(
-      (module) => module.CardSemanticStylesExample,
-    ),
-  'ui/card/styling': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/styling').then(
-      (module) => module.StylingExample,
-    ),
-  'ui/checkbox/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/basic').then(
-      (module) => module.CheckboxUiBasicExample,
-    ),
-  'ui/checkbox/check-all': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/check-all').then(
-      (module) => module.CheckboxUiCheckAllExample,
-    ),
-  'ui/checkbox/controlled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/controlled').then(
-      (module) => module.CheckboxUiControlledExample,
-    ),
-  'ui/checkbox/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/css-variables').then(
-      (module) => module.CheckboxUiCssVariablesExample,
-    ),
-  'ui/checkbox/custom-indicator': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/custom-indicator').then(
-      (module) => module.CheckboxUiCustomIndicatorExample,
-    ),
-  'ui/checkbox/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/direction').then(
-      (module) => module.CheckboxUiDirectionExample,
-    ),
-  'ui/checkbox/form-appearance': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/form-appearance').then(
-      (module) => module.FormAppearanceExample,
-    ),
-  'ui/checkbox/group': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/group').then(
-      (module) => module.CheckboxUiGroupExample,
-    ),
-  'ui/checkbox/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/semantic-styles').then(
-      (module) => module.CheckboxUiSemanticStylesExample,
-    ),
-  'ui/checkbox/sizes': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/sizes').then(
-      (module) => module.CheckboxUiSizesExample,
-    ),
-  'ui/checkbox/states': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/states').then(
-      (module) => module.CheckboxUiStatesExample,
-    ),
-  'ui/checkbox/validation': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/validation').then(
-      (module) => module.CheckboxUiValidationExample,
-    ),
-  'ui/date-picker/allow-empty': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/allow-empty').then(
-      (module) => module.DatePickerAllowEmptyExample,
-    ),
-  'ui/date-picker/appearance': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/appearance').then(
-      (module) => module.DatePickerAppearanceExample,
-    ),
-  'ui/date-picker/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/basic').then(
-      (module) => module.DatePickerBasicExample,
-    ),
-  'ui/date-picker/cell-render': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/cell-render').then(
-      (module) => module.DatePickerCellRenderExample,
-    ),
-  'ui/date-picker/confirm': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/confirm').then(
-      (module) => module.DatePickerConfirmExample,
-    ),
-  'ui/date-picker/constraints': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/constraints').then(
-      (module) => module.DatePickerConstraintsExample,
-    ),
-  'ui/date-picker/container': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/container').then(
-      (module) => module.DatePickerContainerExample,
-    ),
-  'ui/date-picker/controlled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/controlled').then(
-      (module) => module.DatePickerControlledExample,
-    ),
-  'ui/date-picker/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/css-variables').then(
-      (module) => module.DatePickerCssVariablesExample,
-    ),
-  'ui/date-picker/date-time': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/date-time').then(
-      (module) => module.DatePickerDateTimeExample,
-    ),
-  'ui/date-picker/date-time-controlled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/date-time-controlled').then(
-      (module) => module.DatePickerDateTimeControlledExample,
-    ),
-  'ui/date-picker/date-time-disabled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/date-time-disabled').then(
-      (module) => module.DatePickerDateTimeDisabledExample,
-    ),
-  'ui/date-picker/date-time-format': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/date-time-format').then(
-      (module) => module.DatePickerDateTimeFormatExample,
-    ),
-  'ui/date-picker/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/direction').then(
-      (module) => module.DatePickerDirectionExample,
-    ),
-  'ui/date-picker/disabled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/disabled').then(
-      (module) => module.DatePickerDisabledExample,
-    ),
-  'ui/date-picker/disabled-date': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/disabled-date').then(
-      (module) => module.DatePickerDisabledDateExample,
-    ),
-  'ui/date-picker/footer': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/footer').then(
-      (module) => module.DatePickerFooterExample,
-    ),
-  'ui/date-picker/form-appearance': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/form-appearance').then(
-      (module) => module.FormAppearanceExample,
-    ),
-  'ui/date-picker/format': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/format').then(
-      (module) => module.DatePickerFormatExample,
-    ),
-  'ui/date-picker/locale': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/locale').then(
-      (module) => module.DatePickerLocaleExample,
-    ),
-  'ui/date-picker/multiple': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/multiple').then(
-      (module) => module.DatePickerMultipleExample,
-    ),
-  'ui/date-picker/panel': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/panel').then(
-      (module) => module.DatePickerPanelExample,
-    ),
-  'ui/date-picker/picker': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/picker').then(
-      (module) => module.DatePickerPickerExample,
-    ),
-  'ui/date-picker/presets': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/presets').then(
-      (module) => module.DatePickerPresetsExample,
-    ),
-  'ui/date-picker/range': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/range').then(
-      (module) => module.DatePickerRangeExample,
-    ),
-  'ui/date-picker/range-limit': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/range-limit').then(
-      (module) => module.DatePickerRangeLimitExample,
-    ),
-  'ui/date-picker/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/semantic-styles').then(
-      (module) => module.DatePickerSemanticStylesExample,
-    ),
-  'ui/date-picker/sizes': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/sizes').then(
-      (module) => module.DatePickerSizesExample,
-    ),
-  'ui/date-picker/styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/styles').then(
-      (module) => module.DatePickerStylesExample,
-    ),
-  'ui/date-picker/trigger': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/trigger').then(
-      (module) => module.DatePickerTriggerExample,
-    ),
-  'ui/dialog/alert': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/alert').then(
-      (module) => module.DialogAlertExample,
-    ),
-  'ui/dialog/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/basic').then(
-      (module) => module.DialogBasicExample,
-    ),
-  'ui/dialog/close-delay': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/close-delay').then(
-      (module) => module.DialogCloseDelayExample,
-    ),
-  'ui/dialog/confirm': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/confirm').then(
-      (module) => module.DialogConfirmExample,
-    ),
-  'ui/dialog/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/css-variables').then(
-      (module) => module.DialogCssVariablesExample,
-    ),
-  'ui/dialog/custom-footer': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/custom-footer').then(
-      (module) => module.DialogCustomFooterExample,
-    ),
-  'ui/dialog/custom-header': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/custom-header').then(
-      (module) => module.DialogCustomHeaderExample,
-    ),
-  'ui/dialog/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/direction').then(
-      (module) => module.DialogDirectionExample,
-    ),
-  'ui/dialog/draggable': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/draggable').then(
-      (module) => module.DialogDraggableExample,
-    ),
-  'ui/dialog/form': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/form').then(
-      (module) => module.DialogFormExample,
-    ),
-  'ui/dialog/fullscreen': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/fullscreen').then(
-      (module) => module.DialogFullscreenExample,
-    ),
-  'ui/dialog/methods': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/methods').then(
-      (module) => module.DialogMethodsExample,
-    ),
-  'ui/dialog/minimax': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/minimax').then(
-      (module) => module.DialogMinimaxExample,
-    ),
-  'ui/dialog/nested': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/nested').then(
-      (module) => module.DialogNestedExample,
-    ),
-  'ui/dialog/overlay': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/overlay').then(
-      (module) => module.DialogOverlayExample,
-    ),
-  'ui/dialog/position': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/position').then(
-      (module) => module.DialogPositionExample,
-    ),
-  'ui/dialog/resize': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/resize').then(
-      (module) => module.DialogResizeExample,
-    ),
-  'ui/dialog/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dialog/examples/semantic-styles').then(
-      (module) => module.DialogSemanticStylesExample,
-    ),
-  'ui/dropdown/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/basic').then(
-      (module) => module.DropdownBasicExample,
-    ),
-  'ui/dropdown/container': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/container').then(
-      (module) => module.DropdownContainerExample,
-    ),
-  'ui/dropdown/controlled': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/controlled').then(
-      (module) => module.DropdownControlledExample,
-    ),
-  'ui/dropdown/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/css-variables').then(
-      (module) => module.DropdownCssVariablesExample,
-    ),
-  'ui/dropdown/custom-item': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/custom-item').then(
-      (module) => module.DropdownCustomItemExample,
-    ),
-  'ui/dropdown/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/direction').then(
-      (module) => module.DropdownDirectionExample,
-    ),
-  'ui/dropdown/extended-menu': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/extended-menu').then(
-      (module) => module.DropdownExtendedMenuExample,
-    ),
-  'ui/dropdown/nested': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/nested').then(
-      (module) => module.DropdownNestedExample,
-    ),
-  'ui/dropdown/placement': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/placement').then(
-      (module) => module.DropdownPlacementExample,
-    ),
-  'ui/dropdown/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/semantic-styles').then(
-      (module) => module.DropdownSemanticStylesExample,
-    ),
-  'ui/dropdown/triggers': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/dropdown/examples/triggers').then(
-      (module) => module.DropdownTriggersExample,
-    ),
-  'ui/empty/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/empty/content': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/content').then(
-      (module) => module.ContentExample,
-    ),
-  'ui/empty/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/css-variables').then(
-      (module) => module.EmptyCssVariablesExample,
-    ),
-  'ui/empty/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/empty/image': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/image').then(
-      (module) => module.ImageExample,
-    ),
-  'ui/empty/semantic-styles': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/semantic-styles').then(
-      (module) => module.EmptySemanticStylesExample,
-    ),
-  'ui/empty/styling': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/empty/examples/styling').then(
-      (module) => module.StylingExample,
-    ),
-  'ui/form/_address-fields': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/_address-fields').then(
-      (module) => module.AddressFields,
-    ),
-  'ui/form/_phone-control': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/_phone-control').then(
-      (module) => module.PhoneControl,
-    ),
-  'ui/form/_scroll-actions': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/_scroll-actions').then(
-      (module) => module.ScrollActions,
-    ),
-  'ui/form/_search-layout': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/_search-layout').then(
-      (module) => module.SearchLayout,
-    ),
-  'ui/form/basic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/basic').then(
-      (module) => module.BasicExample,
-    ),
-  'ui/form/complex-dynamic': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/complex-dynamic').then(
-      (module) => module.ComplexDynamicExample,
-    ),
-  'ui/form/context-only': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/context-only').then(
-      (module) => module.ContextOnlyExample,
-    ),
-  'ui/form/css-variables': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/css-variables').then(
-      (module) => module.CssVariablesExample,
-    ),
-  'ui/form/custom-control': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/custom-control').then(
-      (module) => module.CustomControlExample,
-    ),
-  'ui/form/direction': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/direction').then(
-      (module) => module.DirectionExample,
-    ),
-  'ui/form/dirty-state': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/dirty-state').then(
-      (module) => module.DirtyStateExample,
-    ),
-  'ui/form/events': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/events').then(
-      (module) => module.EventsExample,
-    ),
-  'ui/form/field-prefix': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/field-prefix').then(
-      (module) => module.FieldPrefixExample,
-    ),
-  'ui/form/layout': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/layout').then(
-      (module) => module.LayoutExample,
-    ),
-  'ui/form/linked-fields': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/linked-fields').then(
-      (module) => module.LinkedFieldsExample,
-    ),
-  'ui/form/nested-array': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/nested-array').then(
-      (module) => module.NestedArrayExample,
-    ),
-  'ui/form/nested-fields': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/nested-fields').then(
-      (module) => module.NestedFieldsExample,
-    ),
-  'ui/form/nested-validation': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/nested-validation').then(
-      (module) => module.NestedValidationExample,
-    ),
-  'ui/form/reset': () =>
-    import('../../../../packages/@fex-design/components/angular/src/ui/form/examples/reset').then(
-      (module) => module.ResetExample,
-    ),
+  'primitive/table/appearance': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/appearance').then((module) => module.TableAppearanceExample),
+  'primitive/table/basic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/basic').then((module) => module.TableBasicExample),
+  'primitive/table/border-striped': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/border-striped').then((module) => module.TableBorderStripedExample),
+  'primitive/table/cell-editing': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/cell-editing').then((module) => module.TableCellEditingExample),
+  'primitive/table/cell-selection': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/cell-selection').then((module) => module.TableCellSelectionExample),
+  'primitive/table/column-context-menu': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/column-context-menu').then((module) => module.TableColumnContextMenuExample),
+  'primitive/table/column-dnd': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/column-dnd').then((module) => module.TableColumnDndExample),
+  'primitive/table/column-menu': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/column-menu').then((module) => module.TableColumnMenuExample),
+  'primitive/table/column-pinning': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/column-pinning').then((module) => module.TableColumnPinningExample),
+  'primitive/table/column-pinning-grouped': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/column-pinning-grouped').then((module) => module.TableColumnPinningGroupedExample),
+  'primitive/table/cross-table-row-dnd': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/cross-table-row-dnd').then((module) => module.TableCrossTableRowDndExample),
+  'primitive/table/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/css-variables').then((module) => module.TableCssVariablesExample),
+  'primitive/table/density': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/density').then((module) => module.TableDensityExample),
+  'primitive/table/direction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/direction').then((module) => module.TableDirectionExample),
+  'primitive/table/ellipsis': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/ellipsis').then((module) => module.TableEllipsisExample),
+  'primitive/table/expansion': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/expansion').then((module) => module.TableExpansionExample),
+  'primitive/table/facet': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/facet').then((module) => module.TableFacetExample),
+  'primitive/table/filtering': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/filtering').then((module) => module.TableFilteringExample),
+  'primitive/table/global-filter': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/global-filter').then((module) => module.TableGlobalFilterExample),
+  'primitive/table/group-dnd': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/group-dnd').then((module) => module.TableGroupDndExample),
+  'primitive/table/grouping': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/grouping').then((module) => module.TableGroupingExample),
+  'primitive/table/header-grouping': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/header-grouping').then((module) => module.TableHeaderGroupingExample),
+  'primitive/table/merged-cells': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/merged-cells').then((module) => module.TableMergedCellsExample),
+  'primitive/table/nested-table': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/nested-table').then((module) => module.TableNestedTableExample),
+  'primitive/table/ordering': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/ordering').then((module) => module.TableOrderingExample),
+  'primitive/table/pagination': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/pagination').then((module) => module.TablePaginationExample),
+  'primitive/table/presentation': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/presentation').then((module) => module.TablePresentationExample),
+  'primitive/table/row-dnd': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/row-dnd').then((module) => module.TableRowDndExample),
+  'primitive/table/row-editing': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/row-editing').then((module) => module.TableRowEditingExample),
+  'primitive/table/row-number': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/row-number').then((module) => module.TableRowNumberExample),
+  'primitive/table/row-pinning': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/row-pinning').then((module) => module.TableRowPinningExample),
+  'primitive/table/scroll': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/scroll').then((module) => module.TableScrollExample),
+  'primitive/table/scroll-load': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/scroll-load').then((module) => module.TableScrollLoadExample),
+  'primitive/table/scroll-to': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/scroll-to').then((module) => module.TableScrollToExample),
+  'primitive/table/selection': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/selection').then((module) => module.TableSelectionExample),
+  'primitive/table/server-interaction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/server-interaction').then((module) => module.TableServerInteractionExample),
+  'primitive/table/sizing': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/sizing').then((module) => module.TableSizingExample),
+  'primitive/table/sorting': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/sorting').then((module) => module.TableSortingExample),
+  'primitive/table/sticky': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/sticky').then((module) => module.TableStickyExample),
+  'primitive/table/summary': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/summary').then((module) => module.TableSummaryExample),
+  'primitive/table/tree': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/tree').then((module) => module.TableTreeExample),
+  'primitive/table/virtual': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/virtual').then((module) => module.TableVirtualExample),
+  'primitive/table/virtual-columns': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/virtual-columns').then((module) => module.TableVirtualColumnsExample),
+  'primitive/table/visibility': () => import('../../../../packages/@fex-design/components/angular/src/primitive/table/examples/visibility').then((module) => module.TableVisibilityExample),
+  'primitive/tag/basic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/basic').then((module) => module.Basic),
+  'primitive/tag/colors': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/colors').then((module) => module.Colors),
+  'primitive/tag/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/css-variables').then((module) => module.CssVariables),
+  'primitive/tag/direction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/direction').then((module) => module.DirectionExample),
+  'primitive/tag/dynamic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/dynamic').then((module) => module.Dynamic),
+  'primitive/tag/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/semantic-styles').then((module) => module.TagSemanticStylesExample),
+  'primitive/tag/variants': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tag/examples/variants').then((module) => module.Variants),
+  'primitive/time-picker/affixes': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/affixes').then((module) => module.TimePickerAffixesExample),
+  'primitive/time-picker/appearance': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/appearance').then((module) => module.TimePickerAppearanceExample),
+  'primitive/time-picker/basic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/basic').then((module) => module.TimePickerBasicExample),
+  'primitive/time-picker/confirm': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/confirm').then((module) => module.TimePickerConfirmExample),
+  'primitive/time-picker/controlled': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/controlled').then((module) => module.TimePickerControlledExample),
+  'primitive/time-picker/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/css-variables').then((module) => module.TimePickerCssVariablesExample),
+  'primitive/time-picker/direction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/direction').then((module) => module.TimePickerDirectionExample),
+  'primitive/time-picker/disabled': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/disabled').then((module) => module.TimePickerDisabledExample),
+  'primitive/time-picker/disabled-time': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/disabled-time').then((module) => module.TimePickerDisabledTimeExample),
+  'primitive/time-picker/form-appearance': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/form-appearance').then((module) => module.FormAppearanceExample),
+  'primitive/time-picker/format': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/format').then((module) => module.TimePickerFormatExample),
+  'primitive/time-picker/item': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/item').then((module) => module.TimePickerItemExample),
+  'primitive/time-picker/logic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/logic').then((module) => module.TimePickerUseTimePickerExample),
+  'primitive/time-picker/range': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/range').then((module) => module.TimePickerRangeExample),
+  'primitive/time-picker/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/semantic-styles').then((module) => module.TimePickerSemanticStylesExample),
+  'primitive/time-picker/sizes': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/sizes').then((module) => module.TimePickerSizesExample),
+  'primitive/time-picker/trigger': () => import('../../../../packages/@fex-design/components/angular/src/primitive/time-picker/examples/trigger').then((module) => module.TimePickerTriggerExample),
+  'primitive/tooltip/basic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/basic').then((module) => module.BasicExample),
+  'primitive/tooltip/color': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/color').then((module) => module.ColorExample),
+  'primitive/tooltip/controlled': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/controlled').then((module) => module.ControlledExample),
+  'primitive/tooltip/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/css-variables').then((module) => module.CssVariablesExample),
+  'primitive/tooltip/direction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/direction').then((module) => module.DirectionExample),
+  'primitive/tooltip/placement': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/placement').then((module) => module.PlacementExample),
+  'primitive/tooltip/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tooltip/examples/semantic-styles').then((module) => module.TooltipSemanticStylesExample),
+  'primitive/tree/async-load': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/async-load').then((module) => module.PrimitiveTreeAsyncLoadExample),
+  'primitive/tree/async-search': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/async-search').then((module) => module.TreeAsyncSearchExample),
+  'primitive/tree/basic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/basic').then((module) => module.PrimitiveTreeBasicExample),
+  'primitive/tree/basic-content': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/basic-content').then((module) => module.BasicContent),
+  'primitive/tree/checkbox': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/checkbox').then((module) => module.PrimitiveTreeCheckboxExample),
+  'primitive/tree/crud': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/crud').then((module) => module.TreeCrudExample),
+  'primitive/tree/crud-row': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/crud-row').then((module) => module.TreeCrudRow),
+  'primitive/tree/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/css-variables').then((module) => module.PrimitiveTreeCssVariablesExample),
+  'primitive/tree/custom-render': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/custom-render').then((module) => module.PrimitiveTreeCustomRenderExample),
+  'primitive/tree/direction': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/direction').then((module) => module.PrimitiveTreeDirectionExample),
+  'primitive/tree/dnd': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/dnd').then((module) => module.TreeDndExample),
+  'primitive/tree/field-names': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/field-names').then((module) => module.TreeFieldNamesExample),
+  'primitive/tree/keyboard': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/keyboard').then((module) => module.PrimitiveTreeKeyboardExample),
+  'primitive/tree/logic': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/logic').then((module) => module.PrimitiveTreeLogicExample),
+  'primitive/tree/scroll-to': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/scroll-to').then((module) => module.PrimitiveTreeScrollToExample),
+  'primitive/tree/search': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/search').then((module) => module.PrimitiveTreeSearchExample),
+  'primitive/tree/selection': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/selection').then((module) => module.PrimitiveTreeSelectionExample),
+  'primitive/tree/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/semantic-styles').then((module) => module.PrimitiveTreeSemanticStylesExample),
+  'primitive/tree/state-demo': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/state-demo').then((module) => module.StateDemo),
+  'primitive/tree/sync-search': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/sync-search').then((module) => module.SyncSearch),
+  'primitive/tree/virtual': () => import('../../../../packages/@fex-design/components/angular/src/primitive/tree/examples/virtual').then((module) => module.PrimitiveTreeVirtualExample),
+  'ui/alert/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/basic').then((module) => module.AlertBasicExample),
+  'ui/alert/carousel': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/carousel').then((module) => module.AlertCarouselExample),
+  'ui/alert/closable': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/closable').then((module) => module.AlertClosableExample),
+  'ui/alert/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/css-variables').then((module) => module.AlertCssVariablesExample),
+  'ui/alert/custom': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/custom').then((module) => module.AlertCustomExample),
+  'ui/alert/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/direction').then((module) => module.AlertDirectionExample),
+  'ui/alert/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/semantic-styles').then((module) => module.AlertSemanticStylesExample),
+  'ui/alert/types': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/types').then((module) => module.AlertTypesExample),
+  'ui/alert/variants': () => import('../../../../packages/@fex-design/components/angular/src/ui/alert/examples/variants').then((module) => module.AlertVariantsExample),
+  'ui/anchor/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/basic').then((module) => module.AnchorUiBasicExample),
+  'ui/anchor/click-lock': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/click-lock').then((module) => module.AnchorUiClickLockExample),
+  'ui/anchor/controlled': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/controlled').then((module) => module.AnchorUiControlledExample),
+  'ui/anchor/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/css-variables').then((module) => module.AnchorCssVariablesExample),
+  'ui/anchor/custom-click': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/custom-click').then((module) => module.AnchorUiCustomClickExample),
+  'ui/anchor/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/direction').then((module) => module.AnchorUiDirectionExample),
+  'ui/anchor/horizontal': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/horizontal').then((module) => module.AnchorUiHorizontalExample),
+  'ui/anchor/offset': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/offset').then((module) => module.AnchorUiOffsetExample),
+  'ui/anchor/progress': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/progress').then((module) => module.AnchorUiProgressExample),
+  'ui/anchor/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/anchor/examples/semantic-styles').then((module) => module.AnchorUiSemanticStylesExample),
+  'ui/aspect-ratio/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/css-variables').then((module) => module.AspectRatioCssVariablesExample),
+  'ui/aspect-ratio/landscape': () => import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/landscape').then((module) => module.Landscape),
+  'ui/aspect-ratio/portrait': () => import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/portrait').then((module) => module.Portrait),
+  'ui/aspect-ratio/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/semantic-styles').then((module) => module.AspectRatioSemanticStylesExample),
+  'ui/aspect-ratio/square': () => import('../../../../packages/@fex-design/components/angular/src/ui/aspect-ratio/examples/square').then((module) => module.Square),
+  'ui/avatar/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/basic').then((module) => module.BasicExample),
+  'ui/avatar/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/css-variables').then((module) => module.CssVariablesExample),
+  'ui/avatar/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/direction').then((module) => module.DirectionExample),
+  'ui/avatar/group': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group').then((module) => module.GroupExample),
+  'ui/avatar/group-count': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-count').then((module) => module.GroupCountExample),
+  'ui/avatar/group-shape': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-shape').then((module) => module.GroupShapeExample),
+  'ui/avatar/group-with-icon': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/group-with-icon').then((module) => module.GroupWithIconExample),
+  'ui/avatar/max-count': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/max-count').then((module) => module.MaxCountExample),
+  'ui/avatar/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/semantic-styles').then((module) => module.AvatarSemanticStylesExample),
+  'ui/avatar/shape': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/shape').then((module) => module.ShapeExample),
+  'ui/avatar/sizes': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/sizes').then((module) => module.SizesExample),
+  'ui/avatar/styling': () => import('../../../../packages/@fex-design/components/angular/src/ui/avatar/examples/styling').then((module) => module.StylingExample),
+  'ui/badge/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/basic').then((module) => module.Basic),
+  'ui/badge/colors': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/colors').then((module) => module.Colors),
+  'ui/badge/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/css-variables').then((module) => module.CssVariables),
+  'ui/badge/custom': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/custom').then((module) => module.Custom),
+  'ui/badge/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/direction').then((module) => module.Direction),
+  'ui/badge/dot': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/dot').then((module) => module.Dot),
+  'ui/badge/group': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/group').then((module) => module.Group),
+  'ui/badge/offset': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/offset').then((module) => module.Offset),
+  'ui/badge/overflow': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/overflow').then((module) => module.Overflow),
+  'ui/badge/ribbon': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/ribbon').then((module) => module.Ribbon),
+  'ui/badge/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/semantic-styles').then((module) => module.BadgeSemanticStylesExample),
+  'ui/badge/sizes': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/sizes').then((module) => module.Sizes),
+  'ui/badge/standalone': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/standalone').then((module) => module.Standalone),
+  'ui/badge/styling': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/styling').then((module) => module.Styling),
+  'ui/badge/zero': () => import('../../../../packages/@fex-design/components/angular/src/ui/badge/examples/zero').then((module) => module.Zero),
+  'ui/button/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/basic').then((module) => module.BasicExample),
+  'ui/button/combinations': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/combinations').then((module) => module.CombinationsExample),
+  'ui/button/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/css-variables').then((module) => module.CssVariablesExample),
+  'ui/button/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/direction').then((module) => module.DirectionExample),
+  'ui/button/effects': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/effects').then((module) => module.EffectsExample),
+  'ui/button/group': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/group').then((module) => module.GroupExample),
+  'ui/button/icons': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/icons').then((module) => module.IconsExample),
+  'ui/button/loading': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/loading').then((module) => module.LoadingExample),
+  'ui/button/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/semantic-styles').then((module) => module.ButtonSemanticStylesExample),
+  'ui/button/sizes': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/sizes').then((module) => module.SizesExample),
+  'ui/button/states': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/states').then((module) => module.StatesExample),
+  'ui/button/variants': () => import('../../../../packages/@fex-design/components/angular/src/ui/button/examples/variants').then((module) => module.VariantsExample),
+  'ui/calendar/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/basic').then((module) => module.BasicExample),
+  'ui/calendar/card': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/card').then((module) => module.CardExample),
+  'ui/calendar/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/css-variables').then((module) => module.CssVariablesExample),
+  'ui/calendar/custom-header': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/custom-header').then((module) => module.CustomHeaderExample),
+  'ui/calendar/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/direction').then((module) => module.DirectionExample),
+  'ui/calendar/footer': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/footer').then((module) => module.FooterExample),
+  'ui/calendar/locale': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/locale').then((module) => module.LocaleExample),
+  'ui/calendar/lunar': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/lunar').then((module) => module.LunarExample),
+  'ui/calendar/notice-events': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/notice-events').then((module) => module.NoticeEventsExample),
+  'ui/calendar/range-events': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/range-events').then((module) => module.RangeEventsExample),
+  'ui/calendar/selection': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/selection').then((module) => module.SelectionExample),
+  'ui/calendar/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/semantic-styles').then((module) => module.SemanticStylesExample),
+  'ui/calendar/week': () => import('../../../../packages/@fex-design/components/angular/src/ui/calendar/examples/week').then((module) => module.WeekExample),
+  'ui/card/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/basic').then((module) => module.BasicExample),
+  'ui/card/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/css-variables').then((module) => module.CssVariablesExample),
+  'ui/card/custom-header': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/custom-header').then((module) => module.CustomHeaderExample),
+  'ui/card/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/direction').then((module) => module.DirectionExample),
+  'ui/card/extra': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/extra').then((module) => module.ExtraExample),
+  'ui/card/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/semantic-styles').then((module) => module.CardSemanticStylesExample),
+  'ui/card/styling': () => import('../../../../packages/@fex-design/components/angular/src/ui/card/examples/styling').then((module) => module.StylingExample),
+  'ui/checkbox/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/basic').then((module) => module.CheckboxUiBasicExample),
+  'ui/checkbox/check-all': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/check-all').then((module) => module.CheckboxUiCheckAllExample),
+  'ui/checkbox/controlled': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/controlled').then((module) => module.CheckboxUiControlledExample),
+  'ui/checkbox/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/css-variables').then((module) => module.CheckboxUiCssVariablesExample),
+  'ui/checkbox/custom-indicator': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/custom-indicator').then((module) => module.CheckboxUiCustomIndicatorExample),
+  'ui/checkbox/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/direction').then((module) => module.CheckboxUiDirectionExample),
+  'ui/checkbox/form-appearance': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/form-appearance').then((module) => module.FormAppearanceExample),
+  'ui/checkbox/group': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/group').then((module) => module.CheckboxUiGroupExample),
+  'ui/checkbox/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/semantic-styles').then((module) => module.CheckboxUiSemanticStylesExample),
+  'ui/checkbox/sizes': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/sizes').then((module) => module.CheckboxUiSizesExample),
+  'ui/checkbox/states': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/states').then((module) => module.CheckboxUiStatesExample),
+  'ui/checkbox/validation': () => import('../../../../packages/@fex-design/components/angular/src/ui/checkbox/examples/validation').then((module) => module.CheckboxUiValidationExample),
+  'ui/context-menu/basic': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/basic').then((module) => module.ContextMenuBasicExample),
+  'ui/context-menu/container': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/container').then((module) => module.ContextMenuContainerExample),
+  'ui/context-menu/css-variables': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/css-variables').then((module) => module.ContextMenuCssVariablesExample),
+  'ui/context-menu/direction': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/direction').then((module) => module.ContextMenuDirectionExample),
+  'ui/context-menu/keyboard': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/keyboard').then((module) => module.ContextMenuKeyboardExample),
+  'ui/context-menu/semantic-styles': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/semantic-styles').then((module) => module.ContextMenuSemanticStylesExample),
+  'ui/context-menu/submenu': () => import('../../../../packages/@fex-design/components/angular/src/ui/context-menu/examples/submenu').then((module) => module.ContextMenuSubmenuExample),
+  'ui/date-picker/allow-empty': () => import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/allow-empty').then((module) => module.DatePickerAllowEmptyExample),
+  'ui/date-picker/appearance': () => import('../../../../packages/@fex-design/components/angular/src/ui/date-picker/examples/appearance').then((module) => module.DatePickerAppearanceExample),
 }

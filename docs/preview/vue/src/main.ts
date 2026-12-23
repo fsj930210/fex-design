@@ -1,4 +1,4 @@
-﻿import { PREVIEW_PROTOCOL, isPreviewHostMessage } from '@fex-design/docs-shared/preview-protocol'
+import { PREVIEW_PROTOCOL, isPreviewHostMessage } from '@fex-design/docs-shared/preview-protocol'
 import { createApp, defineComponent, h, onMounted, ref, shallowRef, watch } from 'vue'
 import type { Component } from 'vue'
 import { observeRuntimeHeight } from '../../runtime-resize'

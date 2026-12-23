@@ -36,8 +36,10 @@ const exampleLoaders = import.meta.glob([
 const moduleCache = new Map<string, ComponentType>() // examples are discovered by Vite's glob
 
 function findLoader(layer: string, component: string, demo: string) {
-  const target = `/src/${layer}/${component}/examples/${demo}.tsx`
-  const key = Object.keys(exampleLoaders).find((k) => k.includes(target))
+  const target = `${layer}/${component}/examples/${demo}.tsx`
+  const key = Object.keys(exampleLoaders).find((candidate) =>
+    candidate.replaceAll('\\', '/').includes(target),
+  )
   return key ? exampleLoaders[key] : undefined
 }
 
@@ -51,7 +53,9 @@ async function loadExample(
   const loader = findLoader(layer, component, demo)
   if (!loader) return undefined
   const mod = await loader()
-  const comp = Object.values(mod).find((val) => typeof val === 'function')
+  const comp = (mod.default ?? Object.values(mod).find((val) => typeof val === 'function')) as
+    | ComponentType
+    | undefined
   if (comp) moduleCache.set(cacheKey, comp)
   return comp
 }

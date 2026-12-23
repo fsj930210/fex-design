@@ -52,7 +52,99 @@ export function Usage(props: {
       }
       return { import: imports, code: examples[props.framework] }
     }
+    if (props.slug === 'context-menu') {
+      if (l === 'ui') {
+        const family = `@fex-design/${props.framework}`
+        const imports = `import { ContextMenu } from '${family}/ui/context-menu'`
+        const examples: Record<Framework, string> = {
+          react: `<ContextMenu items={[{ value: "rename", label: "重命名" }]}>右键打开菜单</ContextMenu>`,
+          vue: `<ContextMenu :items="items">右键打开菜单</ContextMenu>`,
+          solid: `<ContextMenu items={[{ value: "rename", label: "重命名" }]}>右键打开菜单</ContextMenu>`,
+          svelte: `<ContextMenu {items}>右键打开菜单</ContextMenu>`,
+          angular: `<div contextMenu [items]="items">右键打开菜单</div>`,
+        }
+        return { import: imports, code: examples[props.framework] }
+      }
+      const family = `@fex-design/${props.framework}`
+      const imports = `import { ContextMenuRoot, ContextMenuTrigger, ContextMenuContent } from '${family}/primitive/context-menu'\nimport { MenuItem } from '${family}/primitive/menu'`
+      const examples: Record<Framework, string> = {
+        react: `<ContextMenuRoot>\n  <ContextMenuTrigger>{(props) => <button {...props}>右键打开菜单</button>}</ContextMenuTrigger>\n  <ContextMenuContent><MenuItem value="rename">重命名</MenuItem></ContextMenuContent>\n</ContextMenuRoot>`,
+        vue: `<ContextMenuRoot>\n  <ContextMenuTrigger v-slot="trigger"><button v-bind="trigger.props" :ref="trigger.ref">右键打开菜单</button></ContextMenuTrigger>\n  <ContextMenuContent><MenuItem value="rename">重命名</MenuItem></ContextMenuContent>\n</ContextMenuRoot>`,
+        solid: `<ContextMenuRoot>\n  <ContextMenuTrigger>{(slot) => <button {...slot.props} ref={slot.ref}>右键打开菜单</button>}</ContextMenuTrigger>\n  <ContextMenuContent><MenuItem value="rename">重命名</MenuItem></ContextMenuContent>\n</ContextMenuRoot>`,
+        svelte: `<ContextMenuRoot>\n  <ContextMenuTrigger>{#snippet children(trigger)}<button use:trigger.action {...trigger.props}>右键打开菜单</button>{/snippet}</ContextMenuTrigger>\n  <ContextMenuContent><MenuItem value="rename">重命名</MenuItem></ContextMenuContent>\n</ContextMenuRoot>`,
+        angular: `<div contextMenuRoot>\n  <button contextMenuTrigger>右键打开菜单</button>\n  <div contextMenuContent><button menuItem value="rename">重命名</button></div>\n</div>`,
+      }
+      return { import: imports, code: examples[props.framework] }
+    }
     if (props.slug === 'form') return getFormUsage(props.framework, l)
+    if (props.slug === 'sortable') {
+      const snippets: Record<Framework, { import: string; code: string }> = {
+        react: {
+          import:
+            "import { useState } from 'react'\nimport { SortableRoot, SortableItem, SortableOverlay } from '@fex-design/react/primitive/sortable'",
+          code: `const [items, setItems] = useState(['design', 'build', 'docs'])
+<SortableRoot items={items} onChange={setItems}>
+  {({ items }) => (
+    <>
+      {items.map((id) => <SortableItem key={id} id={id}>{id}</SortableItem>)}
+      <SortableOverlay>{({ activeId }) => activeId}</SortableOverlay>
+    </>
+  )}
+</SortableRoot>`,
+        },
+        vue: {
+          import:
+            "import { ref } from 'vue'\nimport { SortableRoot, SortableItem, SortableOverlay } from '@fex-design/vue/primitive/sortable'",
+          code: `const items = ref(['design', 'build', 'docs'])
+<SortableRoot :items="items" @change="items = $event">
+  <template #default="{ items: previewItems }">
+    <SortableItem v-for="id in previewItems" :key="id" :id="id">{{ id }}</SortableItem>
+  </template>
+  <SortableOverlay v-slot="{ activeId }">{{ activeId }}</SortableOverlay>
+</SortableRoot>`,
+        },
+        solid: {
+          import:
+            "import { createSignal, For } from 'solid-js'\nimport { SortableRoot, SortableItem, SortableOverlay } from '@fex-design/solid/primitive/sortable'",
+          code: `const [items, setItems] = createSignal(['design', 'build', 'docs'])
+<SortableRoot items={items()} onChange={setItems}>
+  {(state) => (
+    <>
+      <For each={state.items}>{(id) => <SortableItem id={id}>{id}</SortableItem>}</For>
+      <SortableOverlay>{({ activeId }) => activeId}</SortableOverlay>
+    </>
+  )}
+</SortableRoot>`,
+        },
+        svelte: {
+          import:
+            "import { SortableRoot, SortableItem, SortableOverlay } from '@fex-design/svelte/primitive/sortable'",
+          code: `let items = $state(['design', 'build', 'docs'])
+<SortableRoot {items} onChange={(next) => (items = next)}>
+  {#snippet children({ items: previewItems })}
+    {#each previewItems as id (id)}
+      <SortableItem {id}>{id}</SortableItem>
+    {/each}
+    <SortableOverlay>
+      {#snippet children({ activeId })}{activeId}{/snippet}
+    </SortableOverlay>
+  {/snippet}
+</SortableRoot>`,
+        },
+        angular: {
+          import:
+            "import { Component, signal } from '@angular/core'\nimport { Sortable, SortableItem, SortableOverlay } from '@fex-design/angular/primitive/sortable'",
+          code: `items = signal(['design', 'build', 'docs'])
+<div sortable #root="sortable" [items]="items()" (itemsChange)="items.set($event)">
+  @for (id of root.previewItemsOf(); track id) {
+    <div [sortableItem]="id">{{ id }}</div>
+  }
+  <div sortableOverlay>{{ root.snapshot().activeId }}</div>
+</div>`,
+        },
+      }
+      return snippets[props.framework]
+    }
     if (props.slug === 'dialog' && props.framework !== 'react') {
       const snippets = {
         vue: {
@@ -106,14 +198,16 @@ export function Usage(props: {
       } as const
       return snippets[props.framework as keyof typeof snippets][l]
     }
-    const item = usageSnippets[props.slug]?.[l]
+    // 只写了 Primitive 的组件（Table 等）在 UI 形态下也复用同一份片段，不回落成占位代码。
+    const item = usageSnippets[props.slug]?.[l] ?? usageSnippets[props.slug]?.primitive
     if (item) return item
 
-    const api = componentApis[props.slug]?.[l] ?? componentApis[props.slug]?.ui
+    const api = componentApis[props.slug]?.[l] ?? componentApis[props.slug]?.primitive
     const name = api?.name ?? 'Component'
+    // 回落到组件真实入口，至少保证 import 路径可以复制即用。
     return {
-      import: `import { ${name} } from '@/components/${l}/${props.slug}'`,
-      code: `<${name}>${name} 内容</${name}>`,
+      import: `import { ${name} } from '@fex-design/${props.framework}/${l}/${props.slug}'`,
+      code: `<${name} />`,
     }
   })
 

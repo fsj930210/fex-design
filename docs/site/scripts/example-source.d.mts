@@ -12,4 +12,7 @@ export function readExampleSource(options: {
   layer: 'primitive' | 'ui'
   component: string
   example: string
-}): Promise<{ source: string; html: string }>
+}): Promise<{
+  source: string
+  files: Array<{ name: string; source: string; language: string }>
+}>

@@ -1,4 +1,4 @@
-export const frameworks = ['react', 'vue', 'solid', 'svelte', 'angular'] as const
+export const frameworks = ['react', 'vue', 'solid', 'svelte', 'angular', 'lit'] as const
 
 export type Framework = (typeof frameworks)[number]
 export type ApiValue = string | number | boolean | string[] | Record<string, unknown>

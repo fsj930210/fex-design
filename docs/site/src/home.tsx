@@ -55,6 +55,11 @@ export function HomePage(props: {
       desc: 'Modern Signals & Standalone',
       iconSrc: '/frameworks/angular.svg',
     },
+    lit: {
+      name: 'Lit',
+      desc: 'Web Components & Native DOM',
+      iconSrc: '/frameworks/lit.svg',
+    },
   }
 
   const pillars = [
@@ -243,7 +248,7 @@ export function HomePage(props: {
           <p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             支持并精心适配的现代前端技术栈
           </p>
-          <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-6">
             <For each={frameworks}>
               {(f) => {
                 const info = frameworkBadges[f]

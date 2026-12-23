@@ -36,8 +36,13 @@ for (const layer of ['primitive', 'ui'])
         if (!file.isFile() || !file.name.endsWith('.ts')) continue
         const source = resolve(root, 'src', layer, component.name, 'examples', file.name)
         const content = await readFile(source, 'utf8')
+        // 示例文件可能同时导出辅助组件（例如 custom-render 的卡片壳）。
+        // 演示入口统一以 `*Example` 命名，优先取它，避免误注册辅助组件。
+        const classes = [...content.matchAll(/export class (\w+)/g)].map((match) => match[1])
         const exported =
-          content.match(/export class (\w+)/)?.[1] ?? content.match(/export \{ (\w+) \} from/)?.[1]
+          classes.find((name) => name.endsWith('Example')) ??
+          classes[0] ??
+          content.match(/export \{ (\w+) \} from/)?.[1]
         if (exported)
           entries.push({
             key: `${layer}/${component.name}/${file.name.slice(0, -3)}`,

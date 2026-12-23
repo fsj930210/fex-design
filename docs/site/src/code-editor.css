@@ -1,0 +1,115 @@
+/* ============================================================
+ * 代码编辑器容器
+ *
+ * 编辑器本体由 CodeMirror 6 提供，这里只做外层排版与配色，
+ * 让编辑器融入文档站的字号、颜色与滚动行为。
+ *
+ * 行高、gutter 高度、折叠位置等均由 CM6 自行计算，
+ * 这里不覆盖，避免出现图标与代码行错位。
+ * ============================================================ */
+
+.code-editor {
+  font-size: 0.75rem;
+  line-height: 1.625;
+
+  /* GitHub 双主题色（与 Shiki 的 github-light / github-dark 对齐） */
+  --code-comment: #6a737d;
+  --code-keyword: #d73a49;
+  --code-string: #032f62;
+  --code-number: #005cc5;
+  --code-variable: #e36209;
+  --code-type: #6f42c1;
+  --code-function: #6f42c1;
+  --code-property: #005cc5;
+  --code-tag: #22863a;
+  --code-attribute: #6f42c1;
+  --code-punctuation: #24292e;
+  --code-invalid: #b31d28;
+}
+
+:root[data-theme='dark'] .code-editor {
+  --code-comment: #8b949e;
+  --code-keyword: #f97583;
+  --code-string: #9ecbff;
+  --code-number: #79b8ff;
+  --code-variable: #ffab70;
+  --code-type: #d2a8ff;
+  --code-function: #d2a8ff;
+  --code-property: #79b8ff;
+  --code-tag: #7ee787;
+  --code-attribute: #d2a8ff;
+  --code-punctuation: #e1e4e8;
+  --code-invalid: #fdaeb7;
+}
+
+.code-editor .cm-editor {
+  background-color: transparent;
+}
+
+.code-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.code-editor .cm-scroller {
+  font-family: inherit;
+}
+
+/* 代码内容与左侧 gutter（行号 + 折叠箭头）之间留出间距 */
+.code-editor .cm-content {
+  padding-left: 8px;
+}
+
+/* 行号列：与代码之间留出间距，视觉上不喧宾夺主 */
+.code-editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0 10px 0 4px;
+  min-width: 26px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 折叠箭头所在的 gutter 列。
+   CM6 用 gutter 元素的内联 height 与 margin-top 把标记定位到对应代码行；
+   这里只调整间距与标记盒子的基线排布，不改动 CM6 的定位计算。 */
+.code-editor .cm-foldGutter .cm-gutterElement {
+  padding: 0 8px 0 2px;
+}
+
+/* 折叠标记盒子：与 CM6 官方字符标记同样按基线排布，
+   SVG 在盒子内垂直居中，视觉位置与官方字符一致。 */
+.code-editor .cm-fold-marker {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.code-editor .cm-fold-marker svg {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--muted-foreground);
+  transition: color 120ms ease;
+}
+
+.code-editor .cm-foldGutter .cm-gutterElement:hover svg {
+  color: var(--foreground);
+}
+
+/* 被折叠区域的占位符 */
+.code-editor .cm-foldPlaceholder {
+  background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 6px;
+  margin: 0 2px;
+  color: var(--muted-foreground);
+}
+
+/* 只读编辑器不需要光标 */
+.code-editor .cm-cursor {
+  display: none;
+}

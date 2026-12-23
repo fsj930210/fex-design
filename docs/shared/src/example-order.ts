@@ -2,7 +2,7 @@ export interface ExampleScene {
   id: string
   title: string
   description: string
-  descriptionByFramework?: Partial<Record<'react' | 'vue' | 'solid' | 'svelte' | 'angular', string>>
+  descriptionByFramework?: Partial<Record<'react' | 'vue' | 'solid' | 'svelte' | 'angular' | 'lit', string>>
   order?: number
   preserveTitle?: boolean
   height?: number

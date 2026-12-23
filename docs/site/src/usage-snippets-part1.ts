@@ -4,8 +4,9 @@ export interface UsageItem {
 }
 
 export interface ComponentUsage {
-  ui: UsageItem
-  primitive: UsageItem
+  /** 没有 UI 层的组件（如 Table Primitive）只给 primitive。 */
+  ui?: UsageItem
+  primitive?: UsageItem
 }
 
 export const usageSnippetsPart1: Record<string, ComponentUsage> = {

@@ -87,6 +87,7 @@ export function Installation(props: {
       case 'svelte':
         return 'svelte'
       case 'angular':
+      case 'lit':
         return 'ts'
       default:
         return 'tsx'

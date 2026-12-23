@@ -11,6 +11,9 @@ const apiRoot = resolve(docsRoot, 'api')
 const manifestRoot = resolve(docsRoot, 'shared/src')
 const output = resolve(siteRoot, 'src/generated/component-registry.ts')
 const layers = ['primitive', 'ui']
+// lit 尚在按组件灰度接入（当前仅 button）。等 lit 覆盖全部组件并在各
+// api JSON 补齐 frameworks.lit 的 typeOverrides 后，再把 'lit' 加入本数组
+// 参与 Framework* 占位符与 class/style 契约校验。
 const frameworks = ['react', 'vue', 'solid', 'svelte', 'angular']
 
 function fail(message) {

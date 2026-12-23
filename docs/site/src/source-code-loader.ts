@@ -11,16 +11,19 @@ const extensionMap: Record<Framework, string[]> = {
   vue: ['vue', 'ts'],
   svelte: ['svelte', 'ts'],
   angular: ['ts', 'html'],
+  lit: ['ts'],
 }
 
 function findComponentEntry(framework: Framework, layer: 'primitive' | 'ui', slug: string) {
   const directory = `../../../packages/@fex-design/components/${framework}/src/${layer}/${slug}`
+  // Unknown frameworks (or a stale module graph) must not crash the whole docs page.
+  const extensions = extensionMap[framework] ?? ['ts']
   // Component families expose index entries; their implementation can be split or renamed.
   const candidates = [
     'index.ts',
     'index.tsx',
-    ...extensionMap[framework].map((ext) => `${slug}-root.${ext}`),
-    ...extensionMap[framework].map((ext) => `${slug}.${ext}`),
+    ...extensions.map((ext) => `${slug}-root.${ext}`),
+    ...extensions.map((ext) => `${slug}.${ext}`),
   ]
   for (const filename of candidates) {
     const path = `${directory}/${filename}`

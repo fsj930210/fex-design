@@ -1,6 +1,33 @@
 import type { ComponentUsage } from './usage-snippets-part1'
 
 export const usageSnippetsPart2: Record<string, ComponentUsage> = {
+  listbox: {
+    ui: {
+      import: "import { Listbox } from '@/components/ui/listbox'",
+      code: `<Listbox
+  options={[
+    { label: 'React 框架', value: 'react' },
+    { label: 'Solid 框架', value: 'solid' },
+    { label: 'Vue 框架', value: 'vue' },
+  ]}
+  defaultValue="react"
+/>`,
+    },
+    primitive: {
+      import:
+        "import { ListboxRoot, ListboxItem, ListboxItemLabel, ListboxItemIndicator } from '@/components/primitive/listbox'",
+      code: `<ListboxRoot defaultValue="react">
+  <ListboxItem value="react">
+    <ListboxItemLabel>React 框架</ListboxItemLabel>
+    <ListboxItemIndicator />
+  </ListboxItem>
+  <ListboxItem value="solid">
+    <ListboxItemLabel>Solid 框架</ListboxItemLabel>
+    <ListboxItemIndicator />
+  </ListboxItem>
+</ListboxRoot>`,
+    },
+  },
   popover: {
     ui: {
       import: "import { Popover } from '@/components/ui/popover'",

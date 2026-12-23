@@ -6,6 +6,49 @@ export type { UsageItem, ComponentUsage }
 export const usageSnippets: Record<string, ComponentUsage> = {
   ...usageSnippetsPart1,
   ...usageSnippetsPart2,
+  // Table 只有 Primitive 层：TanStack 的 state 由调用方持有，部件只负责渲染。
+  table: {
+    primitive: {
+      import:
+        "import { tableFeatures, useTable } from '@tanstack/react-table'\nimport { TableRoot, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@fex-design/react/primitive/table'",
+      code: `const features = tableFeatures({})
+
+const table = useTable({
+  features,
+  columns: [
+    { accessorKey: 'name', header: 'Name' },
+    { accessorKey: 'status', header: 'Status' },
+  ],
+  data: [{ id: '1', name: 'Ada Lovelace', status: 'active' }],
+  getRowId: (row) => row.id,
+})
+
+<TableRoot scroll={{ y: 240 }}>
+  <TableHeader>
+    {table.getHeaderGroups().map((group) => (
+      <TableRow key={group.id}>
+        {group.headers.map((header) => (
+          <TableHead key={header.id} colSpan={header.colSpan}>
+            {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+          </TableHead>
+        ))}
+      </TableRow>
+    ))}
+  </TableHeader>
+  <TableBody>
+    {table.getRowModel().rows.map((row) => (
+      <TableRow key={row.id}>
+        {row.getVisibleCells().map((cell) => (
+          <TableCell key={cell.id}>
+            <table.FlexRender cell={cell} />
+          </TableCell>
+        ))}
+      </TableRow>
+    ))}
+  </TableBody>
+</TableRoot>`,
+    },
+  },
   tree: {
     ui: {
       import: "import { Tree } from '@/components/ui/tree'",

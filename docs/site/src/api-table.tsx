@@ -2,8 +2,16 @@ import { For, Show, createMemo } from 'solid-js'
 import { resolveComponentApi } from './component-api'
 import type { ComponentApi, Framework } from './types'
 
-export function ApiTable(props: { value: ComponentApi; framework: Framework; title?: string }) {
-  const value = createMemo(() => resolveComponentApi(props.value, props.framework))
+export function ApiTable(props: {
+  value: ComponentApi
+  framework: Framework
+  title?: string
+  /** 类型条目继承的类型别名映射来源。 */
+  fallbackFrameworks?: ComponentApi['frameworks']
+}) {
+  const value = createMemo(() =>
+    resolveComponentApi(props.value, props.framework, props.fallbackFrameworks),
+  )
   const hasCustomMembers = createMemo(
     () => value().props.length > 0 || value().events.length > 0 || value().slots.length > 0,
   )
@@ -147,7 +155,12 @@ export function ApiTable(props: { value: ComponentApi; framework: Framework; tit
       <Show when={props.value.instance}>
         {(instance) => (
           <section class="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
-            <div class="border-b border-border bg-muted/40 px-3.5 py-2 text-xs font-semibold text-foreground">
+            <div
+              id={`api-${props.value.layer}-${props.value.name}-exports`}
+              data-toc-item
+              data-toc-title={instance().title}
+              class="scroll-mt-24 border-b border-border bg-muted/40 px-3.5 py-2 text-xs font-semibold text-foreground"
+            >
               {instance().title}
             </div>
             <p class="px-3.5 py-3 text-xs leading-relaxed text-secondary-foreground">
@@ -192,18 +205,24 @@ export function ApiTable(props: { value: ComponentApi; framework: Framework; tit
               <p class="text-xs text-secondary-foreground">{type.description}</p>
             </Show>
             <ApiTable
-              value={{
-                ...props.value,
-                name: type.name,
-                props: type.props,
-                events: [],
-                slots: [],
-                frameworks: type.frameworks,
-                components: [],
-                instance: undefined,
-                types: [],
-              }}
+              value={
+                {
+                  ...props.value,
+                  name: type.name,
+                  props: type.props,
+                  events: [],
+                  slots: [],
+                  // 类型条目只用自己的 frameworks：slots / events / omitProps 都属于
+                  // 组件级信息，灌进来会让每个类型下面都重复渲染一遍插槽表。
+                  // 类型别名映射（FrameworkNode → ReactNode 等）走 fallbackFrameworks。
+                  frameworks: type.frameworks ?? {},
+                  components: [],
+                  instance: undefined,
+                  types: [],
+                } as unknown as ComponentApi
+              }
               framework={props.framework}
+              fallbackFrameworks={props.value.frameworks}
             />
           </section>
         )}

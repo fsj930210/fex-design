@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/popover",
     "solid": "@fex-design/solid/primitive/popover",
     "svelte": "@fex-design/svelte/primitive/popover",
-    "angular": "@fex-design/angular/primitive/popover"
+    "angular": "@fex-design/angular/primitive/popover",
+    "lit": "@fex-design/lit/primitive/popover"
   },
   "props": [
     {
@@ -290,7 +291,10 @@
           ]
         }
       ],
-      "omitProps": ["onOpenAutoFocus", "onCloseAutoFocus"]
+      "omitProps": [
+        "onOpenAutoFocus",
+        "onCloseAutoFocus"
+      ]
     },
     "angular": {
       "events": [
@@ -335,7 +339,10 @@
           ]
         }
       ],
-      "omitProps": ["onOpenAutoFocus", "onCloseAutoFocus"]
+      "omitProps": [
+        "onOpenAutoFocus",
+        "onCloseAutoFocus"
+      ]
     }
   },
   "components": [

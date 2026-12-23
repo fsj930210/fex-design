@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/popover",
     "solid": "@fex-design/solid/ui/popover",
     "svelte": "@fex-design/svelte/ui/popover",
-    "angular": "@fex-design/angular/ui/popover"
+    "angular": "@fex-design/angular/ui/popover",
+    "lit": "@fex-design/lit/ui/popover"
   },
   "props": [
     {

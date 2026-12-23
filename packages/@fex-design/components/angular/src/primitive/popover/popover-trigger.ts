@@ -8,6 +8,7 @@ import {
 } from '@angular/core'
 import { Popover } from './popover-root'
 import { eventInfo } from './event-info'
+import { POPOVER_BINDING, type PopoverBinding } from './context'
 
 @Directive({
   selector:
@@ -22,7 +23,7 @@ import { eventInfo } from './event-info'
   },
 })
 export class PopoverTrigger implements AfterViewInit, OnDestroy {
-  protected readonly popover = inject(Popover)
+  protected readonly popover: PopoverBinding = inject(POPOVER_BINDING, { optional: true }) ?? inject(Popover)
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
 
   readonly element = this.elementRef.nativeElement
@@ -74,6 +75,11 @@ export class PopoverTrigger implements AfterViewInit, OnDestroy {
   @HostListener('contextmenu', ['$event'])
   contextMenu(event: Event) {
     if (event.defaultPrevented) return
+    this.popover.syncOptions()
+    if (this.popover.contextMenu) {
+      this.popover.contextMenu(event)
+      return
+    }
     this.popover.overlay.trigger.contextMenu(eventInfo(event))
   }
 }

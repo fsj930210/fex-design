@@ -6,6 +6,7 @@ export type {
   PopoverCloseAutoFocusEvent,
 } from '@fex-design/core/popover/types'
 export { PopoverTrigger } from './popover-trigger'
+export { POPOVER_BINDING, type PopoverBinding } from './context'
 export { PopoverPortal } from './popover-portal'
 export { PopoverContent } from './popover-content'
 export { PopoverArrow } from './popover-arrow'

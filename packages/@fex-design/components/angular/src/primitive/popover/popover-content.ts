@@ -1,8 +1,7 @@
 import {
   computed,
   input,
-  ChangeDetectionStrategy,
-  Component,
+  Directive,
   ElementRef,
   HostListener,
   inject,
@@ -13,13 +12,13 @@ import { popoverContentClassName } from '@fex-design/components-styles/popover'
 import { cn } from '@fex-design/utils'
 import { Popover } from './popover-root'
 import { eventInfo } from './event-info'
+import { POPOVER_BINDING, type PopoverBinding } from './context'
 
-@Component({
+@Directive({
   selector: 'div[popoverContent]',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    role: 'dialog',
+    '[attr.role]': 'role()',
     tabindex: '-1',
     'data-slot': 'popover-content',
     '[class]': 'hostClassName()',
@@ -35,12 +34,12 @@ import { eventInfo } from './event-info'
     '[attr.data-align]': 'popover.snapshot().align',
     '[attr.data-placement]': 'popover.snapshot().placement',
   },
-  template: '<ng-content />',
 })
 export class PopoverContent implements AfterViewInit, OnDestroy {
-  protected readonly popover = inject(Popover)
+  protected readonly popover: PopoverBinding = inject(POPOVER_BINDING, { optional: true }) ?? inject(Popover)
   private readonly elementRef = inject<ElementRef<HTMLDivElement>>(ElementRef)
   readonly element = this.elementRef.nativeElement
+  readonly role = input('dialog')
   readonly className = input('', { alias: 'class' })
   protected readonly hostClassName = computed(() => cn(popoverContentClassName(), this.className()))
 

@@ -10,7 +10,8 @@
     "vue": "@fex-design/vue/ui/menu",
     "solid": "@fex-design/solid/ui/menu",
     "svelte": "@fex-design/svelte/ui/menu",
-    "angular": "@fex-design/angular/ui/menu"
+    "angular": "@fex-design/angular/ui/menu",
+    "lit": "@fex-design/lit/ui/menu"
   },
   "props": [
     {

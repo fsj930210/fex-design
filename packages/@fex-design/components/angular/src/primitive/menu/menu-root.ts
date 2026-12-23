@@ -10,13 +10,16 @@ import {
   type OnInit,
 } from '@angular/core'
 import type { MenuLayout, MenuChangeInfo, MenuActivateInfo } from '@fex-design/core/menu/types'
-import { MENU_LEVEL } from './context'
+import { MENU_BINDING, MENU_LEVEL } from './context'
 import { useMenu } from './use-menu'
 @Component({
   selector: 'div[menuRoot]',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: MENU_LEVEL, useValue: undefined }],
+  providers: [
+    { provide: MENU_LEVEL, useValue: undefined },
+    { provide: MENU_BINDING, useFactory: () => inject(MenuRoot).binding.dom },
+  ],
   host: { '[style.display]': "'contents'" },
   template: '<ng-content />',
 })

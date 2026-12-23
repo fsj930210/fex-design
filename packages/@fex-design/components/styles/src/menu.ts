@@ -47,7 +47,7 @@ export const subMenuContentClassName = cva('flex min-w-0 flex-col gap-0.5 outlin
   defaultVariants: { inline: false },
 })
 export const menuItemIconClassName =
-  'inline-flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4'
+  'inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-4'
 export const subMenuBodyClassName = 'flex min-w-0 flex-col gap-0.5'
 export const menuItemLabelClassName = 'min-w-0 flex-1 truncate'
 export const menuItemSuffixClassName =

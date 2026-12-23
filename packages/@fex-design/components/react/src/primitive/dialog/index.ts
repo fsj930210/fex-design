@@ -18,6 +18,14 @@ export {
   type DialogFullscreenToggleProps,
 } from './dialog-fullscreen-toggle'
 export { useDialog } from './use-dialog'
+export {
+  dialogRequestHost,
+  alert,
+  confirm,
+  destroyAll,
+  type DialogStaticOptions,
+  type DialogRequestHandle,
+} from './dialog-static'
 export type {
   DialogChangeInfo,
   DialogOptions,

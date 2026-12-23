@@ -23,3 +23,11 @@ export type {
 } from '@fex-design/core/dialog/create-dialog-controller'
 
 export { DialogActions, type DialogActionsProps } from './dialog-actions'
+export {
+  dialogRequestHost,
+  alert,
+  confirm,
+  destroyAll,
+  type DialogStaticOptions,
+  type DialogRequestHandle,
+} from './dialog-static'

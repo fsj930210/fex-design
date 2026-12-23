@@ -15,3 +15,13 @@ export type {
 } from '@fex-design/core/dialog/create-dialog-controller'
 
 export { default as DialogActions } from './dialog-actions.svelte'
+export {
+  dialogRequestHost,
+  alert,
+  confirm,
+  destroyAll,
+  type DialogStaticOptions,
+  type DialogStaticContent,
+  type DialogStaticButtonProps,
+  type DialogRequestHandle,
+} from './dialog-static'

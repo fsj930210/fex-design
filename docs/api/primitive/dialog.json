@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/dialog",
     "solid": "@fex-design/solid/primitive/dialog",
     "svelte": "@fex-design/svelte/primitive/dialog",
-    "angular": "@fex-design/angular/primitive/dialog"
+    "angular": "@fex-design/angular/primitive/dialog",
+    "lit": "@fex-design/lit/primitive/dialog"
   },
   "props": [
     {

@@ -1,9 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common'
 import { Component, DestroyRef, inject, signal } from '@angular/core'
 import type { TemplateRef } from '@angular/core'
-import { DialogService, type DialogRequestHandle } from '@fex-design/angular/ui/dialog'
+import {
+  DialogService,
+  type DialogRequestHandle,
+  type DialogStaticOptions,
+} from '@fex-design/angular/ui/dialog'
 import { Button } from '@fex-design/angular/ui/button'
 type Mode = 'update' | 'destroy' | 'destroyAll'
+type StaticHandle = DialogRequestHandle<DialogStaticOptions>
 @Component({
   selector: 'dialog-methods-ui-example',
   standalone: true,
@@ -12,8 +17,8 @@ type Mode = 'update' | 'destroy' | 'destroyAll'
 })
 export class DialogMethodsExample {
   private readonly dialog = inject(DialogService)
-  private readonly active = new Set<DialogRequestHandle>()
-  private handles: DialogRequestHandle[] = []
+  private readonly active = new Set<StaticHandle>()
+  private handles: StaticHandle[] = []
   readonly feedback = signal('请选择一个操作')
   mode: Mode = 'update'
   constructor() {

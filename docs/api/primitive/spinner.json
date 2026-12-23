@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/spinner",
     "solid": "@fex-design/solid/primitive/spinner",
     "svelte": "@fex-design/svelte/primitive/spinner",
-    "angular": "@fex-design/angular/primitive/spinner"
+    "angular": "@fex-design/angular/primitive/spinner",
+    "lit": "@fex-design/lit/primitive/spinner"
   },
   "props": [],
   "events": [],
@@ -69,7 +70,11 @@
           "default": "md",
           "description": "Spinner 指示器尺寸。",
           "editor": "enum",
-          "options": ["sm", "md", "lg"]
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
         }
       ],
       "events": [],
@@ -84,7 +89,11 @@
               "default": "md",
               "description": "Spinner 指示器尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "className",
@@ -106,7 +115,11 @@
               "default": "md",
               "description": "Spinner 指示器尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "class",
@@ -128,7 +141,11 @@
               "default": "md",
               "description": "Spinner 指示器尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "class",
@@ -150,7 +167,11 @@
               "default": "md",
               "description": "Spinner 指示器尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "class",
@@ -172,7 +193,11 @@
               "default": "md",
               "description": "Spinner 指示器尺寸。",
               "editor": "enum",
-              "options": ["sm", "md", "lg"]
+              "options": [
+                "sm",
+                "md",
+                "lg"
+              ]
             },
             {
               "name": "class",

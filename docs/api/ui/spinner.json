@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/spinner",
     "solid": "@fex-design/solid/ui/spinner",
     "svelte": "@fex-design/svelte/ui/spinner",
-    "angular": "@fex-design/angular/ui/spinner"
+    "angular": "@fex-design/angular/ui/spinner",
+    "lit": "@fex-design/lit/ui/spinner"
   },
   "props": [
     {
@@ -24,7 +25,11 @@
       "default": "md",
       "description": "指示器尺寸。",
       "editor": "enum",
-      "options": ["sm", "md", "lg"]
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ]
     },
     {
       "name": "text",
@@ -132,7 +137,6 @@
       "title": "内容加载",
       "description": "控制内容区域的 loading 遮罩。"
     },
-
     {
       "id": "css-variables",
       "title": "CSS 变量",

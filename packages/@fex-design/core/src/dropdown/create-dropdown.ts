@@ -52,9 +52,11 @@ export function createDropdown(initial: DropdownOptions = {}, parent?: PopoverCo
   function popoverOptions(): PopoverOptions {
     return {
       ...options.popoverProps,
-      trigger: options.popoverProps?.trigger?.filter(
-        (trigger: string) => trigger !== 'context-menu',
-      ),
+      trigger: options.allowContextMenu
+        ? options.popoverProps?.trigger
+          ? [...options.popoverProps.trigger]
+          : undefined
+        : options.popoverProps?.trigger?.filter((trigger: string) => trigger !== 'context-menu'),
       isFocusWithin(element, content) {
         return Boolean(
           options.popoverProps?.isFocusWithin?.(element, content) ||

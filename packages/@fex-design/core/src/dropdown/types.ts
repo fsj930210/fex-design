@@ -2,7 +2,7 @@ import type { MenuOptions } from '../menu/types'
 import type { PopoverOptions } from '../popover/types'
 
 export type DropdownPopoverOptions = Omit<PopoverOptions, 'trigger'> & {
-  trigger?: Array<'click' | 'hover' | 'focus'> | undefined
+  trigger?: readonly ('click' | 'hover' | 'focus' | 'context-menu')[] | undefined
 }
 
 /** Menu and floating configuration are separated to keep their change events unambiguous. */
@@ -10,6 +10,8 @@ export interface DropdownOptions {
   popoverProps?: DropdownPopoverOptions | undefined
   menuProps?: Omit<MenuOptions, 'layout' | 'inlineAccordion'> | undefined
   closeOnSelect?: boolean | undefined
+  /** Internal composition flag used by ContextMenu to retain the context-menu trigger. */
+  allowContextMenu?: boolean | undefined
 }
 
 /** Public Root configuration; disclosure and activation events live directly on Root. */

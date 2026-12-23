@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/dropdown",
     "solid": "@fex-design/solid/primitive/dropdown",
     "svelte": "@fex-design/svelte/primitive/dropdown",
-    "angular": "@fex-design/angular/primitive/dropdown"
+    "angular": "@fex-design/angular/primitive/dropdown",
+    "lit": "@fex-design/lit/primitive/dropdown"
   },
   "props": [
     {

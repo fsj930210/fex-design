@@ -1,13 +1,23 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { tableRowClassName } from '@fex-design/components-styles/table'
 import { cn } from '@fex-design/utils'
+import { useAttrs, type ClassValue } from 'vue'
 
-defineOptions({ inheritAttrs: false })
-const props = defineProps<{ class?: string | undefined }>()
+defineOptions({ name: 'TableRow', inheritAttrs: false })
+const attrs = useAttrs()
+
+function restAttrs(): Record<string, unknown> {
+  const { class: _class, ...rest } = attrs
+  return rest
+}
 </script>
 
 <template>
-  <tr v-bind="$attrs" data-slot="table-row" :class="cn(tableRowClassName, props.class)">
+  <tr
+    data-slot="table-row"
+    v-bind="restAttrs()"
+    :class="cn(tableRowClassName, attrs.class as ClassValue)"
+  >
     <slot />
   </tr>
 </template>

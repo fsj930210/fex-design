@@ -1,0 +1,13 @@
+<div checkboxRoot>
+  <input
+    type="checkbox"
+    checkboxControl
+    [attr.aria-label]="label()"
+    [attr.title]="title()"
+    [disabled]="disabled()"
+    [checked]="ctx.table.getIsAllRowsSelected()"
+    [indeterminate]="ctx.table.getIsSomeRowsSelected() && !ctx.table.getIsAllRowsSelected()"
+    (change)="toggleAll($event)"
+  />
+  <span checkboxIndicator></span>
+</div>

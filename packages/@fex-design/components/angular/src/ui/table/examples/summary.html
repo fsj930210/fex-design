@@ -1,0 +1,10 @@
+<div class="w-full min-w-0 space-y-3">
+  <p class="text-xs text-muted-foreground">
+    合计行用 <code>TableFooter</code> + 普通 <code>TableRow</code> 表达（antd
+    <code>Summary.Row</code> 的等价物），<code>sticky</code> 让它吸在滚动区底部；
+    固定列的合计单元格用 <code>getTableColumnPinStyles(column)</code> 跟随偏移。
+  </p>
+  <div class="w-full min-w-0">
+    <div [table]="table" [scroll]="{ x: 940, y: 240 }" footerSticky [footer]="footer"></div>
+  </div>
+</div>

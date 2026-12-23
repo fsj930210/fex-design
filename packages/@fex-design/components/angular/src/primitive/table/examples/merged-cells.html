@@ -1,0 +1,40 @@
+<div class="w-full min-w-0">
+  <!-- 合并单元格只有靠完整网格才读得出跨行/跨列；顺带演示斑马纹。 -->
+  <div tableRoot border striped [scroll]="{ x: 560 }">
+    <thead tableHeader>
+      <tr tableRow>
+        <th tableHead rowspan="2">Name</th>
+        <th tableHead colspan="2">Contact</th>
+        <th tableHead rowspan="2">Status</th>
+      </tr>
+      <tr tableRow>
+        <th tableHead>Email</th>
+        <th tableHead>Phone</th>
+      </tr>
+    </thead>
+    <tbody tableBody>
+      <tr tableRow>
+        <td tableCell rowspan="2">Ada Lovelace</td>
+        <td tableCell [ellipsis]="true">ada@example.com</td>
+        <td tableCell>+44 20 7946 0958</td>
+        <td tableCell rowspan="2">active</td>
+      </tr>
+      <tr tableRow>
+        <td tableCell [ellipsis]="true">ada@work.example.com</td>
+        <td tableCell>+44 20 7946 1122</td>
+      </tr>
+      <tr tableRow>
+        <td tableCell>Grace Hopper</td>
+        <td tableCell [ellipsis]="true">grace@example.com</td>
+        <td tableCell>+1 202 555 0143</td>
+        <td tableCell>active</td>
+      </tr>
+      <tr tableRow>
+        <td tableCell>Alan Turing</td>
+        <td tableCell [ellipsis]="true">alan@example.com</td>
+        <td tableCell>+44 20 7946 2233</td>
+        <td tableCell>paused</td>
+      </tr>
+    </tbody>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+@if (canSort()) {
+  <!-- No `aria-pressed`: sorting is tri-state, not a toggle. State is carried by the icon and aria-label. -->
+  <button
+    button
+    type="button"
+    variant="text"
+    [attr.aria-label]="label()"
+    [class]="buttonClass()"
+    [style]="style()"
+    (click)="toggle($event)"
+  >
+    @if (customTemplate(); as custom) {
+      <ng-container [ngTemplateOutlet]="custom" [ngTemplateOutletContext]="{ $implicit: state() }" />
+    } @else if (customText() !== undefined) {
+      {{ customText() }}
+    } @else if (sorted() === 'asc') {
+      <svg arrowUpIcon class="size-4"></svg>
+    } @else if (sorted() === 'desc') {
+      <svg arrowDownIcon class="size-4"></svg>
+    } @else {
+      <svg chevronsUpDownIcon class="size-4"></svg>
+    }
+  </button>
+}

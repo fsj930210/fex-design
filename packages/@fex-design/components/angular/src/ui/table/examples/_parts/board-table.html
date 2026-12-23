@@ -1,0 +1,9 @@
+<section
+  class="min-w-0 flex-1 rounded-lg border p-3"
+  data-slot="sortable"
+  [tableSortableHost]="sortable()"
+  [sortableContainerId]="tableId()"
+>
+  <strong class="mb-2 block text-sm">{{ title() }}</strong>
+  <div [table]="table" [onRow]="rowProps" [onCell]="cellProps"></div>
+</section>

@@ -1,0 +1,36 @@
+<nav
+  paginationRoot
+  #bar="paginationRoot"
+  [total]="total()"
+  [page]="page()"
+  [pageSize]="pageSize()"
+  (change)="pageChange.emit({ page: $event.value.page, pageSize: $event.value.pageSize })"
+>
+  @let view = bar.snapshot();
+  @if (showTotal()) {
+    <span data-slot="pagination-total" [class]="totalClassName">
+      {{ view.labels.total(view.total) }}
+    </span>
+  }
+  <div paginationContent>
+    <button paginationNavigationButton direction="prev"></button>
+    @for (item of view.pages; track item.key) {
+      @if (item.type === 'page') {
+        <button paginationPageButton [page]="item.page">{{ item.page }}</button>
+      } @else {
+        <button paginationEllipsis></button>
+      }
+    }
+    <button paginationNavigationButton direction="next"></button>
+  </div>
+  @if (showSizeChanger()) {
+    <div paginationPageSizeSelect [options]="pageSizeOptions()"></div>
+  }
+  @if (showQuickJumper()) {
+    <div data-slot="pagination-jumper" [class]="jumperClassName">
+      <span>{{ view.labels.jumpPrefix }}</span>
+      <div paginationQuickJumper></div>
+      <span>{{ view.labels.jumpSuffix }}</span>
+    </div>
+  }
+</nav>

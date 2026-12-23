@@ -1,0 +1,47 @@
+<div class="w-full min-w-0 space-y-3">
+  <button button variant="outlined" (click)="virtualBody.scrollToIndex(500, { align: 'start' })">
+    滚到第 500 行
+  </button>
+  <!-- 还是一个 <table>：表头在外层照常渲染并吸顶，只有表体换成虚拟化行。 -->
+  <div class="w-full min-w-0">
+    <div tableRoot [scroll]="{ y: 320 }">
+      <colgroup tableColGroup [columns]="leafColumns()"></colgroup>
+      <thead tableHeader>
+        @for (group of headerGroups(); track group.id) {
+          <tr tableRow>
+            @for (header of group.headers; track header.id) {
+              <th tableHead [attr.colSpan]="header.colSpan">
+                @if (!header.isPlaceholder) {
+                  <ng-template [flexRenderHeader]="header" let-headerValue>{{ headerValue }}</ng-template>
+                }
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+      <tbody
+        tableVirtualBody
+        #virtualBody="tableVirtualBody"
+        [items]="tableRows()"
+        [columnCount]="leafColumns().length"
+        [getItemKey]="itemKey"
+      >
+        <ng-template let-row>
+          <tr tableRow>
+            @for (cell of visibleCells(row); track cell.id) {
+              <td tableCell>
+                <ng-template [flexRenderCell]="cell" let-cellValue>{{ cellValue }}</ng-template>
+              </td>
+            }
+          </tr>
+        </ng-template>
+      </tbody>
+    </div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    {{ rowCount }} 行数据，DOM 里只有可视区间的行：`TableVirtualBody` 用 TanStack Virtual
+    算出可视区间，未渲染的行由上下两条占位行撑出高度，列宽、表头吸附、pinned
+    单元格都还是原生表格布局。定位某一行要用 `ref.scrollToIndex`（虚拟化接管可视区间，直接改
+    `scrollTop` 会被下一帧纠正）。
+  </p>
+</div>

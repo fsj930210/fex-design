@@ -1,0 +1,68 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex flex-wrap items-center gap-3 text-xs">
+    <span
+      tableColumnsPanel
+      [table]="table"
+      [showCheckbox]="false"
+      (change)="setColumnOrder($event)"
+    ></span>
+    <div checkbox [checked]="restrictPinnedCrossing()" (onChange)="setRestrictPinnedCrossing($event)">
+      限制跨越固定区
+    </div>
+    <div checkbox [checked]="restrictGroupSplitting()" (onChange)="setRestrictGroupSplitting($event)">
+      限制拆分分组
+    </div>
+    <span class="ms-2 text-muted-foreground">跨区语义</span>
+    <div
+      radioGroup
+      orientation="horizontal"
+      class="w-fit gap-3"
+      [value]="crossZoneMode()"
+      (onChange)="setCrossZoneMode($event.value)"
+    >
+      <div radio value="insert">插入式（ag-grid）</div>
+      <div radio value="swap">交换式</div>
+    </div>
+  </div>
+  <p class="text-xs text-muted-foreground">{{ message() }}</p>
+
+  <div class="w-full min-w-0">
+    <div
+      [table]="table"
+      [tableSortableHost]="binding"
+      [scroll]="{ x: 680 }"
+      [onHeaderCell]="headerProps"
+      [onCell]="cellProps"
+    ></div>
+  </div>
+
+  @if (binding.snapshot().activeId; as activeId) {
+    <div
+      columnDragOverlay
+      [overlayTable]="table"
+      [columnId]="activeId"
+      [overlayStyle]="binding.getOverlayStyle()"
+    ></div>
+  }
+
+  <ul class="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
+    <li>
+      <strong class="text-foreground">限制跨越固定区</strong>：勾选时列不能跨左侧固定区 / 中间滚动区 / 右侧固定区移动；取消后可拖入任意区，固定归属跟随落点。
+    </li>
+    <li>
+      <strong class="text-foreground">限制拆分分组</strong>：勾选时同一分组的叶列必须相邻（status 插进 Identity 组内会被拒绝）；取消后可拆开分组。
+    </li>
+    <li>
+      <strong class="text-foreground">跨区语义</strong>：insert 拖进哪个区就加入哪个区；swap 让被拖列与落点列互换位置与固定归属（例如 status 换到 name 的位置后 status 变固定、name 变回不固定）。
+    </li>
+    <li>
+      <strong class="text-foreground">实时预览</strong>：拖拽中 previewItems 作为受控 columnOrder / columnPinning，表头与表体一起按预览顺序重排，FLIP motion 负责动画，松手才提交最终顺序。
+    </li>
+    <li>
+      <strong class="text-foreground">分组 + 固定</strong>：Identity 组的 name 固定在左侧、department 留在中间，组头在两段各出现一次；顺序由 columnPinning 与 columnOrder 共同决定。
+    </li>
+    <li>
+      <strong class="text-foreground">开关来源</strong>：以上限制都是示例自己实现的落点校验（canReorderColumnIds 写在示例 helper 里），组件本身不内建固定区或分组限制。
+    </li>
+  </ul>
+</div>

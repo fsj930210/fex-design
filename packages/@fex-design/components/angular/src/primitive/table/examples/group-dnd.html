@@ -1,0 +1,56 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex flex-wrap items-center gap-4 text-xs">
+    <label class="inline-flex items-center gap-2">
+      <div checkboxRoot>
+        <input
+          checkboxControl
+          type="checkbox"
+          [checked]="grouped()"
+          (change)="setGrouped($event)"
+        /><span checkboxIndicator></span>
+      </div>
+      按分组整组拖拽
+    </label>
+    <span class="text-muted-foreground">
+      {{ grouped() ? '当前：Identity / Metrics 整组作为拖拽单元' : '当前：每列都是独立拖拽单元' }}
+    </span>
+  </div>
+  <p class="text-xs text-muted-foreground">{{ message() }}</p>
+
+  <div class="w-full min-w-0" [tableSortableHost]="binding">
+    <div
+      tableExampleRender
+      [table]="table"
+      [scroll]="{ x: 760 }"
+      [getHeaderProps]="getHeaderProps"
+      [getCellProps]="getCellProps"
+    ></div>
+  </div>
+
+  @if (activeBlock(); as block) {
+    <div
+      blockDragOverlay
+      [overlayTable]="table"
+      [block]="block"
+      [overlayStyle]="binding.getOverlayStyle()"
+    ></div>
+  }
+
+  <ul class="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
+    <li>
+      <strong class="text-foreground">整组交换</strong>：items 是「块」——Identity（Name + Department）、Metrics（Progress +
+      Level）各是一块，Status / Email 各是一块。拖动 Identity 分组表头，它带着两个叶列一起跟目标块交换，表头与表体同步飞。
+    </li>
+    <li>
+      <strong class="text-foreground">把手归属</strong>：分组块把拖拽把手绑在分组表头（colSpan
+      那一行），组内叶表头不重复绑定；独立列绑在自己的叶表头。这样一块只有一个拖拽源。
+    </li>
+    <li>
+      <strong class="text-foreground">按设置决定</strong>：关闭「按分组整组拖拽」后，块退化为六个独立叶列，行为与普通列排序一致；切换时按当前列位置重排，不会重置顺序。
+    </li>
+    <li>
+      <strong class="text-foreground">跟手预览</strong>：整组拖动时 overlay 渲染分组表头 +
+      组内每个叶列的表头和每一行的单元格，原位置整块留空，不会像「标签在飘、表体空一块」。
+    </li>
+  </ul>
+</div>

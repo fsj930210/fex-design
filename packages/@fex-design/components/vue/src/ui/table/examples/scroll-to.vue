@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import { ref, shallowRef } from 'vue'
+import { ExampleFrame, scrollToData, type ScrollToRow } from './_table-example-utils'
+import {
+  Table,
+  defaultTableFeatures,
+  useTable,
+  type ColumnDef,
+  type TableHandle,
+} from '@fex-design/vue/ui/table'
+import { Button } from '@fex-design/vue/ui/button'
+
+const columns: ColumnDef<typeof defaultTableFeatures, ScrollToRow>[] = [
+  { accessorKey: 'name', header: 'Name', size: 230 },
+  { accessorKey: 'department', header: 'Department', size: 190 },
+  { accessorKey: 'role', header: 'Role', size: 210 },
+  { accessorKey: 'email', header: 'Email', size: 300 },
+  { accessorKey: 'location', header: 'Location', size: 190 },
+  { accessorKey: 'status', header: 'Status', size: 150 },
+  { accessorKey: 'started', header: 'Started', size: 180 },
+  {
+    accessorKey: 'progress',
+    header: 'Progress',
+    size: 150,
+    meta: { align: 'end' },
+    cell: ({ getValue }) => `${getValue<number>()}%`,
+  },
+]
+
+// 列宽合计 1600：比文档正文宽，横向才有真实的可滚区间——`scrollTo` 只能滚到内容边界，
+// 内容不比容器宽时 `scrollLeft` 永远是 0，按钮看起来就像"没反应"。
+const CONTENT_WIDTH = 1600
+// 行高由 density 决定，这里固定 40px（md），用来把「第 N 行」换算成 scrollTop。
+const ROW_HEIGHT = 40
+
+const table = useTable({ data: scrollToData, columns, getRowId: (row) => row.id })
+const position = ref({ top: 0, left: 0 })
+// 组件的模板 ref 暴露 TableHandle 命令式方法，不必也不该去拿内部滚动视口。
+const tableRef = shallowRef<TableHandle | null>(null)
+function setPosition(next: { top: number; left: number; max: number }) {
+  position.value = next
+}
+const scrollToRow = (index: number) =>
+  tableRef.value?.scrollTo({ top: index * ROW_HEIGHT, behavior: 'smooth' })
+// 滚到边界用有限大数 Number.MAX_SAFE_INTEGER，浏览器会 clamp；别用 Infinity，Chromium 会当成 0。
+const scrollToEdge = (edge: 'top' | 'bottom' | 'start' | 'end') => {
+  const targets = {
+    top: { top: 0 },
+    bottom: { top: Number.MAX_SAFE_INTEGER },
+    start: { left: 0 },
+    end: { left: Number.MAX_SAFE_INTEGER },
+  } as const
+  tableRef.value?.scrollTo({ ...targets[edge], behavior: 'smooth' })
+}
+</script>
+
+<template>
+  <div class="w-full min-w-0 space-y-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <Button variant="outlined" @click="scrollToEdge('top')"> 回到顶部 </Button>
+      <Button variant="outlined" @click="scrollToRow(20)"> 滚到第 20 行 </Button>
+      <Button variant="outlined" @click="scrollToEdge('bottom')"> 滚到底部 </Button>
+      <Button variant="outlined" @click="scrollToEdge('start')"> 滚到最左列 </Button>
+      <Button variant="outlined" @click="scrollToEdge('end')"> 滚到最右列 </Button>
+      <span class="text-xs text-muted-foreground">
+        scrollTop {{ Math.round(position.top) }} / scrollLeft {{ Math.round(position.left) }}
+      </span>
+    </div>
+    <ExampleFrame>
+      <Table
+        ref="tableRef"
+        :table="table"
+        :scroll="{ x: CONTENT_WIDTH, y: 240 }"
+        :on-scroll="setPosition"
+      />
+    </ExampleFrame>
+    <p class="text-xs text-muted-foreground">按钮在表格外面：表格根节点的 ref 暴露 scrollTo() 就能翻页回顶、定位某行，不必把控件塞进表头，也不接触内部视口；滚到边界传 Number.MAX_SAFE_INTEGER 即可，浏览器会 clamp；Infinity 在 Chromium 会被当成 0。滚动位置从 onScroll 读。虚拟化时行位置用虚拟表体的 ref.scrollToIndex。</p>
+  </div>
+</template>

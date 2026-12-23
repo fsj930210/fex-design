@@ -1,0 +1,9 @@
+<div class="w-full min-w-0 space-y-3">
+  <p class="text-xs text-muted-foreground">
+    传 <code>children</code> 字段的树：<code>getSubRows</code> 交给 TanStack，<code>initialState.expanded</code> 决定默认展开几层（这里是第一层）。展开列自动插入到最前，
+    子行按 <code>row.depth</code> 缩进。
+  </p>
+  <div class="w-full min-w-0">
+    <div [table]="table"></div>
+  </div>
+</div>

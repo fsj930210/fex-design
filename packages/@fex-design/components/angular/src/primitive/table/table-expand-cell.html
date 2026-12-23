@@ -1,0 +1,15 @@
+@if (ctx.row.getCanExpand()) {
+<button
+  type="button"
+  [attr.aria-label]="ariaLabel() + ' ' + ctx.row.id"
+  [attr.aria-expanded]="ctx.row.getIsExpanded()"
+  class="grid size-7 place-items-center rounded-sm text-muted-foreground transition-colors hover:bg-muted-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50"
+  (click)="toggle()"
+>
+  @if (ctx.row.getIsExpanded()) {
+  <svg chevronDownIcon class="size-4"></svg>
+  } @else {
+  <svg chevronRightIcon class="size-4"></svg>
+  }
+</button>
+}

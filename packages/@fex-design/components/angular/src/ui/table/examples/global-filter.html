@@ -1,0 +1,19 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="w-full min-w-0">
+    <ng-template #toolbar>
+      <div
+        input
+        class="max-w-xs"
+        [value]="value()"
+        placeholder="搜索所有列…"
+        (input)="value.set($any($event.target).value)"
+      ></div>
+    </ng-template>
+    <div [table]="table" [toolbar]="toolbar"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    顶部输入框调用 <code>table.setGlobalFilter</code>，一次输入同时匹配全部四列。全局筛选与列筛选共用
+    <code>manualFiltering</code>：本地演示设为 <code>false</code>，服务端模式由默认
+    <code>true</code> 接管并把筛选条件经 <code>onColumnFiltersChange</code> 发出。
+  </p>
+</div>

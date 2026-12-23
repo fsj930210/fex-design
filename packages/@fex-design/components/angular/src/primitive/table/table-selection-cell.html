@@ -1,0 +1,19 @@
+@if (type() === 'checkbox') {
+<div checkboxRoot>
+  <input
+    type="checkbox"
+    checkboxControl
+    [attr.aria-label]="label()"
+    [attr.title]="title()"
+    [disabled]="disabled()"
+    [checked]="ctx.row.getIsSelected()"
+    [indeterminate]="ctx.row.getIsSomeSelected() && !ctx.row.getIsSelected()"
+    (change)="toggle($event)"
+  />
+  <span checkboxIndicator></span>
+</div>
+} @else {
+<div radioGroup orientation="horizontal" [attr.aria-label]="ariaLabel()" [value]="radioValue()" [disabled]="disabled()" (onChange)="select()">
+  <button radio [value]="ctx.row.id" [attr.aria-label]="label()" [attr.title]="title()"></button>
+</div>
+}

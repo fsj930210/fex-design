@@ -1,0 +1,22 @@
+<div class="space-y-3">
+  <div class="flex flex-wrap items-center gap-4">
+    <div
+      radioGroup
+      orientation="horizontal"
+      class="w-fit gap-3"
+      [value]="type()"
+      (onChange)="setType($event.value)"
+    >
+      <div radio value="checkbox">Checkbox</div>
+      <div radio value="radio">radio</div>
+    </div>
+    <div checkbox [checked]="hideSelectAll()" (onChange)="setHideSelectAll($event)">隐藏表头全选</div>
+  </div>
+  <div class="w-full min-w-0">
+    <div [table]="table"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    Selected: {{ selectedLabel() }}。有行禁选时全选容易误读，<code>hideSelectAll</code> 只保留行内勾选；默认会剪掉不在当前
+    data 里的选中 key，跨页保留选中项显式传 <code>preserveSelectedRowKeys: true</code>。
+  </p>
+</div>

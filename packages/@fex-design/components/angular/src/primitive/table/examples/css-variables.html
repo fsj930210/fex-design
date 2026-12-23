@@ -1,0 +1,25 @@
+<div class="w-full min-w-0 space-y-4">
+  <p class="text-xs text-muted-foreground">
+    外观值都走 <code>var(--table-…, 默认值)</code>，默认值就是原先的硬编码值，不设变量时表现不变。下面的例子在容器上覆盖几个变量，表头、单元格、圆角会从同一作用域继承。
+  </p>
+  <div class="space-y-2">
+    <p [class]="sectionTitleClassName">默认变量</p>
+    <div class="w-full min-w-0">
+      <div tableExampleRender [table]="table" [border]="true" [striped]="true"></div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p [class]="sectionTitleClassName">
+      覆盖变量：行高 48、横向内边距 16、靛蓝边框与表头底色、12px 圆角
+    </p>
+    <div class="w-full min-w-0">
+      <div
+        tableExampleRender
+        [table]="table"
+        [border]="true"
+        [striped]="true"
+        [className]="customVariables"
+      ></div>
+    </div>
+  </div>
+</div>

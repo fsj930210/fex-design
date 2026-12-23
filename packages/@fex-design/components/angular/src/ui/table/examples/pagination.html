@@ -1,0 +1,13 @@
+<div class="w-full min-w-0">
+  <div
+    [table]="table"
+    [pagination]="{
+      total: total,
+      pageSizeOptions: [5, 10, 20],
+      showSizeChanger: true,
+      showTotal: true,
+      showQuickJumper: true,
+    }"
+    [scroll]="{ x: 560 }"
+  ></div>
+</div>

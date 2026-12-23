@@ -1,0 +1,12 @@
+<div class="w-full min-w-0 space-y-2">
+  <p class="text-xs text-muted-foreground">{{ lastAction() }}</p>
+  <div class="w-full min-w-0">
+    <div tableExampleRender [table]="table" [headerMenu]="headerMenu"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    菜单项：Sort 子菜单（无排序 / 升序 / 降序，图标与表头排序按钮一致）、Pin column 子菜单（No
+    Pin / Pin Left / Pin
+    Right，当前项禁用）、左右移动、显隐子菜单、Autosize、重置尺寸、重置列。右键整块表头即可触发，也支持
+    Shift + F10 / ContextMenu 键。
+  </p>
+</div>

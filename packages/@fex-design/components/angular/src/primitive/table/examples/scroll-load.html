@@ -1,0 +1,15 @@
+<div class="w-full min-w-0 space-y-2">
+  <div class="w-full min-w-0">
+    <div
+      tableExampleRender
+      [table]="table"
+      [scroll]="{ y: 240 }"
+      [loading]="loading()"
+      (scrollChange)="handleScroll($event)"
+    ></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    滚动到底部 40px 内触发加载，延迟 400ms 模拟请求；已加载 {{ rows().length }}/40
+    行。onScroll 提供 top / max，触底阈值与 hasMore 是业务判断。
+  </p>
+</div>

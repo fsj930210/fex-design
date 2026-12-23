@@ -1,0 +1,20 @@
+@if (canFilter()) {
+  <button
+    button
+    type="button"
+    variant="text"
+    [attr.aria-label]="label()"
+    [attr.data-active]="active() || null"
+    [class]="buttonClass()"
+    [style]="style()"
+    (click)="onClick()"
+  >
+    @if (customTemplate(); as custom) {
+      <ng-container [ngTemplateOutlet]="custom" />
+    } @else if (customText() !== undefined) {
+      {{ customText() }}
+    } @else {
+      <svg funnelIcon [class]="iconClass()"></svg>
+    }
+  </button>
+}

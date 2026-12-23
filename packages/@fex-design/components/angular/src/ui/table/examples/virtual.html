@@ -1,0 +1,11 @@
+<div class="w-full min-w-0 space-y-3">
+  <button button variant="outlined" (click)="scrollToRow(500)">滚到第 500 行</button>
+  <div class="w-full min-w-0">
+    <div #tableRef="table" [table]="table" virtual [scroll]="{ y: 320 }"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    {{ rowCount }} 行数据，DOM 里只有可视区间的行：<code>virtual</code> 让表体交给 TanStack Virtual
+    计算可视区间，未渲染的行由上下占位撑出高度，列宽、表头吸附、pinned
+    单元格都还是原生表格布局。 定位某一行用组件句柄的 <code>scrollTo</code>，不接触内部视口。
+  </p>
+</div>

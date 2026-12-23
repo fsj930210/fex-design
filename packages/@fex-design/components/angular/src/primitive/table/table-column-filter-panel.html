@@ -1,0 +1,77 @@
+@if (visible()) {
+  <div popoverRoot #popover="popover" [placement]="placement()">
+    <button
+      button
+      popoverTrigger
+      type="button"
+      variant="text"
+      [attr.aria-label]="triggerLabel()"
+      [attr.data-active]="active() || null"
+      [class]="triggerClass()"
+      [style]="styles()?.trigger"
+    >
+      @if (customTrigger(); as custom) {
+        <ng-container [ngTemplateOutlet]="custom" />
+      } @else if (customTriggerText() !== undefined) {
+        {{ customTriggerText() }}
+      } @else {
+        <svg funnelIcon [class]="filterIconClass(active())"></svg>
+      }
+    </button>
+    <!-- Portalled: TableRoot scrolls inside overflow:auto, so an in-place popover would be clipped. -->
+    <ng-template popoverPortal>
+      <div popoverContent [class]="contentClass()" [style]="styles()?.content">
+        @if (meta(); as filterMeta) {
+          @if (filterMeta.type === 'custom') {
+            @if (filterMeta.popup; as popup) {
+              <ng-container
+                [ngTemplateOutlet]="popup"
+                [ngTemplateOutletContext]="popupContext()"
+              />
+            }
+          } @else if (filterMeta.type === 'input') {
+            <div
+              inputRoot
+              [value]="inputValue()"
+              [class]="classNames()?.input"
+              [style]="styles()?.input"
+              (change)="onInputChange($event)"
+            >
+              <input
+                inputControl
+                aria-label="Filter value"
+                placeholder="Filter"
+                (keydown)="onInputKeydown($event)"
+              />
+            </div>
+          } @else {
+            <div
+              selectRoot
+              [popover]="false"
+              [multiple]="multiple()"
+              [options]="selectOptions()"
+              [value]="selectedValues()"
+              (change)="onSelectChange($event.value, popover)"
+            >
+              <div
+                selectContent
+                class="min-w-0 max-h-none z-auto rounded-none border-0 bg-transparent p-0 shadow-none"
+                [listProps]="listProps()"
+              >
+                <div selectList [class]="listProps().class" [style]="styles()?.list">
+                  <ng-template #option let-item>
+                    @if (labelTemplateFor(item.value); as labelTpl) {
+                      <ng-container [ngTemplateOutlet]="labelTpl" />
+                    } @else {
+                      {{ labelTextFor(item.value) }}
+                    }
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </ng-template>
+  </div>
+}

@@ -1,0 +1,6 @@
+<div class="w-full min-w-0 space-y-4">
+  <p class="text-xs text-muted-foreground">meta.ellipsis 让该列的单元格在超出列宽时截断为 …，并把完整文本放进 title（hover 可见）。裁剪边界来自固定列宽：table-fixed + TableColGroup，所以拖窄窗口时省略会跟着列宽走；在列定义上声明 meta.ellipsis 即可。Tags 列用的是 &#123; ellipsis: &#123; title: false &#125; &#125;：只截断不给 title（hover 无原生提示），完整值改由项目 Tooltip 之类的部件给；getTableColumnEllipsisTitle(column) 读同一个开关。</p>
+  <div class="w-full min-w-0">
+    <div tableExampleRender [table]="table" [scroll]="{ x: 880 }"></div>
+  </div>
+</div>

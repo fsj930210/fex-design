@@ -1,0 +1,29 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex gap-4">
+    <board-table
+      tableId="backlog"
+      title="待处理"
+      [rows]="previewBoard().backlog ?? []"
+      [sortable]="binding"
+    />
+    <board-table
+      tableId="done"
+      title="已完成"
+      [rows]="previewBoard().done ?? []"
+      [sortable]="binding"
+    />
+  </div>
+  @if (activeId(); as id) {
+    <div
+      rowDragOverlay
+      [overlayTable]="overlayTable"
+      [rowId]="id"
+      [overlayStyle]="binding.getOverlayStyle()"
+    ></div>
+  }
+  <p class="text-xs text-muted-foreground">
+    两个表共享同一个 <code>useSortable</code> 实例，每个表是一个 sortable 容器（containerId =
+    表名）。 跨表拖动由 core 的跨容器 splice 移动统一处理：<code>previewItems</code> 在拖拽中实时重排两表，
+    跟随指针的浮层复刻整行；<code>onChange</code> 在松手时一次性提交完整分表顺序。
+  </p>
+</div>

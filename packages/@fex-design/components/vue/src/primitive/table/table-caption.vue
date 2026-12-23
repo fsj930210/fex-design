@@ -1,16 +1,22 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { tableCaptionClassName } from '@fex-design/components-styles/table'
 import { cn } from '@fex-design/utils'
+import { useAttrs, type ClassValue } from 'vue'
 
-defineOptions({ inheritAttrs: false })
-const props = defineProps<{ class?: string | undefined }>()
+defineOptions({ name: 'TableCaption', inheritAttrs: false })
+const attrs = useAttrs()
+
+function restAttrs(): Record<string, unknown> {
+  const { class: _class, ...rest } = attrs
+  return rest
+}
 </script>
 
 <template>
   <caption
-    v-bind="$attrs"
     data-slot="table-caption"
-    :class="cn(tableCaptionClassName, props.class)"
+    v-bind="restAttrs()"
+    :class="cn(tableCaptionClassName, attrs.class as ClassValue)"
   >
     <slot />
   </caption>

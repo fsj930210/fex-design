@@ -1,136 +1,141 @@
-import {
-  tableBodyClassName,
-  tableCaptionClassName,
-  tableCellClassName,
-  tableClassName,
-  tableContainerClassName,
-  tableFooterClassName,
-  tableHeadClassName,
-  tableHeaderClassName,
-  tableRowClassName,
-} from '@fex-design/components-styles/table'
-import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { createHostClassName } from '@fex-design/angular/signals/host-class'
+export type {
+  ColumnDef,
+  RowData,
+  TableFeatures,
+  AngularTable,
+  SortingState,
+  ColumnFiltersState,
+  ColumnVisibilityState,
+  ColumnOrderState,
+  ColumnSizingState,
+  ColumnPinningState,
+  RowPinningState,
+  RowSelectionState,
+  ExpandedState,
+  GroupingState,
+  PaginationState,
+  CellSelectionState,
+  HeaderContext,
+  OnChangeFn,
+} from '@tanstack/angular-table'
+// 这版 TanStack v9 没有 `ColumnResizingState` 类型名，取 core 按官方 `columnResizingState`
+// 起的别名，保持入口类型清单与其它框架一致。
+export type { ColumnResizingState } from '@fex-design/core/table/features/column-sizing'
 
-@Component({
-  selector: 'fex-table-container',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'containerClassName', 'data-slot': 'table-container' },
-  template: '<ng-content />',
-})
-export class TableContainer {
-  protected readonly containerClassName = tableContainerClassName
-}
-
-@Component({
-  selector: 'table[fexTable]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table',
-  },
-  template: '<ng-content />',
-})
-export class Table {
-  protected readonly hostClassName = createHostClassName(tableClassName)
-}
-
-@Component({
-  selector: 'thead[fexTableHeader]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-header',
-  },
-  template: '<ng-content />',
-})
-export class TableHeader {
-  protected readonly hostClassName = createHostClassName(tableHeaderClassName)
-}
-
-@Component({
-  selector: 'tbody[fexTableBody]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-body',
-  },
-  template: '<ng-content />',
-})
-export class TableBody {
-  protected readonly hostClassName = createHostClassName(tableBodyClassName)
-}
-
-@Component({
-  selector: 'tfoot[fexTableFooter]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-footer',
-  },
-  template: '<ng-content />',
-})
-export class TableFooter {
-  protected readonly hostClassName = createHostClassName(tableFooterClassName)
-}
-
-@Component({
-  selector: 'tr[fexTableRow]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-row',
-  },
-  template: '<ng-content />',
-})
-export class TableRow {
-  protected readonly hostClassName = createHostClassName(tableRowClassName)
-}
-
-@Component({
-  selector: 'th[fexTableHead]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-head',
-  },
-  template: '<ng-content />',
-})
-export class TableHead {
-  protected readonly hostClassName = createHostClassName(tableHeadClassName)
-}
-
-@Component({
-  selector: 'td[fexTableCell]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-cell',
-  },
-  template: '<ng-content />',
-})
-export class TableCell {
-  protected readonly hostClassName = createHostClassName(tableCellClassName)
-}
-
-@Component({
-  selector: 'caption[fexTableCaption]',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'hostClassName()',
-    'data-slot': 'table-caption',
-  },
-  template: '<ng-content />',
-})
-export class TableCaption {
-  protected readonly hostClassName = createHostClassName(tableCaptionClassName)
-}
+export { useTable, defaultFeatureSet, defaultTableFeatures } from './use-table'
+// 与 React 入口的差异：Angular 没有 `useSortable` hook，拖拽协议以 `useSortable`
+// + `SortableContextValue` + `SORTABLE_CONTEXT` 暴露（来自 primitive/sortable）。
+export { useSortable, SORTABLE_CONTEXT } from '@fex-design/angular/primitive/sortable'
+export type {
+  SortableBinding,
+  SortableContextValue,
+} from '@fex-design/angular/primitive/sortable'
+export type {
+  UseTableOptions,
+  SpecialColumnConfig,
+  SpecialColumnPosition,
+} from './use-table'
+export { FlexRender, FlexRenderCell, FlexRenderDirective, flexRenderComponent } from './use-table'
+export {
+  TableRoot,
+  type TableLoadingProps,
+  type TableProps,
+  type TableRootProps,
+  type TableScrollOptions,
+  type TableStickyOptions,
+} from './table-root'
+export { TableHeader, type TableHeaderProps } from './table-header'
+export { TableBody, type TableBodyProps } from './table-body'
+export { TableFooter, type TableFooterProps } from './table-footer'
+export { TableRow, type TableRowProps } from './table-row'
+export { TableHead, type TableHeadProps } from './table-head'
+export { TableCell, type TableCellProps } from './table-cell'
+export { TableCaption, type TableCaptionProps } from './table-caption'
+export type { TableColumnAlign } from './helpers/table-align'
+export {
+  createSelectionColumn,
+  type SelectionColumnOptions,
+  type SelectionRowInfo,
+  type SelectionCheckboxProps,
+  type TableSelectionColumnConfig,
+} from './selection-column'
+export {
+  createExpandColumn,
+  type ExpandColumnOptions,
+  type TableExpandColumnConfig,
+} from './expand-column'
+export { createRowNumberColumn, type RowNumberColumnOptions } from './row-number-column'
+export { getTableRowIndentStyle, type TableRowIndentOptions } from './helpers/table-row-indent'
+export { TableColumnsPanel, type TableColumnsPanelProps } from './table-columns-panel'
+export {
+  TableVirtualBody,
+  type TableVirtualBodyHandle,
+  type TableVirtualBodyProps,
+} from './table-virtual-body'
+export { TableColumnVirtualizer } from './table-column-virtualizer'
+export {
+  injectTableColumnVirtual,
+  type UseTableColumnVirtualOptions,
+} from './helpers/table-column-virtual'
+export { TableViewport, type TableViewportProps } from './table-viewport'
+export {
+  getTableColumnPinStyles,
+  getTableHeaderLeafColumns,
+  getTableHeaderPinPosition,
+  getTableHeaderPinStyles,
+  type TablePinPosition,
+  type TablePinnedColumnLike,
+  type TablePinnedHeaderLike,
+} from './helpers/table-pinning'
+export {
+  getTableColumnAlignClassName,
+  getTableColumnEllipsis,
+  getTableColumnEllipsisTitle,
+  getTableLeafColumns,
+  getTableOrderedLeafColumns,
+  getTableVisibleCells,
+  type TableColumnEllipsisOptions,
+} from './helpers/table-columns'
+export {
+  TableColumnResizeHandle,
+  type TableColumnResizeHandleProps,
+} from './table-column-resize-handle'
+export {
+  TableColumnFilterPanel,
+  type TableColumnFilterPopupProps,
+  type TableColumnFilterPanelClassNames,
+  type TableColumnFilterPanelStyles,
+  type TableColumnFilterMeta,
+  type TableColumnFilterOption,
+  type TableColumnFilterPanelProps,
+  type TableColumnFilterType,
+} from './table-column-filter-panel'
+export {
+  TableColumnFilterTrigger,
+  TableColumnSortButton,
+  type TableColumnFilterTriggerProps,
+  type TableColumnSortButtonProps,
+  type TableSortDirection,
+  type TableSortState,
+} from './table-column-controls'
+export type { TableColumnControlIcon } from './table-column-sort-button'
+export { useTableScrollViewport, type TableScrollToOptions } from './helpers/table-scroll-context'
+export {
+  TableColumnContextMenu,
+  TableColumnMenu,
+  type TableColumnContextMenuCustomItem,
+  type TableColumnContextMenuItem,
+  type TableColumnContextMenuProps,
+  type TableColumnMenuProps,
+} from './table-column-context-menu'
+export {
+  TableColumnMenuContent,
+  type TableColumnMenuContentProps,
+  type TableColumnMenuItem,
+} from './table-column-menu-content'
+export {
+  defaultColumnMenuActions,
+  type TableColumnMenuAction,
+  type TableColumnMenuActionContext,
+  type TableColumnMenuActionKey,
+} from './table-column-menu-actions'

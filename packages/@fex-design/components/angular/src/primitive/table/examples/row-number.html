@@ -1,0 +1,23 @@
+<div class="w-full min-w-0 space-y-3">
+  <div radioGroup class="w-fit gap-3" orientation="horizontal" [value]="scope()" (onChange)="setScope($event.value)">
+    <label class="inline-flex items-center gap-2 text-sm">
+      <button radio value="page"></button>
+      当页序号
+    </label>
+    <label class="inline-flex items-center gap-2 text-sm">
+      <button radio value="all"></button>
+      全量序号
+    </label>
+  </div>
+  <div class="w-full min-w-0">
+    <div tableExampleRender [table]="table" [scroll]="{ x: 560 }"></div>
+  </div>
+  <nav
+    tablePaginationBar
+    [total]="total"
+    [page]="pagination().pageIndex + 1"
+    [pageSize]="pagination().pageSize"
+    (pageChange)="changePage($event)"
+  ></nav>
+  <p class="text-xs text-muted-foreground">createRowNumberColumn 默认表头「序号」、当页从 1 重新数；scope: 'all' 跨页连续。排序、筛选后都按当前显示顺序重排，编号不跟原始数据下标走。</p>
+</div>

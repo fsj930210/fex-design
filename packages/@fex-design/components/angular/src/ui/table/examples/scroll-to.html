@@ -1,0 +1,21 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex flex-wrap items-center gap-2">
+    <button button variant="outlined" (click)="scrollToEdge('top')">回到顶部</button>
+    <button button variant="outlined" (click)="scrollToRow(20)">滚到第 20 行</button>
+    <button button variant="outlined" (click)="scrollToEdge('bottom')">滚到底部</button>
+    <button button variant="outlined" (click)="scrollToEdge('start')">滚到最左列</button>
+    <button button variant="outlined" (click)="scrollToEdge('end')">滚到最右列</button>
+    <span class="text-xs text-muted-foreground">
+      scrollTop {{ rounded(position().top) }} / scrollLeft {{ rounded(position().left) }}
+    </span>
+  </div>
+  <div class="w-full min-w-0">
+    <div
+      #tableRef="table"
+      [table]="table"
+      [scroll]="{ x: contentWidth, y: 240 }"
+      (scrollChange)="position.set($event)"
+    ></div>
+  </div>
+  <p class="text-xs text-muted-foreground">按钮在表格外面：表格根节点的 ref 暴露 scrollTo() 就能翻页回顶、定位某行，不必把控件塞进表头，也不接触内部视口；滚到边界传 Number.MAX_SAFE_INTEGER 即可，浏览器会 clamp；Infinity 在 Chromium 会被当成 0。滚动位置从 onScroll 读。虚拟化时行位置用虚拟表体的 ref.scrollToIndex。</p>
+</div>

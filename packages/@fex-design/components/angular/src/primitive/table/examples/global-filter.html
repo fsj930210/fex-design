@@ -1,0 +1,21 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="w-full min-w-0">
+    <div class="mb-3 max-w-xs">
+      <div inputRoot>
+        <input
+          inputControl
+          placeholder="搜索所有列…"
+          aria-label="全局筛选"
+          [value]="value()"
+          (input)="setValue($event)"
+        />
+      </div>
+    </div>
+    <div tableExampleRender [table]="table"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    顶部输入框调用 <code>table.setGlobalFilter</code>，一次输入同时匹配全部四列。全局筛选与列筛选共用
+    <code>manualFiltering</code>：本地演示设为 <code>false</code>，服务端模式由默认
+    <code>true</code> 接管并把筛选条件经 <code>onColumnFiltersChange</code> 发出。
+  </p>
+</div>

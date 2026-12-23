@@ -1,0 +1,13 @@
+<div class="space-y-2">
+  <ng-template #copyNameTpl let-column="column">
+    <button menuItem value="copy-name" (click)="copyColumnName(column)">Copy column name</button>
+  </ng-template>
+  <ng-template #pinFirstTpl let-column="column">
+    <button menuItem value="pin-first" (click)="pinFirst(column)">Pin to start (自定义覆盖)</button>
+  </ng-template>
+  <p class="text-xs text-muted-foreground">{{ lastAction() }}</p>
+  <div class="w-full min-w-0">
+    <div [table]="table"></div>
+  </div>
+  <p class="text-xs text-muted-foreground">面板内容与触发方式解耦：TableColumnMenu（点击）和 TableColumnContextMenu（右键）共用 TableColumnMenuContent 与同一份策略注册表；自定义项只需注册一条 &#123; key, render &#125;，覆盖内置项传同 key 的 strategies 即可。</p>
+</div>

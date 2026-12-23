@@ -1,16 +1,19 @@
 <script lang="ts">
   import { tableCaptionClassName } from "@fex-design/components-styles/table";
   import { cn } from "@fex-design/utils";
-  import type { Snippet } from "svelte";
-  import type { HTMLAttributes } from "svelte/elements";
-  interface Props extends Omit<HTMLAttributes<HTMLElement>, "class"> {
-    class?: string | undefined;
-    children?: Snippet;
-  }
-  let { class: className, children, ...rest }: Props = $props();
-  const classList = $derived(cn(tableCaptionClassName, className));
+  import type { TableCaptionProps } from "./table-elements.types";
+
+  let {
+    class: className,
+    children,
+    ...rest
+  }: TableCaptionProps = $props();
 </script>
 
-<caption {...rest} data-slot="table-caption" class={classList}
-  >{@render children?.()}</caption
+<caption
+  {...rest}
+  data-slot="table-caption"
+  class={cn(tableCaptionClassName, className)}
 >
+  {@render children?.()}
+</caption>

@@ -1,0 +1,22 @@
+<div
+  #scrollRoot
+  scrollbarRoot
+  class="relative"
+  [class]="rootClassName()"
+  [style]="rootStyle()"
+  [overflow]="overflow()"
+>
+  <div #viewport scrollbarViewport class="h-full w-full">
+    <ng-content />
+  </div>
+  <div scrollbarBar axis="x" class="z-40">
+    <div scrollbarTrack axis="x">
+      <div scrollbarThumb axis="x"></div>
+    </div>
+  </div>
+  <div scrollbarBar axis="y" class="z-40" style="top: var(--table-header-height, 0px)">
+    <div scrollbarTrack axis="y">
+      <div scrollbarThumb axis="y"></div>
+    </div>
+  </div>
+</div>

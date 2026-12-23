@@ -1,0 +1,226 @@
+<div
+  tableRoot
+  #root="tableRoot"
+  [loading]="loading()"
+  [containerClassName]="partClass('container', undefined, classNames())"
+  [containerStyle]="styles()?.container"
+  [tableClassName]="partClass('table', undefined, classNames())"
+  [tableStyle]="styles()?.table"
+  [scroll]="scroll()"
+  [sticky]="sticky() ?? false"
+  [density]="density()"
+  [hoverable]="hoverable()"
+  [border]="border()"
+  [striped]="striped()"
+  (scrollChange)="scrollChange.emit($event)"
+>
+  <ng-container
+    tableColumnVirtualizer
+    [widths]="columnWidths()"
+    [enabled]="columnVirtualEnabled()"
+    [overscan]="columnOverscan()"
+    [pinnedIndices]="pinnedColumnIndices()"
+    #virtual="tableColumnVirtualizer"
+  ></ng-container>
+  @if (caption() !== undefined) {
+    <caption
+      tableCaption
+      [class]="partClass('caption', undefined, classNames())"
+      [style]="styles()?.caption"
+    >
+      @if (captionTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else {
+        {{ captionText() }}
+      }
+    </caption>
+  }
+  <colgroup>
+    @if (virtual.columnWindow().virtualized && virtual.columnWindow().leadingWidth > 0) {
+      <col aria-hidden="true" [style.width.px]="virtual.columnWindow().leadingWidth" />
+    }
+    @for (column of visibleLeafColumns(virtual.columnWindow()); track column.id) {
+      <col [style.width]="columnWidth(column)" />
+    }
+    @if (virtual.columnWindow().virtualized && virtual.columnWindow().trailingWidth > 0) {
+      <col aria-hidden="true" [style.width.px]="virtual.columnWindow().trailingWidth" />
+    }
+  </colgroup>
+  <thead
+    tableRenderHeader
+    [table]="table()"
+    [headerGroups]="geometry().headerGroups"
+    [headerClassName]="geometry().headerClassName"
+    [onHeaderCell]="onHeaderCell()"
+    [onHeaderRow]="onHeaderRow()"
+    [contextMenu]="contextMenu()"
+    [columnWindow]="virtual.columnWindow()"
+    [headerColumnIndex]="headerColumnIndex"
+    [classNames]="classNames()"
+    [styles]="styles()"
+  >
+  </thead>
+  @if (topRows().length > 0) {
+    <tbody
+      #topBand
+      tableBody
+      [class]="partClass('body', undefined, classNames())"
+      [style]="styles()?.body"
+    >
+      @for (row of topRows(); track row.id; let index = $index) {
+        <ng-container
+          [ngTemplateOutlet]="rowTemplate"
+          [ngTemplateOutletContext]="{ $implicit: row, index: index, rows: topRows(), pin: 'top' }"
+        />
+      }
+    </tbody>
+  }
+  @if (virtualEnabled()) {
+    @if (showEmpty()) {
+      <ng-container [ngTemplateOutlet]="emptyRowTpl" />
+    } @else {
+      <tbody
+        tableVirtualBody
+        [items]="bodyRows()"
+        [columnCount]="geometry().leafColumns.length"
+        [estimateSize]="virtualEstimateSize()"
+        [overscan]="virtualOverscan()"
+        [getItemKey]="virtualItemKey"
+        [class]="partClass('body', undefined, classNames())"
+        [style]="styles()?.body"
+      >
+        <ng-template let-row let-index="index">
+          <ng-container
+            [ngTemplateOutlet]="rowTemplate"
+            [ngTemplateOutletContext]="{
+              $implicit: row,
+              index: index,
+              rows: bodyRows()
+            }"
+          />
+        </ng-template>
+      </tbody>
+    }
+  } @else {
+    <tbody tableBody [class]="partClass('body', undefined, classNames())" [style]="styles()?.body">
+      @if (showEmpty()) {
+        <ng-container [ngTemplateOutlet]="emptyRowTpl" />
+      } @else {
+        @for (row of bodyRows(); track row.id; let index = $index) {
+          <ng-container
+            [ngTemplateOutlet]="rowTemplate"
+            [ngTemplateOutletContext]="{
+              $implicit: row,
+              index: index,
+              rows: bodyRows()
+            }"
+          />
+        }
+      }
+    </tbody>
+  }
+  @if (bottomRows().length > 0) {
+    <tbody
+      #bottomBand
+      tableBody
+      [class]="partClass('body', undefined, classNames())"
+      [style]="styles()?.body"
+    >
+      @for (row of bottomRows(); track row.id; let index = $index) {
+        <ng-container
+          [ngTemplateOutlet]="rowTemplate"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            index: index,
+            rows: bottomRows(),
+            pin: 'bottom'
+          }"
+        />
+      }
+    </tbody>
+  }
+  @if (footer() !== undefined) {
+    <tfoot
+      tableFooter
+      [sticky]="footerSticky()"
+      [class]="partClass('footer', undefined, classNames())"
+      [style]="styles()?.footer"
+    >
+      @if (footerConfig(); as config) {
+        @for (cells of config.rows; track $index) {
+          <tr tableRow [class]="config.className" [style]="config.style">
+            @for (cell of cells; track $index) {
+              <td
+                tableCell
+                [attr.colSpan]="cell.colSpan ?? null"
+                [class]="footerCellClass(cell)"
+                [style]="cell.style"
+              >
+                @if (footerCellTemplate(cell); as tpl) {
+                  <ng-container [ngTemplateOutlet]="tpl" />
+                } @else {
+                  {{ footerCellText(cell) }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      } @else if (footerTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else {
+        {{ footerText() }}
+      }
+    </tfoot>
+  }
+</div>
+
+<ng-template #emptyRowTpl>
+  <tr tableRow>
+    <td tableCell [attr.colSpan]="virtual.columnWindow().virtualized ? null : geometry().leafColumns.length">
+      <div
+        [class]="partClass('empty', tableEmptyClassName, classNames())"
+        [style]="styles()?.empty"
+      >
+        @if (emptyTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" />
+        } @else {
+          {{ emptyText() }}
+        }
+      </div>
+    </td>
+  </tr>
+</ng-template>
+
+<ng-template #rowTemplate let-row let-index="index" let-rows="rows" let-pin="pin">
+  @let rowExtra = rowAttrs(row, index);
+  <tr
+    tableRow
+    [nativeAttributes]="rowExtra.native"
+    [attr.data-state]="row.getIsSelected?.() ? 'selected' : null"
+    [attr.data-pinned]="row.getIsPinned?.() || null"
+    [class]="rowClass(row, index, rows, pin, rowExtra)"
+    [style]="rowStyle(index, rows.length, pin, rowExtra)"
+  >
+    @if (virtual.columnWindow().virtualized && virtual.columnWindow().leadingWidth > 0) {
+      <td tableCell aria-hidden="true" [style.width.px]="virtual.columnWindow().leadingWidth" style="padding:0"></td>
+    }
+    @for (cell of visibleCells(row, virtual.columnWindow()); track cell.id) {
+      @let extra = cellAttrs(cell);
+      <td
+        tableCell
+        [nativeAttributes]="extra.native"
+        [attr.colSpan]="cellColSpan(cell)"
+        [attr.rowSpan]="cellRowSpan(cell)"
+        [ellipsis]="cellEllipsis(cell)"
+        [title]="cellTitleAttr(cell)"
+        [class]="cellClass(cell, extra)"
+        [style]="cellStyle(cell, extra)"
+      >
+        <ng-template [flexRenderCell]="cell" let-cellValue>{{ cellValue }}</ng-template>
+      </td>
+    }
+    @if (virtual.columnWindow().virtualized && virtual.columnWindow().trailingWidth > 0) {
+      <td tableCell aria-hidden="true" [style.width.px]="virtual.columnWindow().trailingWidth" style="padding:0"></td>
+    }
+  </tr>
+</ng-template>

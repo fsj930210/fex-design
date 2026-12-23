@@ -1,0 +1,12 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="w-full min-w-0">
+    <div tableExampleRender [table]="table" [scroll]="{ x: 560 }"></div>
+  </div>
+  <nav
+    tablePaginationBar
+    [total]="total"
+    [page]="pagination().pageIndex + 1"
+    [pageSize]="pagination().pageSize"
+    (pageChange)="changePage($event)"
+  ></nav>
+</div>

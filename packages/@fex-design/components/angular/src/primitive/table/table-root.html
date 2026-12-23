@@ -1,0 +1,54 @@
+<ng-template #loadingOverlay>
+  @if (isLoading()) {
+    <div
+      data-slot="table-loading"
+      aria-live="polite"
+      [class]="loadingClassName()"
+      [style]="loadingStyle()"
+    >
+      @if (loadingContent(); as content) {
+        <ng-container [ngTemplateOutlet]="content" />
+      } @else {
+        <span spinner size="sm"></span>
+        <span spinnerText>{{ loadingLabel() }}</span>
+      }
+    </div>
+  }
+</ng-template>
+<!-- 单 ng-content：Angular 只把通配投影分配给模板里最后一个 ng-content 槽位，@if/@else 两个分支
+     各放一个会导致其中一个分支投影为空。因此滚动包装层常驻，sticky 用内联样式把包装层 overflow
+     置为 visible（内联样式优先于 scrollbar 的 overflow-* class），并隐藏滚动条、不渲染滚动条，让
+     表头相对外层滚动容器吸顶。 -->
+<div scrollbarRoot class="w-full" autoHide="never" [style]="scrollRootStyle()">
+  <div
+    #viewport
+    scrollbarViewport
+    [overflow]="fixedOverflowOptions"
+    [class]="viewportClassName()"
+    [style]="viewportStyle()"
+    (scroll)="handleScroll($event)"
+  >
+    <table
+      data-slot="table"
+      [class]="resolvedTableClassName()"
+      [attr.aria-busy]="isLoading() || null"
+      [style]="resolvedTableStyle()"
+    >
+      <ng-content />
+    </table>
+  </div>
+  @if (!isSticky()) {
+    <div scrollbarBar axis="x" class="z-40">
+      <div scrollbarTrack axis="x">
+        <div scrollbarThumb axis="x"></div>
+      </div>
+    </div>
+    <div scrollbarBar axis="y" class="z-40" style="top: var(--table-header-height, 0px)">
+      <div scrollbarTrack axis="y">
+        <div scrollbarThumb axis="y"></div>
+      </div>
+    </div>
+    <div scrollbarCorner class="z-40"></div>
+  }
+  <ng-container [ngTemplateOutlet]="loadingOverlay" />
+</div>

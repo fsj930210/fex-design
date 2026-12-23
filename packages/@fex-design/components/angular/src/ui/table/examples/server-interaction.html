@@ -1,0 +1,21 @@
+<div class="w-full min-w-0 space-y-2">
+  <div class="w-full min-w-0">
+    <div [table]="table" [scroll]="{ x: 720, y: 240 }" [contextMenu]="contextMenuOptions"></div>
+  </div>
+  <nav
+    pagination
+    [total]="rowTotal"
+    [page]="pagination().pageIndex + 1"
+    [pageSize]="pagination().pageSize"
+    [showTotal]="true"
+    [showSizeChanger]="true"
+    [pageSizeOptions]="pageSizeOptions"
+    [showQuickJumper]="true"
+    (change)="changePage($event.value)"
+  ></nav>
+  <p class="text-xs text-muted-foreground">最近交互：{{ log() }}（打开控制台查看完整请求参数）</p>
+  <p class="text-xs text-muted-foreground">
+    所有交互都走受控 state + onXxxChange：回调里先算出发生变化的字段，console.log
+    处替换为后端请求， 再用服务端返回的数据更新表格。示例仍用本地数据即时反馈，便于对照。
+  </p>
+</div>

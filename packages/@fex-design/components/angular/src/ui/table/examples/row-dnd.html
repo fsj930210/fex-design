@@ -1,0 +1,67 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex flex-wrap items-center gap-3 text-xs">
+    <div checkbox [checked]="restrictCrossParent()" (onChange)="setRestrictCrossParent($event)">
+      限制跨父级
+    </div>
+    <div checkbox [checked]="restrictCrossLevel()" (onChange)="setRestrictCrossLevel($event)">
+      限制跨层级
+    </div>
+    <div
+      checkbox
+      [checked]="restrictPinnedCrossing()"
+      (onChange)="setRestrictPinnedCrossing($event)"
+    >
+      限制跨越固定区
+    </div>
+    <span class="ms-2 text-muted-foreground">跨区语义</span>
+    <div
+      radioGroup
+      orientation="horizontal"
+      class="w-fit gap-3"
+      [value]="crossZoneMode()"
+      (onChange)="setCrossZoneMode($event.value)"
+    >
+      <div radio value="insert">插入式（ag-grid）</div>
+      <div radio value="swap">交换式</div>
+    </div>
+  </div>
+  <p class="text-xs text-muted-foreground">{{ message() }}</p>
+
+  <div class="w-full min-w-0">
+    <div
+      [table]="table"
+      [tableSortableHost]="binding"
+      [scroll]="{ x: 680 }"
+      [onRow]="rowProps"
+      [onCell]="cellProps"
+    ></div>
+  </div>
+
+  @if (binding.snapshot().activeId; as activeId) {
+    <div
+      rowDragOverlay
+      [overlayTable]="table"
+      [rowId]="activeId"
+      [overlayStyle]="binding.getOverlayStyle()"
+      [snap]="true"
+    ></div>
+  }
+
+  <ul class="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
+    <li>
+      <strong class="text-foreground">限制跨父级</strong>：勾选时只能在同一父行的兄弟行之间换顺序；取消后可拖到任意行上/下——拖到某行下方成为其子行，拖到上方成为其同级行（缩进随之变化）。
+    </li>
+    <li>
+      <strong class="text-foreground">限制跨层级</strong>：勾选时落点行必须与拖动行缩进深度相同；取消后允许改变层级深度。
+    </li>
+    <li>
+      <strong class="text-foreground">限制跨越固定区</strong>：p-03 初始固定在顶部、p-04 固定在底部；勾选时行不能跨越 top / center / bottom 三个固定区，取消后可拖入任意区（子行跟随父行）。
+    </li>
+    <li>
+      <strong class="text-foreground">跨区语义</strong>：insert 拖进哪个区就加入哪个区；swap 让被拖行与落点行互换位置与固定归属（连同各自子行一起换区）。
+    </li>
+    <li>
+      <strong class="text-foreground">实时预览</strong>：拖拽中 previewItems 同时驱动数据与 rowPinning，整行（含子行）按预览顺序重排，FLIP motion 负责动画，松手才提交最终顺序。
+    </li>
+  </ul>
+</div>

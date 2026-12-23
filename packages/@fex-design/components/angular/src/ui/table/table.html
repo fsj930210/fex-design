@@ -1,0 +1,72 @@
+@if (toolbar() !== undefined) {
+  <div data-slot="table-toolbar" [class]="classNames()?.toolbar" [style]="styles()?.toolbar">
+    @if (toolbarTemplate(); as tpl) {
+      <ng-container [ngTemplateOutlet]="tpl" />
+    } @else {
+      {{ toolbarText() }}
+    }
+  </div>
+}
+<div
+  tableRender
+  [table]="renderTable()"
+  [scroll]="scroll()"
+  [loading]="loading()"
+  [empty]="resolvedEmpty()"
+  [border]="border()"
+  [striped]="striped()"
+  [density]="density()"
+  [sticky]="sticky()"
+  [hoverable]="hoverable()"
+  [caption]="caption()"
+  [footer]="footer()"
+  [footerSticky]="footerSticky()"
+  [virtual]="virtual()"
+  [onHeaderCell]="onHeaderCell()"
+  [onCell]="onCell()"
+  [onRow]="onRow()"
+  [onHeaderRow]="onHeaderRow()"
+  [contextMenu]="contextMenuOptions()"
+  [classNames]="classNames()"
+  [styles]="styles()"
+  (scrollChange)="handleScroll($event)"
+>
+</div>
+@if (paginationConfig(); as config) {
+  <nav
+    pagination
+    [class]="cn('w-full', classNames()?.pagination)"
+    [style]="styles()?.pagination"
+    [classNames]="paginationClassNames()"
+    [total]="paginationTotal()"
+    [page]="paginationPage()"
+    [pageSize]="paginationPageSize()"
+    [showTotal]="paginationShowTotal()"
+    [showSizeChanger]="config.showSizeChanger ?? false"
+    [showQuickJumper]="config.showQuickJumper ?? false"
+    [simple]="config.simple ?? false"
+    [hideOnSinglePage]="config.hideOnSinglePage ?? false"
+    [disabled]="config.disabled ?? false"
+    [showEllipsis]="config.showEllipsis ?? true"
+    [size]="config.size ?? 'md'"
+    [siblingCount]="config.siblingCount"
+    [boundaryCount]="config.boundaryCount"
+    [defaultPage]="config.defaultPage"
+    [defaultPageSize]="config.defaultPageSize"
+    [pageSizeOptions]="config.pageSizeOptions"
+    [pageSizeSelectProps]="config.pageSizeSelectProps"
+    [quickJumperProps]="config.quickJumperProps"
+    (change)="handlePaginationChange($event.value)"
+  >
+    <ng-template #total let-view>
+      @if (paginationTotalTemplate(); as totalTpl) {
+        <ng-container
+          [ngTemplateOutlet]="totalTpl"
+          [ngTemplateOutletContext]="{ $implicit: view.total, total: view.total }"
+        />
+      } @else {
+        {{ view.labels.total(view.total) }}
+      }
+    </ng-template>
+  </nav>
+}

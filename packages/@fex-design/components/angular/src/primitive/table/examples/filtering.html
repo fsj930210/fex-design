@@ -1,0 +1,36 @@
+<div class="w-full min-w-0">
+  <div tableExampleRender [table]="table" [scroll]="{ x: 800 }" empty="No data"></div>
+</div>
+
+<ng-template #progressFilter let-value="value" let-commit="onChange" let-close="close">
+  <div class="w-52 space-y-3 p-1 pb-2">
+    <div class="flex items-center justify-between gap-3 px-1 text-xs">
+      <span class="text-muted-foreground">Minimum progress</span>
+      <span class="font-medium tabular-nums">{{ minimum(value) }}%</span>
+    </div>
+    <div
+      sliderRoot
+      class="px-2"
+      [value]="minimum(value)"
+      [min]="0"
+      [max]="100"
+      [step]="5"
+      (change)="setProgress(commit, $event.value)"
+    >
+      <span sliderTrack>
+        <span sliderRange></span>
+      </span>
+      <span sliderThumb [index]="0" aria-label="Minimum progress"></span>
+    </div>
+    <div class="flex gap-2">
+      @if (value !== undefined) {
+        <button button type="button" variant="text" size="sm" class="flex-1" (click)="commit(undefined)">
+          Reset
+        </button>
+      }
+      <button button type="button" variant="outlined" size="sm" class="flex-1" (click)="close()">
+        Done
+      </button>
+    </div>
+  </div>
+</ng-template>

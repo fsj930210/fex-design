@@ -1,0 +1,37 @@
+import { ExampleFrame, RenderTable, pinnedColumnData, type PinnedColumnPerson } from './_table-example-utils'
+import { useTable, defaultTableFeatures, type ColumnDef } from '@fex-design/react/primitive/table'
+
+// 列宽合计 1820：start 180 + 中间 1640。
+const columns: ColumnDef<typeof defaultTableFeatures, PinnedColumnPerson>[] = [
+  { accessorKey: 'name', header: 'Name', size: 180 },
+  { accessorKey: 'department', header: 'Department', size: 140 },
+  { accessorKey: 'email', header: 'Email', size: 260 },
+  { accessorKey: 'role', header: 'Role', size: 150 },
+  { accessorKey: 'level', header: 'Level', size: 130 },
+  { accessorKey: 'location', header: 'Location', size: 160 },
+  { accessorKey: 'joined', header: 'Joined', size: 150 },
+  { accessorKey: 'projects', header: 'Projects', size: 130 },
+  { accessorKey: 'team', header: 'Team', size: 140 },
+  { accessorKey: 'timezone', header: 'Timezone', size: 150 },
+  { accessorKey: 'progress', header: 'Progress', size: 110 },
+  { accessorKey: 'status', header: 'Status', size: 120 },
+]
+
+export function ColumnPinningExample() {
+  const table = useTable({
+    data: pinnedColumnData,
+    columns,
+    getRowId: (row) => row.id,
+    initialState: {
+      columnPinning: { start: ['name'], end: [] },
+    },
+  })
+  return (
+    <div className="w-full min-w-0 space-y-2">
+      <ExampleFrame>
+        <RenderTable table={table} scroll={{ x: 1820 }} />
+      </ExampleFrame>
+      <p className="text-xs text-muted-foreground">Name 固定在左侧，其余列可横向滚动查看。</p>
+    </div>
+  )
+}

@@ -1,13 +1,26 @@
-﻿<script setup lang="ts">
-import { tableFooterClassName } from '@fex-design/components-styles/table'
+<script setup lang="ts">
+import { tableFooterClassName, tableFooterStickyClassName } from '@fex-design/components-styles/table'
 import { cn } from '@fex-design/utils'
+import { useAttrs, type ClassValue } from 'vue'
 
-defineOptions({ inheritAttrs: false })
-const props = defineProps<{ class?: string | undefined }>()
+defineOptions({ name: 'TableFooter', inheritAttrs: false })
+const props = withDefaults(defineProps<{ sticky?: boolean }>(), { sticky: false })
+const attrs = useAttrs()
+
+function restAttrs(): Record<string, unknown> {
+  const { class: _class, ...rest } = attrs
+  return rest
+}
 </script>
 
 <template>
-  <tfoot v-bind="$attrs" data-slot="table-footer" :class="cn(tableFooterClassName, props.class)">
+  <tfoot
+    data-slot="table-footer"
+    v-bind="restAttrs()"
+    :class="
+      cn(tableFooterClassName, props.sticky && tableFooterStickyClassName, attrs.class as ClassValue)
+    "
+  >
     <slot />
   </tfoot>
 </template>

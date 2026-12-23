@@ -1,0 +1,65 @@
+---
+title: Table
+description: 展示行列数据，支持排序、筛选、分页、选择、展开、固定与虚拟化。
+---
+
+## 何时使用
+
+当需要在多行、多列之间做比较时使用。例如成员与权限列表、订单与账单流水、库存台账、任务与工单列表、日志与审计记录。
+
+- 数据量大或列很多：用滚动区、列固定、虚拟化，让关键列始终可见。
+- 需要逐条处理：用行选择、单元格/行编辑、展开明细做批量操作与查看。
+- 需要按某几列整理：用排序、筛选、分页与列显隐/列顺序，把视图调成习惯的样子。
+
+## 示例
+
+<Demos />
+
+## API
+
+<ApiContainer>
+<ApiSection layer="ui" title="UI API" description="数据驱动的 Table 与独立的列管理面板。">
+  <ApiComposition layer="ui">
+
+```text
+Table
+├── toolbar?
+├── TableRoot
+│   ├── caption? / colgroup
+│   ├── header / head
+│   ├── body（空态 / 加载 / 虚拟化）
+│   └── footer?
+└── Pagination?
+
+TableColumnsPanel（独立组件，与 Table 共享 table 实例）
+```
+
+  </ApiComposition>
+</ApiSection>
+
+<ApiSection
+  layer="primitive"
+  title="Primitive API"
+  description="Table 原子部件、外观开关与导出函数。"
+>
+  <ApiComposition layer="primitive">
+
+```text
+TableRoot
+├── TableCaption?
+├── TableHeader
+│   └── TableRow → TableHead
+├── TableBody（可虚拟化）
+│   └── TableRow → TableCell
+└── TableFooter?
+```
+
+  </ApiComposition>
+</ApiSection>
+</ApiContainer>
+
+## CSS Variables
+
+UI `Table` 不新增变量，沿用下表的 Primitive 变量；把变量写在组件容器上即可覆盖该实例，改全站默认外观时放到主题根节点。Primitive 变量写在 `TableRoot` 的 `containerClassName` 上，仅覆盖该实例；写在业务容器上会统一覆盖容器内的表格。不设变量时视觉保持默认。
+
+<CssVariables />

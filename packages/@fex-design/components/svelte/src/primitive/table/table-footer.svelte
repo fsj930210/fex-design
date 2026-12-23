@@ -1,19 +1,27 @@
 <script lang="ts">
-  import { tableFooterClassName } from "@fex-design/components-styles/table";
+  import {
+    tableFooterClassName,
+    tableFooterStickyClassName,
+  } from "@fex-design/components-styles/table";
   import { cn } from "@fex-design/utils";
-  import type { Snippet } from "svelte";
-  import type { HTMLAttributes } from "svelte/elements";
-  interface Props extends Omit<
-    HTMLAttributes<HTMLTableSectionElement>,
-    "class"
-  > {
-    class?: string;
-    children?: Snippet;
-  }
-  let { class: className, children, ...rest }: Props = $props();
-  const classList = $derived(cn(tableFooterClassName, className));
+  import type { TableFooterProps } from "./table-elements.types";
+
+  let {
+    sticky = false,
+    class: className,
+    children,
+    ...rest
+  }: TableFooterProps = $props();
 </script>
 
-<tfoot {...rest} data-slot="table-footer" class={classList}
-  >{@render children?.()}</tfoot
+<tfoot
+  {...rest}
+  data-slot="table-footer"
+  class={cn(
+    tableFooterClassName,
+    sticky && tableFooterStickyClassName,
+    className,
+  )}
 >
+  {@render children?.()}
+</tfoot>

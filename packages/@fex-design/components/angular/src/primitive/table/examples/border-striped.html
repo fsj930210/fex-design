@@ -1,0 +1,33 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="flex flex-wrap items-center gap-3 text-xs">
+    <div checkboxRoot>
+      <input
+        checkboxControl
+        type="checkbox"
+        [checked]="border()"
+        (change)="border.set($any($event.target).checked)"
+      /><span checkboxIndicator></span><label checkboxLabel>边框</label>
+    </div>
+    <div checkboxRoot>
+      <input
+        checkboxControl
+        type="checkbox"
+        [checked]="striped()"
+        (change)="striped.set($any($event.target).checked)"
+      /><span checkboxIndicator></span><label checkboxLabel>斑马纹</label>
+    </div>
+  </div>
+  <div class="w-full min-w-0">
+    <div
+      tableExampleRender
+      [table]="table"
+      [border]="border()"
+      [striped]="striped()"
+    ></div>
+  </div>
+  <p class="text-xs text-muted-foreground">
+    <code>border</code> 给每个单元格画网格线并关掉表头短竖线，<code>striped</code>
+    给偶数行加底色；两个开关互不依赖，颜色分别由 <code>--table-border-color</code> 与
+    <code>--table-striped-background</code> 控制。
+  </p>
+</div>

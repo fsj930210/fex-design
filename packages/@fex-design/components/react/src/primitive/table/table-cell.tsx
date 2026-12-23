@@ -1,9 +1,49 @@
-import { tableCellClassName } from '@fex-design/components-styles/table'
+import { tableCellClassName, tableCellEllipsisClassName } from '@fex-design/components-styles/table'
 import { cn } from '@fex-design/utils'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import { tableAlignClassName, type TableColumnAlign } from './helpers/table-align'
 
-export type TableCellProps = ComponentProps<'td'>
+// 原生 `td` 的 `align` 是已废弃的 HTML 属性（left/center/right/justify/char），和这里的逻辑对齐
+// 不是一个东西；按约定 omit 掉它，而不是把类型放宽成联合（同 `TableRoot` 处理原生 `border`）。
+export interface TableCellProps extends Omit<ComponentProps<'td'>, 'align'> {
+  /**
+   * 内容超出列宽时省略为 `…`（需要 `table-fixed` 和确定的列宽，见 `TableColGroup`）。
+   * 纯文本内容自动补 `title`，hover 给出完整值；传 `{ title: false }` 只截断，
+   * 复杂内容的完整值自己用 Tooltip 之类的部件给。
+   */
+  ellipsis?: boolean | { title?: boolean }
+  /** 水平对齐，等价于列上的 `meta.align`。整列对齐用 meta，单格特例才用这个。 */
+  align?: TableColumnAlign
+}
 
-export function TableCell({ className, ...props }: TableCellProps) {
-  return <td data-slot="table-cell" className={cn(tableCellClassName, className)} {...props} />
+export function TableCell({
+  ellipsis = false,
+  align,
+  className,
+  title,
+  children,
+  ...props
+}: TableCellProps) {
+  const truncated = Boolean(ellipsis)
+  const withTitle =
+    typeof ellipsis === 'object' && ellipsis !== null ? ellipsis.title !== false : true
+  return (
+    <td
+      data-slot="table-cell"
+      title={title ?? (truncated && withTitle ? textTitle(children) : undefined)}
+      className={cn(tableCellClassName, align && tableAlignClassName(align), className)}
+      {...props}
+    >
+      {/* 截断放在内层块上，单元格本身保持 `overflow: visible`：pinned 单元格的边缘阴影是挂在
+          `after` 上的出界带，`overflow: hidden` 会把它裁掉。 */}
+      {truncated ? <span className={tableCellEllipsisClassName}>{children}</span> : children}
+    </td>
+  )
+}
+
+/** 只有纯文本能安全当 `title`；其它 ReactNode 可能带图标或交互，由调用方决定。 */
+function textTitle(children: ReactNode): string | undefined {
+  if (typeof children === 'string') return children
+  if (typeof children === 'number') return String(children)
+  return undefined
 }

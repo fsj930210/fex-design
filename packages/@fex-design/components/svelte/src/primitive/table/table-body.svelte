@@ -1,19 +1,21 @@
 <script lang="ts">
   import { tableBodyClassName } from "@fex-design/components-styles/table";
   import { cn } from "@fex-design/utils";
-  import type { Snippet } from "svelte";
-  import type { HTMLAttributes } from "svelte/elements";
-  interface Props extends Omit<
-    HTMLAttributes<HTMLTableSectionElement>,
-    "class"
-  > {
-    class?: string;
-    children?: Snippet;
-  }
-  let { class: className, children, ...rest }: Props = $props();
-  const classList = $derived(cn(tableBodyClassName, className));
+  import type { TableBodyProps } from "./table-elements.types";
+
+  let {
+    class: className,
+    ref = $bindable(null),
+    children,
+    ...rest
+  }: TableBodyProps = $props();
 </script>
 
-<tbody {...rest} data-slot="table-body" class={classList}
-  >{@render children?.()}</tbody
+<tbody
+  {...rest}
+  bind:this={ref}
+  data-slot="table-body"
+  class={cn(tableBodyClassName, className)}
 >
+  {@render children?.()}
+</tbody>

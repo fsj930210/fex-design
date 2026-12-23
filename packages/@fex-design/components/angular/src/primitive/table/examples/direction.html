@@ -1,0 +1,11 @@
+<div class="grid w-full gap-6 lg:grid-cols-2">
+  @for (direction of directions; track direction) {
+    <section class="grid min-w-0 gap-3 rounded-lg border p-4" [attr.dir]="direction">
+      <strong>{{ direction === 'ltr' ? 'LTR · 左到右' : 'RTL · 右到左' }}</strong>
+      <div class="w-full min-w-0">
+        <div tableExampleRender [table]="table"></div>
+      </div>
+      <p class="text-xs text-muted-foreground">外层容器 dir 切换，列对齐与固定列偏移都走 CSS 逻辑属性自动镜像。</p>
+    </section>
+  }
+</div>

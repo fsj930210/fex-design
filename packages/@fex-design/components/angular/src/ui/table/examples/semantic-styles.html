@@ -1,0 +1,14 @@
+<div class="flex w-full min-w-0 flex-col gap-4">
+  <div class="space-y-2">
+    <p class="text-xs font-medium text-muted-foreground">classNames 覆盖结构部件</p>
+    <div class="w-full min-w-0">
+      <div [table]="table" border [classNames]="classNames"></div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="text-xs font-medium text-muted-foreground">styles 覆盖原生样式</p>
+    <div class="w-full min-w-0">
+      <div [table]="table" border [styles]="styles"></div>
+    </div>
+  </div>
+</div>

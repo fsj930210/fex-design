@@ -1,0 +1,28 @@
+@if (hasShell) {
+  @if (paddingStart() > 0) {
+    <tr aria-hidden="true">
+      <td [attr.colSpan]="colSpan()" [style]="spacerStyle(paddingStart())"></td>
+    </tr>
+  }
+  @for (virtualItem of virtualItems(); track virtualItem.key) {
+    @let item = items()[virtualItem.index];
+    @if (item !== undefined) {
+      <ng-container
+        [ngTemplateOutlet]="template()"
+        [ngTemplateOutletContext]="{ $implicit: item, index: virtualItem.index }"
+      />
+    }
+  }
+  @if (paddingEnd() > 0) {
+    <tr aria-hidden="true">
+      <td [attr.colSpan]="colSpan()" [style]="spacerStyle(paddingEnd())"></td>
+    </tr>
+  }
+} @else {
+  @for (item of items(); track fallbackKey($index, item)) {
+    <ng-container
+      [ngTemplateOutlet]="template()"
+      [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+    />
+  }
+}

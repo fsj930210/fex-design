@@ -1,0 +1,158 @@
+@for (entry of resolvedItems(); track entry.key) {
+  @if (actionTemplate(entry); as custom) {
+    <ng-container [ngTemplateOutlet]="custom" [ngTemplateOutletContext]="templateContext()" />
+  } @else {
+    @switch (entry.key) {
+      @case ('sort') {
+        <ng-template #sortContent>
+          @for (option of sortOptions; track option.value) {
+            <button
+              menuItem
+              [value]="'sort-' + option.value"
+              [disabled]="!canSort() || option.value === currentSort()"
+              (click)="applySort(option.value)"
+            >
+              @switch (option.value) {
+                @case ('asc') {
+                  <svg arrowUpIcon class="size-4 shrink-0"></svg>
+                }
+                @case ('desc') {
+                  <svg arrowDownIcon class="size-4 shrink-0"></svg>
+                }
+                @default {
+                  <svg chevronsUpDownIcon class="size-4 shrink-0"></svg>
+                }
+              }
+              <span [class]="menuItemLabelClassName">{{ option.label }}</span>
+              @if (option.value === currentSort()) {
+                <svg checkIcon class="size-4 shrink-0"></svg>
+              }
+            </button>
+          }
+        </ng-template>
+        <div subMenu value="sort">
+          <button subMenuTrigger [disabled]="!canSort()">
+            @switch (currentSort()) {
+              @case ('asc') {
+                <svg arrowUpIcon class="size-4 shrink-0"></svg>
+              }
+              @case ('desc') {
+                <svg arrowDownIcon class="size-4 shrink-0"></svg>
+              }
+              @default {
+                <svg chevronsUpDownIcon class="size-4 shrink-0"></svg>
+              }
+            }
+            <span [class]="menuItemLabelClassName">Sort</span>
+          </button>
+          <div subMenuContent [content]="sortContent"></div>
+        </div>
+      }
+      @case ('pin') {
+        <ng-template #pinContent>
+          @for (option of pinOptions; track option.value) {
+            <button
+              menuItem
+              [value]="'pin-' + option.value"
+              [disabled]="!canPin() || option.value === currentPin()"
+              (click)="applyPin(option.value)"
+            >
+              <span [class]="menuItemLabelClassName">{{ option.label }}</span>
+              @if (option.value === currentPin()) {
+                <svg checkIcon class="size-4 shrink-0"></svg>
+              }
+            </button>
+          }
+        </ng-template>
+        <div subMenu value="pin">
+          <button subMenuTrigger [disabled]="!canPin()">
+            <svg pinIcon class="size-4 shrink-0"></svg>
+            <span [class]="menuItemLabelClassName">Pin column</span>
+          </button>
+          <div subMenuContent [content]="pinContent"></div>
+        </div>
+      }
+      @case ('move-left') {
+        <button
+          menuItem
+          value="move-left"
+          [disabled]="moveDisabled(-1)"
+          (click)="move(-1)"
+        >
+          Move left
+        </button>
+      }
+      @case ('move-right') {
+        <button
+          menuItem
+          value="move-right"
+          [disabled]="moveDisabled(1)"
+          (click)="move(1)"
+        >
+          Move right
+        </button>
+      }
+      @case ('visibility') {
+        <ng-template #visibilityContent>
+          @for (columnEntry of entries(); track columnEntry.id) {
+            <button
+              menuItem
+              [value]="'visibility-' + columnEntry.id"
+              [disabled]="!columnEntry.canToggle"
+              (click)="toggleVisibility(columnEntry.column)"
+            >
+              <div checkboxRoot class="pointer-events-none">
+                <input
+                  type="checkbox"
+                  checkboxControl
+                  [checked]="columnEntry.visible"
+                  tabindex="-1"
+                  aria-hidden="true"
+                />
+                <span checkboxIndicator></span>
+              </div>
+              <span class="truncate">{{ columnEntry.id }}</span>
+            </button>
+          }
+        </ng-template>
+        <div subMenu value="visibility">
+          <button subMenuTrigger>Choose columns</button>
+          <div subMenuContent [content]="visibilityContent"></div>
+        </div>
+      }
+      @case ('autosize') {
+        <button
+          menuItem
+          value="autosize"
+          [disabled]="!autosizeThisEnabled()"
+          (click)="autosizeThisColumn()"
+        >
+          Autosize this column
+        </button>
+      }
+      @case ('autosize-all') {
+        <button
+          menuItem
+          value="autosize-all"
+          [disabled]="!autosizeAllEnabled()"
+          (click)="autosizeAllColumns()"
+        >
+          Autosize all columns
+        </button>
+      }
+      @case ('reset-size') {
+        <button
+          menuItem
+          value="reset-size"
+          [disabled]="!autosizeThisEnabled()"
+          (click)="resetSize()"
+        >
+          Reset size
+        </button>
+      }
+      @case ('reset-columns') {
+        <button menuItem value="reset-columns" (click)="resetOrder()">Reset columns</button>
+      }
+    }
+  }
+}

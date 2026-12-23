@@ -1,0 +1,549 @@
+{
+  "name": "Table",
+  "slug": "table",
+  "layer": "primitive",
+  "status": "draft",
+  "description": "展示行列数据，支持排序、筛选、分页、选择、展开、固定与虚拟化。",
+  "importPath": {
+    "react": "@fex-design/react/primitive/table",
+    "vue": "@fex-design/vue/primitive/table",
+    "solid": "@fex-design/solid/primitive/table",
+    "svelte": "@fex-design/svelte/primitive/table",
+    "angular": "@fex-design/angular/primitive/table",
+    "lit": "@fex-design/lit/primitive/table"
+  },
+  "components": [
+    {
+      "name": "TableRoot",
+      "nativeElement": "table",
+      "description": "表格根部件：声明滚动尺寸、loading 覆盖层与外观开关；空态由调用方在表体里渲染跨列单元格。",
+      "props": [
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "description": "容器 div 的 class；CSS 变量（--table-row-height 等）写在这里，className 仍落在 table 上。"
+        },
+        {
+          "name": "loading",
+          "type": "boolean | TableLoadingProps",
+          "default": false,
+          "description": "body 区覆盖层，表头不被遮住；默认内容是 Spinner + label，content 可整体替换。"
+        },
+        {
+          "name": "scroll",
+          "type": "{ x?: number | string | true; y?: number | string }",
+          "default": "-",
+          "description": "滚动尺寸：x 写入表格 min-width，y 写入滚动区 max-height（同时吸顶表头）。"
+        },
+        {
+          "name": "border",
+          "type": "boolean",
+          "default": false,
+          "description": "给每个单元格画网格线，同时关掉表头短竖线。"
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "default": false,
+          "description": "偶数行加底色，形成斑马纹。"
+        },
+        {
+          "name": "density",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "-",
+          "description": "密度预设，一次改行高与单元格内边距；md 等于默认值。"
+        },
+        {
+          "name": "sticky",
+          "type": "boolean | { offsetHeader?: number | string; offsetScroll?: number | string }",
+          "default": false,
+          "description": "页面级吸顶：表头停在距外层滚动容器顶部 offsetHeader 处，offsetScroll 供吸底表尾使用；开启后不自建滚动视口。"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "default": true,
+          "description": "行 hover 底色开关，默认开启。"
+        },
+        {
+          "name": "onScroll",
+          "type": "(position: { top: number; left: number; max: number }) => void",
+          "default": "-",
+          "description": "滚动时回调 { top, left, max }，max 为可滚最大距离。"
+        },
+        {
+          "name": "ref",
+          "type": "Ref<TableRootHandle>",
+          "default": "-",
+          "description": "命令式句柄 scrollTo(options)，不泄漏内部视口；页面级 sticky 下为空操作。"
+        },
+        {
+          "name": "containerStyle",
+          "type": "CSSProperties",
+          "default": "-",
+          "description": "容器 div 的内联 style。"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableHeader",
+      "nativeElement": "thead",
+      "description": "表头区域。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableBody",
+      "nativeElement": "tbody",
+      "description": "表体区域。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableFooter",
+      "nativeElement": "tfoot",
+      "description": "表尾区域，承载合计行。",
+      "props": [
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "default": false,
+          "description": "页面级吸顶：表头停在距外层滚动容器顶部 offsetHeader 处，offsetScroll 供吸底表尾使用；开启后不自建滚动视口。"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableRow",
+      "nativeElement": "tr",
+      "description": "表格行。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableHead",
+      "nativeElement": "th",
+      "description": "表头单元格。",
+      "props": [
+        {
+          "name": "ellipsis",
+          "type": "boolean | { title?: boolean }",
+          "default": "false",
+          "description": "超出列宽时省略为 …，纯文本自动补 title；{ title: false } 只截断。"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "default": "-",
+          "description": "水平对齐，整列用 meta.align，单格特例才用这个。"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableCell",
+      "nativeElement": "td",
+      "description": "表体或表尾单元格。",
+      "props": [
+        {
+          "name": "ellipsis",
+          "type": "boolean | { title?: boolean }",
+          "default": "false",
+          "description": "超出列宽时省略为 …，纯文本自动补 title；{ title: false } 只截断。"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "default": "-",
+          "description": "水平对齐，整列用 meta.align，单格特例才用这个。"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableCaption",
+      "nativeElement": "caption",
+      "description": "表格说明。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableViewport",
+      "nativeElement": "div",
+      "description": "带项目 Scrollbar 的滚动视口。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableVirtualBody",
+      "nativeElement": "tbody",
+      "description": "只渲染可视区间的行，未渲染的行由上下占位行撑高度；ref 暴露 scrollToIndex / getVisibleRange。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableColumnsPanel",
+      "nativeElement": "div",
+      "description": "列显隐与列顺序面板：可搜索、可勾选显隐，支持分组拖拽排序（showCheckbox / showHandle 关闭对应控件，enableReorder=false 变纯显隐面板）。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableColumnFilterPanel",
+      "nativeElement": "div",
+      "description": "按 ColumnDef.meta.filter 渲染的筛选浮层，支持 input / radio-select / checkbox-select / custom；input 实时过滤，Enter 确认并收起浮层；custom 面板回调含 column / value / onChange / close / meta，close 可主动收起浮层。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableColumnContextMenu",
+      "nativeElement": "menu",
+      "description": "表头列操作右键菜单，支持内置项与自定义项；trigger 可换成 ⋮ 按钮或任意元素。",
+      "props": [],
+      "events": [],
+      "slots": []
+    },
+    {
+      "name": "TableColumnResizeHandle",
+      "nativeElement": "span",
+      "description": "列宽拖拽句柄，接 TanStack column resizing。",
+      "props": [],
+      "events": [],
+      "slots": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础用法",
+      "description": "使用 TanStack instance 和 Table 原子部件渲染数据。"
+    },
+    {
+      "id": "header-grouping",
+      "title": "表头分组",
+      "description": "渲染嵌套列定义和 header groups。"
+    },
+    {
+      "id": "grouping",
+      "title": "行分组",
+      "description": "按部门分组，展示组内聚合平均值；展开收起用内置展开列的 chevron 按钮。"
+    },
+    {
+      "id": "selection",
+      "title": "行选择",
+      "description": "rowSelection 组直接配置选择列：checkbox / radio、逐行禁选（getCheckboxProps 给提示文案）、隐藏表头全选、受控 keys。"
+    },
+    {
+      "id": "row-number",
+      "title": "序号列",
+      "description": "createRowNumberColumn 生成序号列：scope 为 page（默认，每页从 1 重新数）或 all（跨页连续），排序筛选后按显示顺序重排。"
+    },
+    {
+      "id": "column-pinning",
+      "title": "列固定",
+      "description": "左右各固定两列，中间列横向滚动。"
+    },
+    {
+      "id": "column-pinning-grouped",
+      "title": "分组表头固定列",
+      "description": "固定列本身是分组列：Identity 分组下 Name 固定、Department 不固定。"
+    },
+    {
+      "id": "row-pinning",
+      "title": "行固定",
+      "description": "顶部固定两行、底部固定一行，竖向滚动时保持不动。"
+    },
+    {
+      "id": "scroll",
+      "title": "滚动区域",
+      "description": "通过 scroll.x / scroll.y 设定尺寸，表头吸顶、正文滚动。"
+    },
+    {
+      "id": "sorting",
+      "title": "排序",
+      "description": "默认三态箭头、icon 传对象或函数自定义、工具栏切换单列 / 多列（点击追加，无需 Shift）。"
+    },
+    {
+      "id": "filtering",
+      "title": "筛选",
+      "description": "input / radio-select / checkbox-select / custom 四种 meta.filter；input 输入时实时过滤、Enter 收起，custom 面板用 close() 主动收起。"
+    },
+    {
+      "id": "pagination",
+      "title": "分页",
+      "description": "使用 TanStack pagination row model。"
+    },
+    {
+      "id": "column-dnd",
+      "title": "列拖拽",
+      "description": "表头与 Columns 面板拖拽排序；拖拽中用 previewItems 作为受控 columnOrder/columnPinning，表头与表体一起实时重排，整列真实内容跟随鼠标作为预览，并演示分组与 pinned 约束。"
+    },
+    {
+      "id": "group-dnd",
+      "title": "分组拖拽",
+      "description": "把分组作为整体拖拽单元与独立列交换；分组表头是唯一把手、整组表头表体同步预览，开关可切换为每列独立拖拽。"
+    },
+    {
+      "id": "row-dnd",
+      "title": "行拖拽",
+      "description": "行拖拽排序；拖拽中用 previewItems 作为受控 data/rowPinning 实时重排整行，整行真实内容跟随鼠标作为预览，演示同父同层、top/bottom 固定区以及分组+固定的排序规则。"
+    },
+    {
+      "id": "merged-cells",
+      "title": "行/列合并",
+      "description": "通过 rowSpan 和 colSpan 合并表头与单元格；开启 border 网格与 striped 斑马纹，让合并边界清晰可见。"
+    },
+    {
+      "id": "expansion",
+      "title": "行展开",
+      "description": "使用 expand column factory 和子行；通过 getTableRowIndentStyle 按 row.depth 逐层缩进展开列与 Name 列，展示 0/1/2 级层级。"
+    },
+    {
+      "id": "nested-table",
+      "title": "嵌套表格",
+      "description": "在展开行中渲染子表格。"
+    },
+    {
+      "id": "sizing",
+      "title": "列宽调整",
+      "description": "启用 column sizing 和 resizing feature。"
+    },
+    {
+      "id": "visibility",
+      "title": "列显隐",
+      "description": "分组表头 + 树形 Columns Panel；父节点三态勾选并可折叠，只显示显隐，不显示排序把手和 Reset order。"
+    },
+    {
+      "id": "ordering",
+      "title": "列顺序",
+      "description": "分组表头 + 分组 Columns Panel；分组行与列都有把手，拖分组整组移动、拖列单列移动；不显示显隐勾选。"
+    },
+    {
+      "id": "column-context-menu",
+      "title": "表头右键菜单",
+      "description": "右键整块表头弹出 TableColumnContextMenu：排序、固定、左右移动、显隐子菜单、Autosize 与重置。"
+    },
+    {
+      "id": "server-interaction",
+      "title": "服务端交互",
+      "description": "所有交互走受控 state + onXxxChange：回调里算出变化的字段并 console.log，演示在哪里接后端请求。"
+    },
+    {
+      "id": "virtual",
+      "title": "虚拟化",
+      "description": "用 TanStack Virtual 只渲染可视区间的行（1000 行数据），表头照常吸顶、列宽对齐。"
+    },
+    {
+      "id": "cell-editing",
+      "title": "单元格编辑",
+      "description": "单元格编辑：Input（失焦/回车提交）、Select（选中即提交）、自定义组合控件（焦点离开提交）三种编辑器同表对比。"
+    },
+    {
+      "id": "row-editing",
+      "title": "行编辑",
+      "description": "行编辑：整行草稿混排 Input、Select 和自定义分段控件，Save 统一提交。"
+    },
+    {
+      "id": "presentation",
+      "title": "展示状态",
+      "description": "展示状态：普通数据、空数据（body 里一行跨所有列）、加载中（body 区覆盖层，用 Spinner，表头常驻）。"
+    },
+    {
+      "id": "ellipsis",
+      "title": "单元格省略",
+      "description": "列级 meta.ellipsis：单元格超出列宽截断为 … 并补 title，表头同样可省略；{ title: false } 只截断不给提示。"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS 变量",
+      "description": "在容器上覆盖 --table-row-height / --table-border-color / --table-header-background 等变量，默认值即原硬编码值。"
+    },
+    {
+      "id": "summary",
+      "title": "合计行",
+      "description": "TableFooter + TableRow 表达合计行：sticky 吸在滚动区底部，固定列的合计单元格跟随 pin 偏移。"
+    },
+    {
+      "id": "tree",
+      "title": "树形数据",
+      "description": "children 字段 + getSubRows 自动成树：默认只展开第一层、展开列自动插入到最前、按 row.depth 缩进。"
+    },
+    {
+      "id": "sticky",
+      "title": "页面级吸顶",
+      "description": "sticky.offsetHeader 让表头停在外层固定工具条下方；表格不自建滚动视口，滚动交给页面。"
+    },
+    {
+      "id": "density",
+      "title": "密度",
+      "description": "density 一次改行高与内边距：sm 32px / md 40px（默认）/ lg 48px。"
+    },
+    {
+      "id": "scroll-to",
+      "title": "命令式滚动",
+      "description": "TableRoot 的 ref 暴露 TableRootHandle.scrollTo，回顶、定位行、滚到最左 / 最右列。"
+    },
+    {
+      "id": "appearance",
+      "title": "对齐与 hover",
+      "description": "meta.align 让整列（含表头）对齐，hoverable={false} 关掉行 hover 底色。"
+    },
+    {
+      "id": "border-striped",
+      "title": "边框与斑马纹",
+      "description": "border 画完整网格，striped 给偶数行加底色；两个开关在外部分别控制。"
+    },
+    {
+      "id": "global-filter",
+      "title": "全局筛选",
+      "description": "一个搜索框驱动 setGlobalFilter 同时匹配所有列。"
+    },
+    {
+      "id": "facet",
+      "title": "分面",
+      "description": "getFacetedUniqueValues / getFacetedMinMaxValues 给出实时计数与数值区间。"
+    },
+    {
+      "id": "cell-selection",
+      "title": "单元格选区",
+      "description": "onCell 读取 cell.getIsSelected() 给选中单元格加高亮。"
+    },
+    {
+      "id": "scroll-load",
+      "title": "滚动加载更多",
+      "description": "onScroll 触底追加数据，无分页器。"
+    },
+    {
+      "id": "column-menu",
+      "title": "列菜单",
+      "description": "onHeaderCell 挂 TableColumnMenu，面板走策略注册表。"
+    },
+    {
+      "id": "cross-table-row-dnd",
+      "title": "跨表行拖拽",
+      "description": "两表共享 sortable 实例，复用多容器机制。"
+    },
+    {
+      "id": "virtual-columns",
+      "title": "列虚拟化",
+      "description": "virtual={{ columns: true }} 开启列轴虚拟化。"
+    },
+    {
+      "id": "direction",
+      "title": "LTR 与 RTL",
+      "description": "外层 dir 切换，列对齐与固定偏移走逻辑属性镜像。"
+    }
+  ],
+  "props": [],
+  "events": [],
+  "slots": [],
+  "cssVariables": [
+    {
+      "name": "--table-radius",
+      "description": "表格外框圆角，默认 --radius-md。"
+    },
+    {
+      "name": "--table-row-height",
+      "description": "表头与单元格行高，默认 2.5rem；density 会写这个变量。"
+    },
+    {
+      "name": "--table-cell-padding-x",
+      "description": "单元格左右内边距，默认 0.75rem；density 会写这个变量。"
+    },
+    {
+      "name": "--table-cell-padding-y",
+      "description": "单元格上下内边距，默认 0.5rem；density 会写这个变量。"
+    },
+    {
+      "name": "--table-border-color",
+      "description": "外框、表头底边与单元格网格线颜色，默认 --border。"
+    },
+    {
+      "name": "--table-header-background",
+      "description": "表头背景，默认 --muted-background。"
+    },
+    {
+      "name": "--table-striped-background",
+      "description": "striped 下偶数行背景，默认 --muted-background 混色 35%。"
+    },
+    {
+      "name": "--table-row-hover-background",
+      "description": "行悬停背景，默认 --muted-background 混色 50%；hoverable={false} 时置空。"
+    },
+    {
+      "name": "--table-empty-height",
+      "description": "空态区域高度，默认 8rem。"
+    }
+  ],
+  "instance": {
+    "title": "导出函数",
+    "description": "与表格部件同入口具名导出（@fex-design/react/primitive/table）；树形与密度 helper 在 @fex-design/core/table。",
+    "methods": [
+      {
+        "name": "createSelectionColumn",
+        "description": "生成行选择列，type 支持 checkbox 与 radio，遵守行的 enableRowSelection；配置支持 header、hideSelectAll、getCheckboxProps、getHeaderCheckboxProps、cell、align。"
+      },
+      {
+        "name": "createExpandColumn",
+        "description": "生成行展开列，支持自定义 header 与 indent（每层缩进 px，默认 20；传 false 不写 meta.treeIndent 锚点）。UI 层 expanded 配置会自动调用它；UI 关闭缩进（expanded.indent: false）后走 Primitive 手动布点时用 getTableRowIndentStyle。"
+      },
+      {
+        "name": "createRowNumberColumn",
+        "description": "生成序号列，header 默认「序号」，scope 为 page（默认，每页从 1 重数）或 all（跨页连续）。"
+      },
+      {
+        "name": "getTableRowIndentStyle",
+        "description": "按 row.depth 返回缩进样式，用在你指定的列上。UI 层默认自动缩进（expanded.indent 默认 20），传 expanded.indent: false 关闭后可用它自行布点。"
+      },
+      {
+        "name": "getTableTreeIndentPlan",
+        "description": "根据 leafColumns 找出缩进锚点列（meta.treeIndent 的展开列 + 第一个数据列），返回 { size, columnIds }；UI 渲染层内部使用，自建渲染管线时可复用。"
+      },
+      {
+        "name": "getTableCellTreeIndentStyle",
+        "description": "按 row.depth 返回锚点单元格的缩进内联样式（paddingInlineStart = base(默认 12) + depth × size），depth 0 或 size ≤ 0 返回 undefined；与 getTableTreeIndentPlan 搭配使用。"
+      },
+      {
+        "name": "getTableColumnPinStyles",
+        "description": "返回固定列的 sticky 定位样式。"
+      },
+      {
+        "name": "getTableColumnEllipsis",
+        "description": "读 meta.ellipsis 判断该列是否省略；getTableColumnEllipsisTitle 判断是否自动补 title。"
+      },
+      {
+        "name": "getTableColumnAlignClassName",
+        "description": "把 meta.align 换成 text-start / text-center / text-end。"
+      },
+      {
+        "name": "getTableSubRows",
+        "description": "读 children 字段返回子行，直接给 getSubRows 用。"
+      },
+      {
+        "name": "getTableExpandedRowIds",
+        "description": "生成默认展开的 expanded state，可限制展开层数。"
+      },
+      {
+        "name": "getTableTreeDepth",
+        "description": "返回树的最大层级（根层为 1）。"
+      },
+      {
+        "name": "getTableDensityTokens",
+        "description": "返回 sm / md / lg 的行高与单元格内边距数值。"
+      }
+    ]
+  }
+}

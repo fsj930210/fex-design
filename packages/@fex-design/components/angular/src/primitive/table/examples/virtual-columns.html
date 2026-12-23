@@ -1,0 +1,54 @@
+<div class="w-full min-w-0 space-y-3">
+  <div class="w-full min-w-0">
+    <div tableRoot [scroll]="{ x: (cols + 1) * colWidth, y: 320 }">
+      <ng-container
+        tableColumnVirtualizer
+        [widths]="columnWidths()"
+        #virtual="tableColumnVirtualizer"
+      ></ng-container>
+      <colgroup tableColGroup [columns]="leafColumns()" [columnWindow]="virtual.columnWindow()"></colgroup>
+      <thead tableHeader>
+        @for (group of headerGroups(); track group.id) {
+          <tr tableRow>
+            @if (virtual.columnWindow().virtualized && virtual.columnWindow().leadingWidth > 0) {
+              <th tableHead aria-hidden="true" [style.width.px]="virtual.columnWindow()!.leadingWidth" style="padding:0"></th>
+            }
+            @for (header of visibleHeaders(group.headers, virtual.columnWindow()); track header.id) {
+              <th tableHead [attr.colSpan]="header.colSpan">
+                @if (!header.isPlaceholder) {
+                  <ng-template [flexRenderHeader]="header" let-headerValue>{{ headerValue }}</ng-template>
+                }
+              </th>
+            }
+            @if (virtual.columnWindow().virtualized && virtual.columnWindow().trailingWidth > 0) {
+              <th tableHead aria-hidden="true" [style.width.px]="virtual.columnWindow()!.trailingWidth" style="padding:0"></th>
+            }
+          </tr>
+        }
+      </thead>
+      <tbody
+        tableVirtualBody
+        [items]="tableRows()"
+        [columnCount]="leafColumns().length"
+        [getItemKey]="itemKey"
+      >
+        <ng-template let-row>
+          <tr tableRow>
+            @if (virtual.columnWindow().virtualized && virtual.columnWindow().leadingWidth > 0) {
+              <td tableCell aria-hidden="true" [style.width.px]="virtual.columnWindow()!.leadingWidth" style="padding:0"></td>
+            }
+            @for (cell of visibleCells(row, virtual.columnWindow()); track cell.id) {
+              <td tableCell>
+                <ng-template [flexRenderCell]="cell" let-cellValue>{{ cellValue }}</ng-template>
+              </td>
+            }
+            @if (virtual.columnWindow().virtualized && virtual.columnWindow().trailingWidth > 0) {
+              <td tableCell aria-hidden="true" [style.width.px]="virtual.columnWindow()!.trailingWidth" style="padding:0"></td>
+            }
+          </tr>
+        </ng-template>
+      </tbody>
+    </div>
+  </div>
+  <p class="text-xs text-muted-foreground">列虚拟要求列宽确定：每列宽度固定，共 31 列，总宽约 4340px。外层 scroll.x 撑出横向滚动，只渲染横向可视区间的列。</p>
+</div>

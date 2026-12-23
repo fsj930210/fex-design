@@ -1,9 +1,8 @@
 import { tableBodyClassName } from '@fex-design/components-styles/table'
 import { cn } from '@fex-design/utils'
-import type { JSX, ParentProps } from 'solid-js'
-import { splitProps } from 'solid-js'
+import { splitProps, type JSX } from 'solid-js'
 
-export type TableBodyProps = ParentProps<JSX.HTMLAttributes<HTMLTableSectionElement>>
+export type TableBodyProps = JSX.HTMLAttributes<HTMLTableSectionElement>
 
 export function TableBody(props: TableBodyProps) {
   const [local, rest] = splitProps(props, ['class', 'children'])

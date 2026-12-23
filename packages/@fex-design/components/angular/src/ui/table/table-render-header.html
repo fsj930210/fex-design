@@ -1,0 +1,71 @@
+@for (group of headerGroups(); track group.id) {
+  @let rowExtra = headerRowAttrs(group, $index);
+  <tr
+    tableRow
+    [nativeAttributes]="rowExtra.native"
+    [class]="headerRowClass(rowExtra)"
+    [style]="headerRowStyle(rowExtra)"
+  >
+    @if (columnWindow()?.virtualized && columnWindow()!.leadingWidth > 0) {
+      <th tableHead aria-hidden="true" [style.width.px]="columnWindow()!.leadingWidth" style="padding:0"></th>
+    }
+    @for (header of visibleHeaders(group); track headerKey(header, $index)) {
+      @if (contextMenu(); as menu) {
+        <ng-container
+          contextMenuRoot
+          tableHeaderContextMenu
+          #menuRoot="tableHeaderContextMenu"
+          [popoverProps]="contextMenuPopoverProps"
+        >
+          <ng-template popoverPortal>
+            <div contextMenuContent>
+              <span
+                tableColumnMenuContent
+                [column]="header.column"
+                [table]="table()"
+                [items]="menu.items"
+              ></span>
+            </div>
+          </ng-template>
+        </ng-container>
+        <ng-container
+          [ngTemplateOutlet]="headerCellTpl"
+          [ngTemplateOutletContext]="{ $implicit: header, root: menuRoot }"
+        />
+      } @else {
+        <ng-container
+          [ngTemplateOutlet]="headerCellTpl"
+          [ngTemplateOutletContext]="{ $implicit: header }"
+        />
+      }
+    }
+    @if (columnWindow()?.virtualized && columnWindow()!.trailingWidth > 0) {
+      <th tableHead aria-hidden="true" [style.width.px]="columnWindow()!.trailingWidth" style="padding:0"></th>
+    }
+  </tr>
+}
+
+<ng-template #headerCellTpl let-header let-menuRoot="root">
+  @let extra = headAttrs(header);
+  <th
+    tableHead
+    [nativeAttributes]="extra.native"
+    [attr.colSpan]="headColSpan(header)"
+    [attr.rowSpan]="headRowSpan(header)"
+    [ellipsis]="headEllipsis(header)"
+    [title]="headTitle(header)"
+    [class]="headClass(header, extra)"
+    [style]="headStyle(header, extra)"
+    (contextmenu)="openHeaderMenu($event, header, menuRoot)"
+  >
+    @if (!header.isPlaceholder) {
+      <ng-template [flexRenderHeader]="header" let-headerValue>{{ headerValue }}</ng-template>
+      <span
+        tableColumnResizeHandle
+        [header]="header"
+        [class]="classNames()?.resizeHandle"
+        [style]="styles()?.resizeHandle"
+      ></span>
+    }
+  </th>
+</ng-template>

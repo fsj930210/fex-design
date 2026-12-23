@@ -1,0 +1,100 @@
+<div popoverRoot class="inline-flex" placement="bottomLeft">
+  <button button popoverTrigger type="button" variant="outlined" [class]="triggerClass()">
+    @if (triggerView().template; as customTrigger) {
+      <ng-container [ngTemplateOutlet]="customTrigger" />
+    } @else {
+      {{ triggerView().text }}
+    }
+  </button>
+  <ng-template popoverPortal>
+    <div popoverContent class="w-72 p-2">
+      <div class="mb-2 text-sm font-medium">
+        @if (titleView().template; as customTitle) {
+          <ng-container [ngTemplateOutlet]="customTitle" />
+        } @else {
+          {{ titleView().text }}
+        }
+      </div>
+      <div inputRoot [value]="search()" class="mb-2" (change)="onSearchInput($event)">
+        <span inputPrefix>
+          <svg searchIcon class="size-4 text-muted-foreground"></svg>
+        </span>
+        <input
+          inputControl
+          [placeholder]="searchPlaceholder()"
+          [attr.aria-label]="searchPlaceholder()"
+        />
+      </div>
+      <div [sortableRegion]="containerId()" class="max-h-64 overflow-y-auto">
+        <div treeRoot [options]="treeOptions()">
+          <div treeViewport>
+            <ng-template let-item>
+              @let itemKey = stringKey(item.key);
+              @let group = model().groupsByKey.get(itemKey);
+              <div [sortableItem]="itemKey" class="flex items-center">
+                <div [treeItem]="item.key" class="flex min-w-0 flex-1 items-center gap-1 pr-1">
+                  @if (enableReorder() && showHandle()) {
+                    <button
+                      sortableHandle
+                      type="button"
+                      class="inline-grid size-5 shrink-0 place-items-center p-0 text-muted-foreground"
+                      [attr.aria-label]="dragLabel(item)"
+                    >
+                      <svg gripVerticalIcon class="size-3.5"></svg>
+                    </button>
+                  }
+                  @if (!item.isLeaf) {
+                    <button [treeTrigger]="item.key"></button>
+                  }
+                  @if (showCheckbox()) {
+                    <div treeCheckbox [attr.aria-label]="toggleLabel(item)"></div>
+                  }
+                  <span treeTitle class="min-w-0 flex-1 truncate text-sm">{{ item.title }}</span>
+                  @if (showCheckbox() && group) {
+                    <span class="ml-auto text-[10px] tabular-nums text-muted-foreground">
+                      {{ visibleCount(itemKey) }}/{{ group.columns.length }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+      @if (showCheckbox() || enableReorder()) {
+        <div class="mt-2 flex justify-between border-t border-border pt-2 text-xs">
+          @if (showCheckbox()) {
+            <button
+              button
+              type="button"
+              variant="text"
+              class="text-muted-foreground hover:text-foreground"
+              (click)="showAll()"
+            >
+              Show all
+            </button>
+          }
+          @if (enableReorder()) {
+            <button
+              button
+              type="button"
+              variant="text"
+              class="text-muted-foreground hover:text-foreground"
+              (click)="resetOrder()"
+            >
+              Reset order
+            </button>
+          }
+        </div>
+      }
+      @if (overlay().visible) {
+        <div
+          tableColumnsPanelOverlay
+          [label]="overlay().label"
+          [count]="overlay().count"
+          [overlayStyle]="overlay().style"
+        ></div>
+      }
+    </div>
+  </ng-template>
+</div>

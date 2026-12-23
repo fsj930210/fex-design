@@ -1,0 +1,14 @@
+@if (visible()) {
+  @if (preview(); as currentPreview) {
+    @if (guide(); as currentGuide) {
+      <span
+        data-slot="table-column-resize-preview"
+        [class]="previewClassName"
+        [style]="previewStyle()"
+        aria-hidden="true"
+      >
+        <span [class]="previewLabelClassName">{{ currentPreview.size }}px</span>
+      </span>
+    }
+  }
+}

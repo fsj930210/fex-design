@@ -1,0 +1,21 @@
+<div class="w-full min-w-0">
+  <ng-template #toolbar>
+    <div class="flex items-center gap-3 text-xs">
+      <button
+        type="button"
+        class="shrink-0 whitespace-nowrap rounded border border-border px-2 py-1"
+        (click)="toggleSortMode()"
+      >
+        {{ multi() ? '多列排序' : '单列排序' }}
+      </button>
+      <span class="text-muted-foreground">
+        @if (multi()) {
+          依次点击多个表头叠加排序，无需按 Shift。
+        } @else {
+          点击表头切换升序 / 降序 / 取消，再次点击其他列会替换当前排序。
+        }
+      </span>
+    </div>
+  </ng-template>
+  <div [table]="table" [toolbar]="toolbar"></div>
+</div>

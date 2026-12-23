@@ -1,0 +1,19 @@
+<div class="w-full min-w-0 space-y-4">
+  <div class="space-y-2">
+    <p class="text-xs text-muted-foreground">
+      <code>meta.align</code> 取 <code>start</code> / <code>center</code> / <code>end</code>（逻辑方向，RTL 下自动镜像）：文本列左对齐、状态居中、数字右对齐，表头跟随同一列。
+    </p>
+    <div class="w-full min-w-0">
+      <div [table]="table" border></div>
+    </div>
+  </div>
+  <div class="space-y-2">
+    <p class="text-xs text-muted-foreground">
+      <code>hoverable=&#123;false&#125;</code> 关掉行 hover 底色；选中行（<code>data-state=selected</code>）与展开行的底色仍然保留，因为只是把 hover
+      用的那个变量置空。
+    </p>
+    <div class="w-full min-w-0">
+      <div [table]="table" border [hoverable]="false"></div>
+    </div>
+  </div>
+</div>

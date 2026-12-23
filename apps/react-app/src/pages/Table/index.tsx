@@ -1,7 +1,7 @@
 import { Badge } from '@fex-design/react/primitive/badge'
 import { Card } from '@fex-design/react/ui/card'
 import {
-  Table,
+  TableRoot,
   TableBody,
   TableCaption,
   TableCell,
@@ -31,7 +31,7 @@ export function TablePage() {
           </p>
         </header>
         <Card title="Primitive" description="Caption, header, body, row, and cell slots.">
-          <Table>
+          <TableRoot>
             <TableCaption>Latest three invoices</TableCaption>
             <TableHeader>
               <TableRow>
@@ -53,7 +53,7 @@ export function TablePage() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+          </TableRoot>
         </Card>
       </div>
     </main>

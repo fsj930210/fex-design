@@ -1,0 +1,26 @@
+<div class="w-full min-w-0 space-y-3">
+  <div
+    radioGroup
+    orientation="horizontal"
+    class="w-fit gap-3"
+    [value]="scope()"
+    (onChange)="setScope($event.value)"
+  >
+    <div radio value="page">当页序号</div>
+    <div radio value="all">全量序号</div>
+  </div>
+  <div class="w-full min-w-0">
+    <div
+      [table]="table"
+      [pagination]="{
+        total: total,
+        pageSizeOptions: [5, 10, 20],
+        showSizeChanger: true,
+        showTotal: true,
+        showQuickJumper: true,
+      }"
+      [scroll]="{ x: 560 }"
+    ></div>
+  </div>
+  <p class="text-xs text-muted-foreground">createRowNumberColumn 默认表头「序号」、当页从 1 重新数；scope: 'all' 跨页连续。排序、筛选后都按当前显示顺序重排，编号不跟原始数据下标走。</p>
+</div>

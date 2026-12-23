@@ -1,0 +1,197 @@
+<div
+  tableRoot
+  #root="tableRoot"
+  [loading]="loading()"
+  [containerClassName]="className()"
+  [scroll]="scroll()"
+  [sticky]="sticky()"
+  [density]="density()"
+  [hoverable]="hoverable()"
+  [border]="border()"
+  [striped]="striped()"
+  (scrollChange)="scrollChange.emit($event)"
+>
+  <colgroup tableColGroup [columns]="geometry().leafColumns"></colgroup>
+  <thead tableHeader>
+    @for (group of geometry().headerGroups; track group.id) {
+      <tr tableRow>
+        @for (header of group.headers; track headerKey(header, $index)) {
+          @if (headerMenu(); as menu) {
+            <ng-container
+              contextMenuRoot
+              tableExampleHeaderMenu
+              #menuRoot="tableExampleHeaderMenu"
+              [popoverProps]="contextMenuPopoverProps"
+            >
+              <ng-template popoverPortal>
+                <div contextMenuContent>
+                  <span
+                    tableColumnMenuContent
+                    [column]="header.column"
+                    [table]="table()"
+                    [items]="menu.items"
+                    [strategies]="menu.strategies"
+                  ></span>
+                </div>
+              </ng-template>
+            </ng-container>
+            @if (wrapHeader(); as wrap) {
+              <ng-container
+                [ngTemplateOutlet]="wrap"
+                [ngTemplateOutletContext]="{
+                  $implicit: header,
+                  header: header,
+                  table: table(),
+                  cell: cellTpl,
+                  root: menuRoot
+                }"
+              />
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="cellTpl"
+                [ngTemplateOutletContext]="{ $implicit: header, root: menuRoot }"
+              />
+            }
+          } @else if (wrapHeader(); as wrap) {
+            <ng-container
+              [ngTemplateOutlet]="wrap"
+              [ngTemplateOutletContext]="{
+                $implicit: header,
+                header: header,
+                table: table(),
+                cell: cellTpl
+              }"
+            />
+          } @else {
+            <ng-container
+              [ngTemplateOutlet]="cellTpl"
+              [ngTemplateOutletContext]="{ $implicit: header }"
+            />
+          }
+        }
+      </tr>
+    }
+  </thead>
+  @if (topRows().length > 0) {
+    <tbody #topBand tableBody>
+      @for (row of topRows(); track row.id; let index = $index) {
+        <ng-container
+          [ngTemplateOutlet]="rowTpl"
+          [ngTemplateOutletContext]="{ $implicit: row, index: index, rows: topRows(), pin: 'top' }"
+        />
+      }
+    </tbody>
+  }
+  <tbody tableBody>
+    @if (showEmpty()) {
+      <ng-container [ngTemplateOutlet]="emptyRowTpl" />
+    } @else {
+      @for (row of bodyRows(); track row.id; let index = $index) {
+        <ng-container
+          [ngTemplateOutlet]="rowTpl"
+          [ngTemplateOutletContext]="{ $implicit: row, index: index, rows: bodyRows() }"
+        />
+      }
+    }
+  </tbody>
+  @if (bottomRows().length > 0) {
+    <tbody #bottomBand tableBody>
+      @for (row of bottomRows(); track row.id; let index = $index) {
+        <ng-container
+          [ngTemplateOutlet]="rowTpl"
+          [ngTemplateOutletContext]="{
+            $implicit: row,
+            index: index,
+            rows: bottomRows(),
+            pin: 'bottom'
+          }"
+        />
+      }
+    </tbody>
+  }
+  @if (footer() !== undefined) {
+    <tfoot tableFooter [sticky]="footerSticky()">
+      @if (footerTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else {
+        {{ footerText() }}
+      }
+    </tfoot>
+  }
+</div>
+
+<ng-template #cellTpl let-header let-root="root">
+  @let extra = headAttrs(header);
+  <th
+    tableHead
+    [tableDndTarget]="extra.dnd"
+    [attr.colSpan]="header.colSpan"
+    [attr.data-sortable-id]="extra.dataSortableId ?? null"
+    [attr.data-sortable-container-id]="extra.dataSortableContainerId ?? null"
+    [attr.data-sortable-motion-id]="extra.dataSortableMotionId ?? null"
+    [ellipsis]="headEllipsis(header)"
+    [title]="headTitle(header)"
+    [class]="headClass(header, extra)"
+    [style]="headStyle(header, extra)"
+    (contextmenu)="onHeaderContextMenu($event, header, root)"
+    (pointerdown)="extra.pointerdown && extra.pointerdown($event)"
+  >
+    @if (!header.isPlaceholder) {
+      <ng-template [flexRenderHeader]="header" let-headerValue>{{ headerValue }}</ng-template>
+      <span tableColumnResizeHandle [header]="header"></span>
+    }
+  </th>
+</ng-template>
+
+<ng-template #emptyRowTpl>
+  <tr tableRow>
+    <td tableCell [attr.colSpan]="geometry().leafColumns.length">
+      <div [class]="tableEmptyClassName">
+        @if (emptyTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" />
+        } @else {
+          {{ emptyText() }}
+        }
+      </div>
+    </td>
+  </tr>
+</ng-template>
+
+<ng-template #rowTpl let-row let-index="index" let-rows="rows" let-pin="pin">
+  @let extra = rowAttrs(row);
+  <tr
+    tableRow
+    [tableDndTarget]="extra.dnd"
+    [attr.data-state]="row.getIsSelected?.() ? 'selected' : null"
+    [attr.data-pinned]="row.getIsPinned?.() || null"
+    [attr.data-sortable-id]="extra.dataSortableId ?? null"
+    [attr.data-sortable-container-id]="extra.dataSortableContainerId ?? null"
+    [attr.data-sortable-motion-id]="extra.dataSortableMotionId ?? null"
+    [class]="rowClass(index, rows.length, pin, extra)"
+    [style]="rowStyle(index, rows.length, pin, extra)"
+    (click)="onRowClick($event, extra)"
+    (pointerdown)="extra.pointerdown && extra.pointerdown($event)"
+  >
+    @for (cell of visibleCells(row); track cell.id) {
+      @let cellExtra = cellAttrs(cell);
+      <td
+        tableCell
+        [attr.colSpan]="cellExtra.colSpan ?? null"
+        [tableDndTarget]="cellExtra.dnd"
+        [attr.data-sortable-id]="cellExtra.dataSortableId ?? null"
+        [attr.data-sortable-container-id]="cellExtra.dataSortableContainerId ?? null"
+        [attr.data-sortable-motion-id]="cellExtra.dataSortableMotionId ?? null"
+        [attr.data-selected]="cellExtra.dataSelected ?? null"
+        [ellipsis]="cellEllipsis(cell)"
+        [title]="cellTitleAttr(cell)"
+        [class]="cellClass(cell, cellExtra)"
+        [style]="cellStyle(cell, cellExtra)"
+        (pointerdown)="cellExtra.pointerdown && cellExtra.pointerdown($event)"
+        (mousedown)="cellExtra.mousedown && cellExtra.mousedown($event)"
+        (mouseenter)="cellExtra.mouseenter && cellExtra.mouseenter($event)"
+      >
+        <ng-template [flexRenderCell]="cell" let-cellValue>{{ cellValue }}</ng-template>
+      </td>
+    }
+  </tr>
+</ng-template>

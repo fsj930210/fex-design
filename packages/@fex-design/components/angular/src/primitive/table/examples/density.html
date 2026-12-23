@@ -1,0 +1,13 @@
+<div class="w-full min-w-0 space-y-4">
+  <p class="text-xs text-muted-foreground">
+    <code>density</code> 一次改 <code>--table-row-height</code>、<code>--table-cell-padding-x</code>、<code>--table-cell-padding-y</code>，列宽和列宽拖拽都不受影响；需要单独微调时仍可在容器上覆盖这三个变量。
+  </p>
+  @for (item of densities; track item.value) {
+    <div class="space-y-2">
+      <p class="text-xs font-medium text-muted-foreground">{{ item.label }}</p>
+      <div class="w-full min-w-0">
+        <div tableExampleRender [table]="table" [density]="item.value"></div>
+      </div>
+    </div>
+  }
+</div>

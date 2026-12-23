@@ -1,15 +1,15 @@
 <script lang="ts">
   import { tableRowClassName } from "@fex-design/components-styles/table";
   import { cn } from "@fex-design/utils";
-  import type { Snippet } from "svelte";
-  import type { HTMLAttributes } from "svelte/elements";
-  interface Props extends Omit<HTMLAttributes<HTMLTableRowElement>, "class"> {
-    class?: string;
-    children?: Snippet;
-  }
-  let { class: className, children, ...rest }: Props = $props();
-  const classList = $derived(cn(tableRowClassName, className));
+  import type { TableRowProps } from "./table-elements.types";
+
+  let {
+    class: className,
+    children,
+    ...rest
+  }: TableRowProps = $props();
 </script>
 
-<tr {...rest} data-slot="table-row" class={classList}>{@render children?.()}</tr
->
+<tr {...rest} data-slot="table-row" class={cn(tableRowClassName, className)}>
+  {@render children?.()}
+</tr>

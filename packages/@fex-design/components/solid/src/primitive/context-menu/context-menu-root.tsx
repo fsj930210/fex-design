@@ -2,14 +2,15 @@ import { createContextMenuController } from '@fex-design/core/overlay/context-me
 import type { ContextMenuOptions } from '@fex-design/core/overlay/context-menu/types'
 import {
   createEffect,
-  createSignal,
   onCleanup,
   splitProps,
   type JSX,
   type ParentProps,
 } from 'solid-js'
 import { createCoreStoreSignal } from '@fex-design/solid/primitives/create-core-store-signal'
-import { ContextMenuContext } from './context-menu-context'
+import { ContextMenuContext } from './context'
+import { PopoverContext } from '../popover/popover-context'
+import { MenuContext, MenuLevelContext, SubMenuContext } from '../menu/context'
 
 export interface ContextMenuProps<T = unknown>
   extends Omit<ParentProps, 'children'>, Omit<ContextMenuOptions<T>, 'onOpenChange'> {
@@ -19,51 +20,65 @@ export interface ContextMenuProps<T = unknown>
 export type ContextMenuRootProps<T = unknown> = ContextMenuProps<T>
 
 function ContextMenuChildren(props: { children: JSX.Element | (() => JSX.Element) }) {
-  return typeof props.children === 'function' ? props.children() : props.children
+  const content = props.children
+  return typeof content === 'function' ? content() : content
 }
 
-export function ContextMenu(props: ContextMenuProps<any>) {
+export function ContextMenuRoot(props: ContextMenuProps<any>) {
   const [local] = splitProps(props, [
     'children',
     'open',
     'defaultOpen',
     'onOpenChange',
-    'side',
-    'align',
-    'sideOffset',
+    'popoverProps',
+    'menuProps',
+    'closeOnSelect',
   ])
-  const [open, setOpen] = createSignal(local.open ?? local.defaultOpen ?? false)
   const controller = createContextMenuController<any>({
-    ...props,
-    open: open(),
-    side: local.side ?? 'right',
-    align: local.align ?? 'start',
-    sideOffset: local.sideOffset ?? 2,
+    open: local.open,
+    defaultOpen: local.defaultOpen,
+    popoverProps: local.popoverProps,
+    menuProps: local.menuProps,
+    closeOnSelect: local.closeOnSelect,
     onOpenChange(nextOpen, info) {
-      if (local.open === undefined) setOpen(nextOpen)
       local.onOpenChange?.(nextOpen, info)
     },
   })
   createEffect(() =>
     controller.setOptions({
-      ...props,
-      open: local.open ?? open(),
-      side: local.side ?? 'right',
-      align: local.align ?? 'start',
-      sideOffset: local.sideOffset ?? 2,
+      open: local.open,
+      defaultOpen: local.defaultOpen,
+      popoverProps: local.popoverProps,
+      menuProps: local.menuProps,
+      closeOnSelect: local.closeOnSelect,
       onOpenChange(nextOpen, info) {
-        if (local.open === undefined) setOpen(nextOpen)
         local.onOpenChange?.(nextOpen, info)
       },
     }),
   )
   const snapshot = createCoreStoreSignal(controller)
+  const overlaySnapshot = createCoreStoreSignal(controller.overlay)
+  const popover = {
+    overlay: controller.overlay,
+    snapshot: overlaySnapshot,
+    arrowElement: { current: null },
+    contentElement: { current: null },
+    triggerElement: { current: null },
+    hoverAncestors: controller.overlay.ancestors,
+  }
   onCleanup(() => controller.destroy())
   return (
     <ContextMenuContext.Provider value={{ controller, snapshot }}>
-      <ContextMenuChildren children={props.children} />
+      <PopoverContext.Provider value={popover}>
+        <MenuContext.Provider value={controller.dom}>
+          <MenuLevelContext.Provider value={undefined}>
+            <SubMenuContext.Provider value={undefined}>
+              <ContextMenuChildren children={props.children} />
+            </SubMenuContext.Provider>
+          </MenuLevelContext.Provider>
+        </MenuContext.Provider>
+      </PopoverContext.Provider>
     </ContextMenuContext.Provider>
   )
 }
 
-export { ContextMenu as ContextMenuRoot }

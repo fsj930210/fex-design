@@ -1,81 +1,53 @@
 <script setup lang="ts" generic="TPayload = unknown">
 import { createContextMenuController } from '@fex-design/core/overlay/context-menu/create-context-menu-controller'
 import type { ContextMenuOptions } from '@fex-design/core/overlay/context-menu/types'
-import { onBeforeUnmount, provide, ref, watchEffect } from 'vue'
+import { onBeforeUnmount, provide, watchEffect, shallowRef } from 'vue'
 import { useCoreStore } from '@fex-design/vue/composables/use-core-store'
 import { contextMenuKey, type ContextMenuContext } from './context'
+import { popoverKey } from '../popover/context'
+import { menuKey, menuLevelKey, subMenuKey } from '../menu/context'
 
-type ContextMenuPlacement =
-  | 'top'
-  | 'right'
-  | 'bottom'
-  | 'left'
-  | 'topLeft'
-  | 'topRight'
-  | 'bottomLeft'
-  | 'bottomRight'
-  | 'leftTop'
-  | 'leftBottom'
-  | 'rightTop'
-  | 'rightBottom'
 type ContextMenuRootProps<T> = {
-  open?: boolean
-  defaultOpen?: boolean
-  placement?: ContextMenuPlacement
-  side?: 'top' | 'right' | 'bottom' | 'left'
-  align?: 'start' | 'center' | 'end'
-  alignOffset?: number
-  sideOffset?: number
-  offset?: number
-  strategy?: 'absolute' | 'fixed'
-  avoidCollisions?: boolean
-  autoAdjustOverflow?: boolean
-  collisionBoundary?: unknown
-  collisionPadding?: number | { top?: number; right?: number; bottom?: number; left?: number }
-  arrow?: boolean
-  arrowPadding?: number
-  matchReferenceWidth?: boolean | 'min'
-  hideWhenDetached?: boolean
-  zIndex?: number
-  forceMount?: boolean
-  closeDelay?: number
-  modal?: boolean
-  dismiss?: { escapeKey?: boolean; outsidePointer?: boolean; overlayPointer?: boolean }
-  disabled?: boolean
-  getPopupContainer?: (referenceElement: HTMLElement | null) => HTMLElement
-  hoverOpenDelay?: number
-  hoverCloseDelay?: number
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  popoverProps?: ContextMenuOptions<T>['popoverProps']
+  menuProps?: ContextMenuOptions<T>['menuProps']
+  closeOnSelect?: boolean | undefined
 }
 type ContextMenuChangeInfo<T> = Parameters<NonNullable<ContextMenuOptions<T>['onOpenChange']>>[1]
 const props = withDefaults(defineProps<ContextMenuRootProps<TPayload>>(), {
   open: undefined,
   defaultOpen: false,
-  side: 'right',
-  align: 'start',
-  sideOffset: 2,
+  closeOnSelect: true,
 })
 const emit = defineEmits<{ openChange: [boolean, unknown] }>()
-const localOpen = ref(props.defaultOpen)
-const controller = createContextMenuController<TPayload>({
-  ...props,
-  open: props.open ?? localOpen.value,
-  onOpenChange(open: boolean, info: ContextMenuChangeInfo<TPayload>) {
-    if (props.open === undefined) localOpen.value = open
-    emit('openChange', open, info)
-  },
-} as unknown as ContextMenuOptions<TPayload>)
-const snapshot = useCoreStore(controller)
-watchEffect(() =>
-  controller.setOptions({
-    ...props,
-    open: props.open ?? localOpen.value,
+function createOptions(): ContextMenuOptions<TPayload> {
+  return {
+    open: props.open,
+    defaultOpen: props.defaultOpen,
+    popoverProps: props.popoverProps,
+    menuProps: props.menuProps,
+    closeOnSelect: props.closeOnSelect,
     onOpenChange(open: boolean, info: ContextMenuChangeInfo<TPayload>) {
-      if (props.open === undefined) localOpen.value = open
       emit('openChange', open, info)
     },
-  } as unknown as ContextMenuOptions<TPayload>),
-)
-provide(contextMenuKey, { controller, snapshot } as unknown as ContextMenuContext)
+  }
+}
+const controller = createContextMenuController<TPayload>(createOptions())
+const snapshot = useCoreStore(controller)
+const overlaySnapshot = useCoreStore(controller.overlay)
+watchEffect(() => controller.setOptions(createOptions()))
+provide(contextMenuKey, { controller, snapshot })
+provide(popoverKey, {
+  overlay: controller.overlay,
+  snapshot: overlaySnapshot,
+  arrowElement: shallowRef(null),
+  triggerElement: shallowRef(null),
+  hoverAncestors: controller.overlay.ancestors,
+})
+provide(menuKey, controller.dom)
+provide(menuLevelKey, undefined)
+provide(subMenuKey, undefined)
 onBeforeUnmount(() => controller.destroy())
 </script>
 <template><slot /></template>

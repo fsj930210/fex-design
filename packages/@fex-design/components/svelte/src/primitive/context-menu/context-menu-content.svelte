@@ -1,57 +1,42 @@
 <script lang="ts">
-  import {
-    popoverContentClassName,
-    popoverMenuContentClassName,
-  } from "@fex-design/components-styles/popover";
-  import { cn } from "@fex-design/utils";
-  import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
+  import { menuContentClassName, menuRootClassName } from "@fex-design/components-styles/menu";
+  import { popoverMenuContentClassName } from "@fex-design/components-styles/popover";
+  import { readableCoreStore } from "@fex-design/svelte/stores/core-store";
+  import { cn } from "@fex-design/utils";
   import { getContext } from "svelte";
+  import { PopoverContent } from "../popover";
   import {
     contextMenuContextKey,
     type ContextMenuContext,
-  } from "./context-menu-context";
-  interface Props extends HTMLAttributes<HTMLDivElement> {
-    children?: Snippet;
-  }
+  } from "./context";
+
   let {
     children,
     class: className,
-    style,
-    role = "menu",
+    ref = $bindable(null),
     ...rest
-  }: Props = $props();
-  const { controller, snapshot } = getContext<ContextMenuContext>(
-    contextMenuContextKey,
-  );
-  function ref(element: HTMLDivElement) {
-    queueMicrotask(() => controller.overlay.setFloatingElement(element));
-    return {
-      destroy() {
-        controller.overlay.setFloatingElement(null);
-      },
-    };
-  }
+  }: HTMLAttributes<HTMLDivElement> & {
+    ref?: HTMLDivElement | null;
+  } = $props();
+  const context = getContext<ContextMenuContext>(contextMenuContextKey);
+  const snapshot = readableCoreStore(context.controller.menu);
+  // The floating host can mount independently. Keep the menu DOM binding on the current host.
+  $effect(() => {
+    if (ref) return context.controller.bindContent(ref);
+  });
 </script>
 
-{#if $snapshot.overlay.mounted}
-  <div
-    use:ref
-    {...rest}
-    {role}
-    tabindex="-1"
-    data-slot="context-menu-content"
-    data-state={$snapshot.overlay.open ? "open" : "closed"}
-    data-phase={$snapshot.overlay.phase}
-    data-side={$snapshot.overlay.side}
-    data-align={$snapshot.overlay.align}
-    class={cn(
-      popoverContentClassName(),
-      popoverMenuContentClassName,
-      className,
-    )}
-    style={`position:var(--floating-strategy, absolute);left:var(--floating-x,0px);top:var(--floating-y,0px);${style ?? ""}`}
-  >
-    {@render children?.()}
-  </div>
-{/if}
+<PopoverContent
+  {...rest}
+  bind:ref
+  role="menu"
+  class={cn(
+    popoverMenuContentClassName,
+    menuRootClassName({ size: $snapshot.size, color: "none" }),
+    menuContentClassName({ layout: "vertical", background: "none" }),
+    className,
+  )}
+>
+  {@render children?.()}
+</PopoverContent>

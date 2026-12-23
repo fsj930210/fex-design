@@ -1,0 +1,5 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core'
+import { ContextMenuContent, ContextMenuRoot, ContextMenuTrigger } from '@fex-design/angular/primitive/context-menu'
+import { MenuItem, SubMenu, SubMenuContent, SubMenuTrigger } from '@fex-design/angular/primitive/menu'
+@Component({ selector: 'context-menu-submenu-example', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush, imports: [ContextMenuRoot, ContextMenuTrigger, ContextMenuContent, MenuItem, SubMenu, SubMenuTrigger, SubMenuContent], template: `<div contextMenuRoot><button contextMenuTrigger class="rounded border border-dashed p-8">右键打开菜单</button><div contextMenuContent><button menuItem value="rename">重命名</button><div subMenu value="share"><button subMenuTrigger>分享</button><div subMenuContent [content]="shareContent"></div><ng-template #shareContent><button menuItem value="copy-link">复制链接</button><button menuItem value="send">发送</button></ng-template></div></div></div>` })
+export class ContextMenuSubmenuExample {}

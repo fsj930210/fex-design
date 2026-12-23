@@ -1,80 +1,76 @@
 <script lang="ts" generics="TPayload = unknown">
   import type { Snippet } from "svelte";
-  import type { HTMLAttributes } from "svelte/elements";
+  import type { HTMLButtonAttributes } from "svelte/elements";
+  import type { PopoverController } from "@fex-design/core/popover/create-popover";
+  import PopoverTrigger from "../popover/popover-trigger.svelte";
   import { getContext } from "svelte";
+  import {
+    popoverContextKey,
+    type PopoverContext,
+  } from "../popover/popover-context";
   import {
     contextMenuContextKey,
     type ContextMenuContext,
-  } from "./context-menu-context";
+  } from "./context";
 
-  interface Props {
-    payload?: TPayload;
-    children?: Snippet<
-      [
-        {
-          action: (element: HTMLElement) => { destroy: () => void };
-          props: HTMLAttributes<HTMLElement>;
-          state: ReturnType<
-            ContextMenuContext<TPayload>["controller"]["getSnapshot"]
-          >;
-        },
-      ]
-    >;
-  }
-  let { payload, children }: Props = $props();
-  const { controller, snapshot } = getContext<ContextMenuContext<TPayload>>(
+  type TriggerBinding = {
+    action: (element: HTMLElement) => { destroy: () => void };
+    props: HTMLButtonAttributes;
+    state: ReturnType<PopoverController["getSnapshot"]>;
+  };
+
+  let {
+    payload,
+    children,
+  }: { payload?: TPayload; children?: Snippet<[TriggerBinding]> } = $props();
+  const { controller } = getContext<ContextMenuContext<TPayload>>(
     contextMenuContextKey,
   );
-  function eventInfo(event: Event & Partial<PointerEvent>) {
-    return {
-      target: event.target,
-      currentTarget: event.currentTarget,
-      clientX: event.clientX,
-      clientY: event.clientY,
-      button: event.button,
-      pointerType: event.pointerType,
-      event,
-      preventDefault: event.preventDefault.bind(event),
-      stopPropagation: event.stopPropagation.bind(event),
-    };
-  }
-  function action(element: HTMLElement) {
-    controller.overlay.setReferenceElement(element);
-    return {
-      destroy() {
-        controller.overlay.setReferenceElement(null);
+  const { snapshot: popoverSnapshot } = getContext<PopoverContext>(popoverContextKey);
+
+  function openAt(event: MouseEvent | KeyboardEvent, x: number, y: number) {
+    const element = event.currentTarget as HTMLElement;
+    controller.openAt(
+      { payload, element, clientX: x, clientY: y, event },
+      {
+        target: event.target,
+        currentTarget: event.currentTarget,
+        clientX: x,
+        clientY: y,
+        event,
+        preventDefault: event.preventDefault.bind(event),
+        stopPropagation: event.stopPropagation.bind(event),
       },
-    };
+    );
   }
-  const triggerProps = $derived({
-    "aria-haspopup": "menu",
-    "data-state": $snapshot.overlay.open ? "open" : "closed",
-    oncontextmenu: (event: MouseEvent) =>
-      controller.openAt(
-        {
-          payload,
-          element: event.currentTarget as HTMLElement,
-          clientX: event.clientX,
-          clientY: event.clientY,
-          event,
-        },
-        eventInfo(event),
-      ),
-    onkeydown: (event: KeyboardEvent) => {
-      if (
-        (event.shiftKey && event.key === "F10") ||
-        event.key === "ContextMenu"
-      ) {
-        event.preventDefault();
-        const element = event.currentTarget as HTMLElement;
-        const rect = element.getBoundingClientRect();
-        controller.openAt(
-          { payload, element, clientX: rect.left, clientY: rect.bottom, event },
-          eventInfo(event),
-        );
-      }
-    },
-  } satisfies HTMLAttributes<HTMLElement>);
 </script>
 
-{@render children?.({ action, props: triggerProps, state: $snapshot })}
+<PopoverTrigger>
+  {#snippet children(trigger)}
+    {@render children?.({
+      action: trigger.action,
+      props: {
+        ...trigger.props,
+        "aria-haspopup": "menu",
+        oncontextmenu: (event: MouseEvent) => {
+          if (!event.defaultPrevented) openAt(event, event.clientX, event.clientY);
+        },
+        onkeydown: (event: KeyboardEvent) => {
+          trigger.props.onkeydown?.(
+            event as KeyboardEvent & { currentTarget: EventTarget & HTMLButtonElement },
+          );
+          if (
+            !event.defaultPrevented &&
+            ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu")
+          ) {
+            event.preventDefault();
+            const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+            openAt(event, rect.left, rect.bottom);
+          }
+        },
+      } satisfies HTMLButtonAttributes,
+      state: $popoverSnapshot,
+    })}
+  {/snippet}
+</PopoverTrigger>
+

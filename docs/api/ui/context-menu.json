@@ -1,0 +1,129 @@
+{
+  "name": "ContextMenu",
+  "slug": "context-menu",
+  "layer": "ui",
+  "status": "draft",
+  "description": "组合 Popover 和 Menu 的右键操作菜单。",
+  "importPath": {
+    "react": "@fex-design/react/ui/context-menu",
+    "vue": "@fex-design/vue/ui/context-menu",
+    "solid": "@fex-design/solid/ui/context-menu",
+    "svelte": "@fex-design/svelte/ui/context-menu",
+    "angular": "@fex-design/angular/ui/context-menu",
+    "lit": "@fex-design/lit/ui/context-menu"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "readonly MenuItemData[]",
+      "description": "菜单项数据。"
+    },
+    {
+      "name": "payload",
+      "type": "unknown",
+      "description": "右键或键盘打开时传给菜单状态的目标数据。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "受控的根浮层打开状态。"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "非受控初始打开状态。"
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "default": "true",
+      "description": "叶子项成功激活后请求关闭。"
+    },
+    {
+      "name": "popoverProps",
+      "type": "Omit<PopoverOptions, 'trigger' | 'open' | 'defaultOpen' | 'onOpenChange'>",
+      "description": "Popover 配置入口。详见 Popover API。",
+      "link": "popover"
+    },
+    {
+      "name": "menuProps",
+      "type": "Omit<MenuOptions, 'layout' | 'inlineAccordion'>",
+      "description": "Menu 配置入口。详见 Menu API。",
+      "link": "menu"
+    },
+    {
+      "name": "classNames",
+      "type": "ContextMenuClassNames",
+      "description": "按菜单部件和浮层内容定制 class，支持 content、root、item、subMenuTrigger、subMenuContent、group、separator。"
+    },
+    {
+      "name": "styles",
+      "type": "ContextMenuStyles",
+      "description": "按菜单部件和浮层内容定制框架原生样式，支持 content、root、item、subMenuTrigger、subMenuContent、group、separator。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础使用",
+      "description": "使用 UI ContextMenu 快捷组合。"
+    },
+    {
+      "id": "submenu",
+      "title": "子菜单",
+      "description": "使用 UI ContextMenu 展开子菜单。"
+    },
+    {
+      "id": "keyboard",
+      "title": "键盘操作",
+      "description": "使用键盘打开和操作 UI ContextMenu。"
+    },
+    {
+      "id": "container",
+      "title": "自定义挂载元素",
+      "description": "在自定义区域中使用 UI ContextMenu。"
+    },
+    {
+      "id": "direction",
+      "title": "LTR/RTL 对比",
+      "description": "对比 UI ContextMenu 的左右文本方向。"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS 变量",
+      "description": "演示 UI ContextMenu 复用 Popover 与 Menu 的 CSS 变量。"
+    },
+    {
+      "id": "semantic-styles",
+      "title": "结构化样式",
+      "description": "通过 UI ContextMenu 的公开结构区域定制菜单样式。"
+    }
+  ],
+  "events": [
+    {
+      "name": "onOpenChange",
+      "parameters": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "info",
+          "type": "PopoverChangeInfo"
+        }
+      ],
+      "description": "请求改变打开状态；Vue 和 Angular 使用对应原生事件。"
+    },
+    {
+      "name": "onActivate",
+      "parameters": [
+        {
+          "name": "info",
+          "type": "MenuActivateInfo"
+        }
+      ],
+      "description": "叶子项激活前调用，preventDefault 可取消选择与关闭。"
+    }
+  ]
+}

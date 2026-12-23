@@ -1,58 +1,35 @@
 <script setup lang="ts">
-import { cn } from '@fex-design/utils'
-import {
-  popoverContentClassName,
-  popoverMenuContentClassName,
-} from '@fex-design/components-styles/popover'
+import { computed, shallowRef, useAttrs, watch } from 'vue'
+import { menuContentClassName, menuRootClassName } from '@fex-design/components-styles/menu'
+import { popoverMenuContentClassName } from '@fex-design/components-styles/popover'
+import { useCoreStore } from '@fex-design/vue/composables/use-core-store'
+import { PopoverContent } from '../popover'
 import { useContextMenuContext } from './context'
-import {
-  computed,
-  onBeforeUnmount,
-  useAttrs,
-  type ComponentPublicInstance,
-  type StyleValue,
-} from 'vue'
-defineOptions({ inheritAttrs: false })
+
+defineOptions({ name: 'ContextMenuContent', inheritAttrs: false })
 const attrs = useAttrs()
-const { controller, snapshot } = useContextMenuContext('ContextMenuContent')
-
-function setContentElement(element: Element | ComponentPublicInstance | null) {
-  controller.overlay.setFloatingElement(element instanceof HTMLDivElement ? element : null)
-}
-
-const passthroughAttrs = computed(() => {
-  const { class: _className, role: _role, style: _style, ...rest } = attrs
-  return rest
-})
-const contentClass = computed(() =>
-  cn(popoverContentClassName(), popoverMenuContentClassName, attrs.class as string | undefined),
-)
-const contentRole = computed(() => (typeof attrs.role === 'string' ? attrs.role : 'menu'))
-const contentStyle = computed<StyleValue>(() => [
-  attrs.style as StyleValue,
-  {
-    position: 'var(--floating-strategy, absolute)',
-    left: 'var(--floating-x, 0px)',
-    top: 'var(--floating-y, 0px)',
-  } as unknown as StyleValue,
-])
-onBeforeUnmount(() => controller.overlay.setFloatingElement(null))
+const { controller } = useContextMenuContext('ContextMenuContent')
+const snapshot = useCoreStore(controller.menu)
+const content = shallowRef<InstanceType<typeof PopoverContent> | null>(null)
+const element = computed(() => content.value?.element ?? null)
+const contentClass = computed(() => [
+  popoverMenuContentClassName,
+  menuRootClassName({ size: snapshot.value.size, color: 'none' }),
+  menuContentClassName({ layout: 'vertical', background: 'none' }),
+  attrs.class,
+].filter(Boolean).join(' '))
+defineExpose({ element })
+watch(element, (host, _, onCleanup) => {
+  if (host instanceof HTMLElement) onCleanup(controller.bindContent(host))
+}, { flush: 'post' })
 </script>
 <template>
-  <div
-    v-if="snapshot.overlay.mounted"
-    v-bind="passthroughAttrs"
-    :ref="setContentElement"
-    :role="contentRole"
+  <PopoverContent
+    ref="content"
+    role="menu"
     :class="contentClass"
-    :style="contentStyle"
-    tabindex="-1"
-    data-slot="context-menu-content"
-    :data-state="snapshot.overlay.open ? 'open' : 'closed'"
-    :data-phase="snapshot.overlay.phase"
-    :data-side="snapshot.overlay.side"
-    :data-align="snapshot.overlay.align"
+    :style="attrs.style"
   >
     <slot />
-  </div>
+  </PopoverContent>
 </template>

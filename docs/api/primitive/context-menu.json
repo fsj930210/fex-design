@@ -1,0 +1,110 @@
+{
+  "name": "ContextMenuRoot",
+  "slug": "context-menu",
+  "layer": "primitive",
+  "status": "draft",
+  "description": "通过右键或键盘快捷键打开操作菜单，组合 Popover 与 Menu。",
+  "importPath": {
+    "react": "@fex-design/react/primitive/context-menu",
+    "vue": "@fex-design/vue/primitive/context-menu",
+    "solid": "@fex-design/solid/primitive/context-menu",
+    "svelte": "@fex-design/svelte/primitive/context-menu",
+    "angular": "@fex-design/angular/primitive/context-menu",
+    "lit": "@fex-design/lit/primitive/context-menu"
+  },
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "受控的菜单打开状态。"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": false,
+      "description": "非受控初始打开状态。"
+    },
+    {
+      "name": "popoverProps",
+      "type": "PopoverOptions",
+      "description": "Popover 配置入口。"
+    },
+    {
+      "name": "menuProps",
+      "type": "MenuOptions",
+      "description": "Menu 配置入口。"
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "default": true,
+      "description": "叶子项激活后是否关闭菜单。"
+    }
+  ],
+  "events": [
+    {
+      "name": "onOpenChange",
+      "parameters": [
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "info",
+          "type": "PopoverChangeInfo"
+        }
+      ],
+      "description": "菜单打开状态变化事件。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础使用",
+      "description": "在目标区域右键打开菜单。"
+    },
+    {
+      "id": "submenu",
+      "title": "子菜单",
+      "description": "在右键菜单中展开子菜单。"
+    },
+    {
+      "id": "keyboard",
+      "title": "键盘操作",
+      "description": "使用键盘打开和操作右键菜单。"
+    },
+    {
+      "id": "container",
+      "title": "自定义挂载元素",
+      "description": "将菜单内容挂载到浮层容器。"
+    },
+    {
+      "id": "direction",
+      "title": "LTR/RTL 对比",
+      "description": "对比左右文本方向下的菜单。"
+    },
+    {
+      "id": "css-variables",
+      "title": "CSS 变量",
+      "description": "演示复用 Popover 与 Menu 的 CSS 变量。"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ContextMenuTrigger",
+      "description": "绑定右键和键盘触发行为。"
+    },
+    {
+      "name": "ContextMenuContent",
+      "description": "承载 Menu 部件的浮层内容。"
+    },
+    {
+      "name": "MenuItem",
+      "description": "来自 Menu Primitive 的菜单项。"
+    },
+    {
+      "name": "SubMenu",
+      "description": "来自 Menu Primitive 的子菜单。"
+    }
+  ]
+}

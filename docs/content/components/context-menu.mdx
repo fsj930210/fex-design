@@ -1,0 +1,42 @@
+---
+title: ContextMenu
+description: 通过右键或键盘快捷键打开操作菜单，组合 Popover 与 Menu Primitive。
+---
+
+## 何时使用
+
+ContextMenu 用于在目标区域上通过右键或键盘快捷键打开上下文操作菜单。
+
+## 示例
+
+<Demos />
+
+## API
+
+<ApiContainer>
+<ApiSection layer="ui" title="UI API" description="使用 items 快捷组合右键触发器、浮层和菜单。">
+  <ApiComposition layer="ui">
+    ```text
+    ContextMenu
+    ├── Button Trigger
+    └── Context Menu
+    ```
+  </ApiComposition>
+</ApiSection>
+<ApiSection layer="primitive" title="Primitive API" description="组合右键触发器、浮层内容和 Menu 部件。">
+  <ApiComposition layer="primitive">
+    ```text
+    ContextMenuRoot
+    ├── ContextMenuTrigger
+    └── ContextMenuContent
+        ├── MenuItem
+        └── SubMenu
+    ```
+  </ApiComposition>
+</ApiSection>
+</ApiContainer>
+
+## 结构化样式
+
+UI ContextMenu 的结构化样式示例通过公开的 `classNames` 和 `styles` 定制浮层内容与菜单项。示例使用与基础场景相同的菜单数据，并展示菜单、菜单项和悬停状态的视觉调整。
+

@@ -11,6 +11,7 @@
 </script>
 
 <ListboxRoot
+  selectable
   id={mentions.listId}
   value={mentions.snapshot().activeKey}
   class={cn(mentionsListClassName, className)}

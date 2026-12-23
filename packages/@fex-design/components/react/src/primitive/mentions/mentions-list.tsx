@@ -9,6 +9,7 @@ export function MentionsList({ className, ...props }: ComponentProps<'div'>) {
   return (
     <ListboxRoot
       {...props}
+      selectable
       id={context.listId}
       value={context.snapshot.activeKey}
       onChange={(value) => context.controller.setActiveKey(Array.isArray(value) ? value[0] : value)}

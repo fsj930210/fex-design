@@ -5,7 +5,7 @@ import { MentionsRoot } from '@fex-design/react/primitive/mentions/root'
 import { MentionsTrigger } from '@fex-design/react/primitive/mentions/trigger'
 import { useMentions } from '@fex-design/react/primitive/mentions/use-mentions'
 import { Card } from '@fex-design/react/ui/card'
-import { cn } from '@fex/utils'
+import { cn } from '@fex-design/utils'
 import { useState } from 'react'
 import { filterByText, mentionUsers } from './data'
 

@@ -12,6 +12,7 @@ const className = computed(() => cn(mentionsListClassName, props.class))
 
 <template>
   <ListboxRoot
+    selectable
     :id="mentions.listId"
     :value="mentions.snapshot.value.activeKey"
     :class="className"

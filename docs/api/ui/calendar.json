@@ -71,7 +71,8 @@
     "vue": "@fex-design/vue/ui/calendar",
     "solid": "@fex-design/solid/ui/calendar",
     "svelte": "@fex-design/svelte/ui/calendar",
-    "angular": "@fex-design/angular/ui/calendar"
+    "angular": "@fex-design/angular/ui/calendar",
+    "lit": "@fex-design/lit/ui/calendar"
   },
   "props": [
     {

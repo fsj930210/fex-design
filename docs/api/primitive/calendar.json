@@ -16,7 +16,8 @@
     "vue": "@fex-design/vue/primitive/calendar",
     "solid": "@fex-design/solid/primitive/calendar",
     "svelte": "@fex-design/svelte/primitive/calendar",
-    "angular": "@fex-design/angular/primitive/calendar"
+    "angular": "@fex-design/angular/primitive/calendar",
+    "lit": "@fex-design/lit/primitive/calendar"
   },
   "props": [
     {

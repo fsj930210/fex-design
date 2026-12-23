@@ -1,4 +1,5 @@
 export { Calendar, type CalendarProps } from './calendar'
+export { CalendarCellTrigger } from '@fex-design/react/primitive/calendar'
 export type {
   CalendarUIOptions,
   CalendarUIPanel,

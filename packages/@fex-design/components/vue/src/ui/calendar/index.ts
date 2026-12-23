@@ -9,3 +9,4 @@ export type {
   CalendarCellRenderContext,
   CalendarSemanticPart,
 } from '@fex-design/core/calendar'
+export { CalendarCellTrigger } from '@fex-design/vue/primitive/calendar'

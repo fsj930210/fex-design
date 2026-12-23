@@ -1,5 +1,4 @@
-﻿import { CalendarCellTrigger } from '@fex-design/react/primitive/calendar'
-import { Calendar } from '@fex-design/react/ui/calendar'
+﻿import { Calendar, CalendarCellTrigger } from '@fex-design/react/ui/calendar'
 import { calendarDemoDate, calendarDemoLunar } from '@fex-design/docs-shared/calendar-demo-data'
 export function LunarExample() {
   return (

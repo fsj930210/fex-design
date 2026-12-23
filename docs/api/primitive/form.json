@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/form",
     "solid": "@fex-design/solid/primitive/form",
     "svelte": "@fex-design/svelte/primitive/form",
-    "angular": "@fex-design/angular/primitive/form"
+    "angular": "@fex-design/angular/primitive/form",
+    "lit": "@fex-design/lit/primitive/form"
   },
   "props": [
     {

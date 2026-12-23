@@ -1,4 +1,5 @@
 export { injectFormActions } from '../../primitive/form/form-actions'
+export { injectFormInstance } from '../../primitive/form/form-root'
 export { Form } from './form'
 export { FormField } from './form-field'
 export { FormGroup } from './form-group'

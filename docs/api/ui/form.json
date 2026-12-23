@@ -390,7 +390,8 @@
     "vue": "@fex-design/vue/ui/form",
     "solid": "@fex-design/solid/ui/form",
     "svelte": "@fex-design/svelte/ui/form",
-    "angular": "@fex-design/angular/ui/form"
+    "angular": "@fex-design/angular/ui/form",
+    "lit": "@fex-design/lit/ui/form"
   },
   "frameworks": {
     "react": {

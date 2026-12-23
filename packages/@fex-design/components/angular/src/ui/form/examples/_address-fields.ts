@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import { injectFormInstance } from '@fex-design/angular/primitive/form'
-import { FormField, FormGroup } from '@fex-design/angular/ui/form'
+import { FormField, FormGroup, injectFormInstance } from '@fex-design/angular/ui/form'
 import { Input } from '@fex-design/angular/ui/input'
 const requiredText = ({ value }: { value: unknown }) =>
   String(value).trim() ? undefined : '请填写地址信息'

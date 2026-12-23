@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/avatar",
     "solid": "@fex-design/solid/ui/avatar",
     "svelte": "@fex-design/svelte/ui/avatar",
-    "angular": "@fex-design/angular/ui/avatar"
+    "angular": "@fex-design/angular/ui/avatar",
+    "lit": "@fex-design/lit/ui/avatar"
   },
   "props": [],
   "events": [],
@@ -42,7 +43,6 @@
     {
       "id": "max-count"
     },
-
     {
       "id": "css-variables"
     },
@@ -117,15 +117,21 @@
       "demos": [],
       "frameworks": {
         "vue": {
-          "omitProps": ["fallback"],
+          "omitProps": [
+            "fallback"
+          ],
           "slotLabel": "Slots"
         },
         "svelte": {
-          "omitProps": ["fallback"],
+          "omitProps": [
+            "fallback"
+          ],
           "slotLabel": "Snippet"
         },
         "angular": {
-          "omitProps": ["fallback"],
+          "omitProps": [
+            "fallback"
+          ],
           "slotLabel": "内容投影"
         }
       }
@@ -170,7 +176,9 @@
       "demos": [],
       "frameworks": {
         "vue": {
-          "omitProps": ["renderOverflow"],
+          "omitProps": [
+            "renderOverflow"
+          ],
           "slots": [
             {
               "name": "overflow",

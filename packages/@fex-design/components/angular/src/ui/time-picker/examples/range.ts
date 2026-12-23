@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { format } from '@fex-design/core/date/utils'
-import type { TimeRangeValue } from '@fex-design/angular/primitive/time-picker'
 import { TimeRangePicker } from '@fex-design/angular/ui/time-picker'
+import type { TimeRangeValue } from '@fex-design/angular/ui/time-picker'
 @Component({
   selector: 'time-picker-range-example',
   standalone: true,

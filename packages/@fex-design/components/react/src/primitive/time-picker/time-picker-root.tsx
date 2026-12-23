@@ -1,11 +1,13 @@
 import type { DisabledTime, TimePickerControllerOptions } from '@fex-design/core/time-picker/types'
-import type { ReactNode } from 'react'
+import { use, type ReactNode } from 'react'
 import { PopoverRoot, type PopoverRootProps } from '../popover'
+import { PopoverContext } from '../popover/popover-context'
 import { TimePickerContext } from './time-picker-context'
 import { useTimePicker } from './use-time-picker'
 
 export interface TimePickerRootProps
   extends Omit<PopoverRootProps, 'defaultOpen' | 'onOpenChange'>, TimePickerControllerOptions {
+  popover?: boolean | undefined
   popoverProps?: import('@fex-design/core/time-picker/types').TimePickerPopoverOptions | undefined
   format?: string | undefined
   use12Hours?: boolean | undefined
@@ -21,6 +23,7 @@ export function TimePickerRoot({
   value,
   defaultValue,
   onChange,
+  popover = true,
   popoverProps,
   format,
   use12Hours = false,
@@ -43,7 +46,23 @@ export function TimePickerRoot({
     disabledTime,
   })
   const resolvedFormat = format ?? (use12Hours ? 'hh:mm:ss A' : 'HH:mm:ss')
-  return (
+  const parentPopover = use(PopoverContext)
+  const content = (
+    <TimePickerContext
+      value={{
+        parentPopover,
+        ...timePicker,
+        format: resolvedFormat,
+        use12Hours,
+        disabled,
+        readOnly,
+        disabledTime,
+      }}
+    >
+      {children}
+    </TimePickerContext>
+  )
+  return popover ? (
     <PopoverRoot
       {...props}
       {...popoverProps}
@@ -52,18 +71,9 @@ export function TimePickerRoot({
       onOpenChange={onOpenChange}
       trigger={['focus', 'click']}
     >
-      <TimePickerContext
-        value={{
-          ...timePicker,
-          format: resolvedFormat,
-          use12Hours,
-          disabled,
-          readOnly,
-          disabledTime,
-        }}
-      >
-        {children}
-      </TimePickerContext>
+      {content}
     </PopoverRoot>
+  ) : (
+    content
   )
 }

@@ -11,6 +11,7 @@
   interface Props extends Omit<TimeRangePickerOptions, "onChange"> {
     onchange?: TimeRangePickerOptions["onChange"];
     popoverProps?: TimePickerPopoverOptions;
+    popover?: boolean | undefined;
     children?: Snippet;
   }
   let props: Props = $props();
@@ -34,6 +35,7 @@
   readOnly={props.readOnly}
   disabledTime={props.disabledTime}
   popoverProps={props.popoverProps}
+  popover={props.popover}
   onchange={(value, details) => controller.select(value, details.reason)}
   onOpenChange={controller.setOpen}
 >

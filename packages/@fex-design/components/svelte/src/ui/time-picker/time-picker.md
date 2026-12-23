@@ -17,6 +17,7 @@
 | allowClear                         | boolean                     | true             | 否   | 清除入口                   |
 | placeholder / invalid / inputProps | 原生输入配置                | undefined        | 否   | 展示与属性透传             |
 | open / defaultOpen                 | boolean                     | false            | 否   | 浮层开关                   |
+| popover                            | boolean                     | true             | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。|
 
 Trigger、panel、footer 使用原生内容入口；React/Solid 对应 triggerRender/panelRender/footer，Vue 为具名 slot，Svelte 为 snippet，Angular 为 #trigger/#panel/#footer TemplateRef。前后缀也使用原生内容。class/style 保留在控件宿主，不引入多部件扁平样式属性。
 

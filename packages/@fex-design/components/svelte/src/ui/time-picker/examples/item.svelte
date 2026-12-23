@@ -1,11 +1,6 @@
 <script lang="ts">
-  import { TimePicker } from "@fex-design/svelte/ui/time-picker";
-  import {
-    TimePickerPanel,
-    TimePickerHourColumn,
-    TimePickerMinuteColumn,
-    TimePickerSecondColumn,
-  } from "@fex-design/svelte/primitive/time-picker";
+  import { TimePicker, TimePickerPanel, TimePickerHourColumn, TimePickerMinuteColumn, TimePickerSecondColumn } from "@fex-design/svelte/ui/time-picker";
+  ;
 </script>
 
 <div class="flex w-full min-w-0 flex-col gap-4">

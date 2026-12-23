@@ -28,3 +28,4 @@ export type {
   TimePickerClassNames,
   TimePickerStyles,
 } from '@fex-design/core/time-picker/types'
+export { TimePickerTrigger, TimePickerPanel, TimePickerHourColumn, TimePickerMinuteColumn, TimePickerSecondColumn, useTimePicker } from '@fex-design/vue/primitive/time-picker'

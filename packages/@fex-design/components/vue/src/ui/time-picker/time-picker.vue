@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from '@fex-design/utils'
-import { computed, useAttrs } from 'vue'
+import { computed, defineComponent, useAttrs } from 'vue'
 import { analyzeTimeFormat } from '@fex-design/core/date/utils'
 import type { TimeValue, TimePickerChangeDetails } from '@fex-design/core/time-picker/types'
 import {
@@ -16,7 +16,9 @@ import {
 } from '@fex-design/vue/primitive/time-picker'
 import type { TimePickerProps } from './time-picker.types'
 defineOptions({ name: 'TimePicker', inheritAttrs: false })
-const props = withDefaults(defineProps<TimePickerProps>(), { open: undefined, allowClear: true })
+const props = withDefaults(defineProps<TimePickerProps>(), { open: undefined, allowClear: true,
+    popover: true
+})
 const emit = defineEmits<{
   'update:value': [value: TimeValue | null]
   change: [value: TimeValue | null, details: TimePickerChangeDetails]
@@ -24,6 +26,13 @@ const emit = defineEmits<{
   openChange: [open: boolean]
 }>()
 const attrs = useAttrs()
+// Without the component's own Popover, render the content in place instead of teleporting it.
+const InlineHost = defineComponent({
+  name: 'TimePickerInlineHost',
+  setup(_, { slots }) {
+    return () => slots.default?.()
+  },
+})
 const columns = computed(
   () =>
     analyzeTimeFormat(
@@ -42,6 +51,7 @@ function openChange(open: boolean) {
 </script>
 <template>
   <TimePickerRoot
+    :popover="popover"
     :popover-props="popoverProps"
     :value="value"
     :default-value="defaultValue"
@@ -76,7 +86,7 @@ function openChange(open: boolean) {
       <template v-if="$slots.prefix" #prefix><slot name="prefix" /></template>
       <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
     </TimePickerTrigger>
-    <TimePickerPortal
+    <component :is="popover === false ? InlineHost : TimePickerPortal"
       ><TimePickerContent
         v-bind="contentProps"
         :class="cn(classNames?.popup, contentProps?.class as string | undefined)"
@@ -134,6 +144,6 @@ function openChange(open: boolean) {
             /> </template
         ></TimePickerPanel>
         <slot name="footer" /> </TimePickerContent
-    ></TimePickerPortal>
+    ></component>
   </TimePickerRoot>
 </template>

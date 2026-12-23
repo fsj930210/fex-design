@@ -34,6 +34,7 @@ export class TimePickerRoot implements OnChanges, OnInit {
   protected readonly hostClassName = createHostClassName('block w-full min-w-0')
   readonly value = input<TimeValue | null>()
   readonly defaultValue = input<TimeValue | null>()
+  readonly popoverEnabled = input(true, { alias: 'popover', transform: booleanAttribute })
   readonly popoverProps = input<TimePickerPopoverOptions>()
   readonly format = input<string>()
   readonly open = input<boolean>()
@@ -64,7 +65,7 @@ export class TimePickerRoot implements OnChanges, OnInit {
       ...this.popoverProps(),
       trigger: ['focus', 'click'],
       disabled: this.disabled(),
-      open: this.open(),
+      open: this.popoverEnabled() ? this.open() : false,
       defaultOpen: this.defaultOpen(),
       placement: this.placement() ?? this.popoverProps()?.placement,
       side: this.popoverProps()?.side,

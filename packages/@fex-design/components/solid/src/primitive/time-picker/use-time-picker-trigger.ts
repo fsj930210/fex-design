@@ -1,27 +1,32 @@
-import { onCleanup, type JSX } from 'solid-js'
-import { usePopover } from '../popover/popover-context'
+import { onCleanup, useContext, type JSX } from 'solid-js'
+import { PopoverContext } from '../popover/popover-context'
+import { useTimePickerContext } from './time-picker-context'
 
 export function useTimePickerTrigger() {
-  const { overlay, snapshot, triggerElement } = usePopover('TimePickerTrigger')
+  const context = useTimePickerContext('TimePickerTrigger')
+  const inheritedPopover = useContext(PopoverContext)
+  const popover = context.parentPopover !== inheritedPopover ? inheritedPopover : undefined
   const ref = (element: HTMLElement) => {
-    triggerElement.current = element
-    overlay.setReferenceElement(element)
+    if (!popover) return
+    popover.triggerElement.current = element
+    popover.overlay.setReferenceElement(element)
   }
   onCleanup(() => {
-    triggerElement.current = null
-    overlay.setReferenceElement(null)
+    if (!popover) return
+    popover.triggerElement.current = null
+    popover.overlay.setReferenceElement(null)
   })
   const props: JSX.HTMLAttributes<HTMLElement> & { readonly 'data-state': 'open' | 'closed' } = {
     'aria-haspopup': 'dialog',
     get 'data-state'() {
-      return snapshot().open ? 'open' : 'closed'
+      return popover?.snapshot().open ? 'open' : 'closed'
     },
     get 'aria-expanded'() {
-      return snapshot().open
+      return popover?.snapshot().open ?? false
     },
     onClick(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.click({
+        popover?.overlay.trigger.click({
           target: event.target,
           currentTarget: event.currentTarget,
           event,
@@ -31,7 +36,7 @@ export function useTimePickerTrigger() {
     },
     onBlur(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.blur({
+        popover?.overlay.trigger.blur({
           target: event.target,
           currentTarget: event.currentTarget,
           event,
@@ -41,7 +46,7 @@ export function useTimePickerTrigger() {
     },
     onFocus(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.focus({
+        popover?.overlay.trigger.focus({
           target: event.target,
           currentTarget: event.currentTarget,
           event,

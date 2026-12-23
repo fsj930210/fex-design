@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTimePicker } from '@fex-design/vue/primitive/time-picker'
+import { useTimePicker } from '@fex-design/vue/ui/time-picker'
 defineOptions({ name: 'TimePickerUseTimePickerExample' })
 const hours = Array.from({ length: 24 }, (_, value) => value)
 const minutes = Array.from({ length: 60 }, (_, value) => value)

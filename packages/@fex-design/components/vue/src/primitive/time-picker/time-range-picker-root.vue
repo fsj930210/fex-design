@@ -21,9 +21,12 @@ const props = withDefaults(
     disabled?: boolean
     readOnly?: boolean
     disabledTime?: DisabledTime
+    popover?: boolean
     popoverProps?: TimePickerPopoverOptions
   }>(),
-  { open: undefined, needConfirm: true, use12Hours: false, disabled: false, readOnly: false },
+  { open: undefined, needConfirm: true, use12Hours: false, disabled: false, readOnly: false,
+    popover: true
+  },
 )
 const emit = defineEmits<{
   change: [value: TimeRangeValue | null, details: TimeRangeChangeDetails]
@@ -46,6 +49,7 @@ provide(timeRangePickerContextKey, { ...range, options: computed(() => props) })
     :disabled="disabled"
     :read-only="readOnly"
     :disabled-time="disabledTime"
+    :popover="popover"
     :popover-props="popoverProps"
     @change="(value, details) => controller.select(value, details.reason)"
     @open-change="controller.setOpen"

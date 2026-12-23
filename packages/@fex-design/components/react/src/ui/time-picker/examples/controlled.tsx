@@ -1,5 +1,4 @@
-import { TimePicker } from '@fex-design/react/ui/time-picker'
-import type { TimeValue } from '@fex-design/react/primitive/time-picker'
+import { TimePicker, TimeValue } from '@fex-design/react/ui/time-picker'
 import { Button } from '@fex-design/react/ui/button'
 import { useState } from 'react'
 import { format } from '@fex-design/core/date/utils'

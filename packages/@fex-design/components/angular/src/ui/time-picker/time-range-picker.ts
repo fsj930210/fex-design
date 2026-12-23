@@ -11,6 +11,7 @@ import {
 import type { InputSize, InputVariant } from '@fex-design/core/input/types'
 import { analyzeTimeFormat } from '@fex-design/core/date/utils'
 import { Popover } from '@fex-design/angular/primitive/popover'
+import { NgTemplateOutlet } from '@angular/common'
 import {
   TimeRangePickerRoot,
   TimeRangePickerTrigger,
@@ -41,6 +42,7 @@ import {
     { provide: TimePickerRoot, useExisting: forwardRef(() => TimeRangePicker) },
   ],
   imports: [
+    NgTemplateOutlet,
     TimeRangePickerTrigger,
     TimeRangePickerFooter,
     TimePickerPortal,

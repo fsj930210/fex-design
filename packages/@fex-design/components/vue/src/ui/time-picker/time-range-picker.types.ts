@@ -16,6 +16,7 @@ export interface TimeRangePickerProps
       | 'minuteColumnProps'
       | 'secondColumnProps'
       | 'periodColumnProps'
+      | 'popover'
     > {
   footerProps?: InstanceType<typeof TimeRangePickerFooter>['$props'] | undefined
   class?: string

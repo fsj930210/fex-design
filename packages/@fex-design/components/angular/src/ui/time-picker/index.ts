@@ -26,3 +26,4 @@ export type {
   TimePickerClassNames,
   TimePickerStyles,
 } from '@fex-design/core/time-picker/types'
+export { TimePickerTrigger, TimePickerPanel, TimePickerHourColumn, TimePickerMinuteColumn, TimePickerSecondColumn, TimePickerState } from '@fex-design/angular/primitive/time-picker'

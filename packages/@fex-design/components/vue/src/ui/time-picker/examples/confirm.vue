@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { Button } from '@fex-design/vue/primitive/button'
+import { Button } from '@fex-design/vue/ui/button'
 import { ref } from 'vue'
-import type { TimeValue } from '@fex-design/vue/primitive/time-picker'
 import { format } from '@fex-design/core/date/utils'
-import { TimePicker } from '@fex-design/vue/ui/time-picker'
+import { TimePicker, TimeValue } from '@fex-design/vue/ui/time-picker'
 defineOptions({ name: 'TimePickerConfirmExample' })
 const committed = ref<TimeValue | null>({ hour: 9, minute: 30, second: 0 })
 const draft = ref<TimeValue | null>({ hour: 9, minute: 30, second: 0 })

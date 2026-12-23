@@ -72,8 +72,8 @@
     {prefix}
     {suffix}
   />
-  <TimePickerPortal
-    ><TimePickerContent {...contentProps}
+  {#snippet popupContent()}
+    <TimePickerContent {...contentProps}
       ><TimePickerPanel {...panelProps}>
         {#each columns as column (column.unit)}
           {#if column.unit === "hour"}<TimePickerHourColumn
@@ -92,7 +92,11 @@
         {/each}
       </TimePickerPanel><TimeRangePickerFooter
         {...footerProps}
-      /></TimePickerContent
-    ></TimePickerPortal
-  >
+      /></TimePickerContent>
+  {/snippet}
+  {#if options.popover === false}
+    {@render popupContent()}
+  {:else}
+    <TimePickerPortal>{@render popupContent()}</TimePickerPortal>
+  {/if}
 </TimeRangePickerRoot>

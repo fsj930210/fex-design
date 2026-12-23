@@ -20,6 +20,7 @@
 | readOnly           | boolean          | false                  | 否   | 可查看，禁止修改                    |
 | disabledTime       | DisabledTime     | undefined              | 否   | 依赖当前候选时间的选项约束          |
 | open / defaultOpen | boolean          | false                  | 否   | 受控 / 非受控浮层                   |
+| popover            | boolean          | true                   | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。|
 
 ## 部件 Props
 

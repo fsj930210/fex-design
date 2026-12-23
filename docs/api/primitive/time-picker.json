@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/time-picker",
     "solid": "@fex-design/solid/primitive/time-picker",
     "svelte": "@fex-design/svelte/primitive/time-picker",
-    "angular": "@fex-design/angular/primitive/time-picker"
+    "angular": "@fex-design/angular/primitive/time-picker",
+    "lit": "@fex-design/lit/primitive/time-picker"
   },
   "props": [],
   "events": [],
@@ -169,6 +170,11 @@
           "name": "popoverProps",
           "type": "TimePickerPopoverOptions",
           "description": "定位、容器、挂载和关闭策略；不能覆盖 open/defaultOpen/disabled/trigger 或内部事件。"
+        },
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         }
       ],
       "events": [
@@ -703,6 +709,11 @@
           "name": "popoverProps",
           "type": "TimePickerPopoverOptions",
           "description": "定位、容器、挂载和关闭策略；不能覆盖 open/defaultOpen/disabled/trigger 或内部事件。"
+        },
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         },
         {
           "name": "needConfirm",

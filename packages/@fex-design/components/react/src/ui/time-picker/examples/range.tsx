@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { format } from '@fex-design/core/date/utils'
-import type { TimeRangeValue } from '@fex-design/react/primitive/time-picker'
-import { TimeRangePicker } from '@fex-design/react/ui/time-picker'
+import { TimeRangePicker, TimeRangeValue } from '@fex-design/react/ui/time-picker'
 const initial: TimeRangeValue = [
   { hour: 9, minute: 30, second: 0 },
   { hour: 17, minute: 30, second: 0 },

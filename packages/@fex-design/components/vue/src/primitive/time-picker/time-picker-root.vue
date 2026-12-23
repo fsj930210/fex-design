@@ -5,8 +5,9 @@ import type {
   TimeValue,
   TimePickerPopoverOptions,
 } from '@fex-design/core/time-picker/types'
-import { computed, provide, useAttrs } from 'vue'
+import { computed, inject, provide, useAttrs } from 'vue'
 import PopoverRoot from '../popover/popover-root.vue'
+import { popoverKey } from '../popover/context'
 import { timePickerContextKey } from './context'
 import { useTimePicker } from './use-time-picker'
 
@@ -21,16 +22,19 @@ const props = withDefaults(
     disabled?: boolean
     readOnly?: boolean
     disabledTime?: DisabledTime | undefined
+    popover?: boolean
   }>(),
-  { use12Hours: false, disabled: false, readOnly: false },
+  { use12Hours: false, disabled: false, readOnly: false, popover: true },
 )
 const emit = defineEmits<{ change: [value: TimeValue | null, details: TimePickerChangeDetails] }>()
 const attrs = useAttrs()
+const { popover, popoverProps, ...options } = props
 const { controller, snapshot } = useTimePicker(() => ({
-  ...props,
+  ...options,
   onChange: (value, details) => emit('change', value, details),
 }))
 provide(timePickerContextKey, {
+  parentPopover: inject(popoverKey, null),
   controller,
   snapshot,
   use12Hours: computed(() => props.use12Hours),
@@ -43,10 +47,12 @@ provide(timePickerContextKey, {
 
 <template>
   <PopoverRoot
+    v-if="popover"
     v-bind="{ ...attrs, ...popoverProps }"
     :trigger="['focus', 'click']"
     :disabled="disabled"
   >
     <slot :controller="controller" :snapshot="snapshot" />
   </PopoverRoot>
+  <slot v-else :controller="controller" :snapshot="snapshot" />
 </template>

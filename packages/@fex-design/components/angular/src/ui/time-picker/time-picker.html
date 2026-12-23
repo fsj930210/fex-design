@@ -2,6 +2,7 @@
   timePickerRoot
   [value]="resolvedValue()"
   [defaultValue]="defaultValue()"
+  [popover]="popover()"
   [open]="open()"
   [format]="format()"
   [use12Hours]="use12Hours()"
@@ -11,7 +12,7 @@
   (openChange)="handleOpenChange($event)"
 >
   <div timePickerTrigger [placeholder]="placeholder()" [allowClear]="allowClear()"></div>
-  <ng-template popoverPortal>
+  <ng-template #content>
     <div timePickerContent>
       <div timePickerPanel>
         <div timePickerHourColumn></div>
@@ -23,4 +24,9 @@
       </div>
     </div>
   </ng-template>
+  @if (popover()) {
+  <ng-template popoverPortal><ng-container [ngTemplateOutlet]="content" /></ng-template>
+  } @else {
+  <ng-container [ngTemplateOutlet]="content" />
+  }
 </div>

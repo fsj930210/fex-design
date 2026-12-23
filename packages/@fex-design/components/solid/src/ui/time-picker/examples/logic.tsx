@@ -1,4 +1,4 @@
-import { useTimePicker } from '@fex-design/solid/primitive/time-picker'
+import { useTimePicker } from '@fex-design/solid/ui/time-picker'
 const hours = Array.from({ length: 24 }, (_, value) => value)
 const minutes = Array.from({ length: 60 }, (_, value) => value)
 const seconds = Array.from({ length: 60 }, (_, value) => value)

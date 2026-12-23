@@ -114,8 +114,8 @@
     }}
     children={trigger}
   />
-  <TimePickerPortal
-    ><TimePickerContent
+  {#snippet popupContent()}
+    <TimePickerContent
       {...contentProps}
       class={cn(classNames?.popup, contentProps?.class)}
       style={[styles?.popup, contentProps?.style].filter(Boolean).join(";")}
@@ -170,6 +170,11 @@
           defaultPanel,
         )}{:else}{@render defaultPanel()}{/if}
       {@render footer?.()}
-    </TimePickerContent></TimePickerPortal
-  >
+    </TimePickerContent>
+  {/snippet}
+  {#if options.popover === false}
+    {@render popupContent()}
+  {:else}
+    <TimePickerPortal>{@render popupContent()}</TimePickerPortal>
+  {/if}
 </TimePickerRoot>

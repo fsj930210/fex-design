@@ -44,39 +44,40 @@ export function TimeRangePicker({
     props.format ?? (props.use12Hours ? 'hh:mm:ss A' : 'HH:mm:ss'),
     props.use12Hours,
   ).columns
+  const content = (
+    <TimePickerContent {...contentProps}>
+      <TimePickerPanel {...panelProps}>
+        {columns.map((column) => {
+          if (column.unit === 'hour')
+            return (
+              <TimePickerHourColumn key="hour" step={props.step?.hour} {...hourColumnProps} />
+            )
+          if (column.unit === 'minute')
+            return (
+              <TimePickerMinuteColumn
+                key="minute"
+                step={props.step?.minute}
+                {...minuteColumnProps}
+              />
+            )
+          if (column.unit === 'second')
+            return (
+              <TimePickerSecondColumn
+                key="second"
+                step={props.step?.second}
+                {...secondColumnProps}
+              />
+            )
+          return <TimePickerPeriodColumn key="period" {...periodColumnProps} />
+        })}
+      </TimePickerPanel>
+      <TimeRangePickerFooter {...footerProps} />
+    </TimePickerContent>
+  )
   return (
     <TimeRangePickerRoot {...props}>
       <TimeRangePickerTrigger {...props} />
-      <TimePickerPortal>
-        <TimePickerContent {...contentProps}>
-          <TimePickerPanel {...panelProps}>
-            {columns.map((column) => {
-              if (column.unit === 'hour')
-                return (
-                  <TimePickerHourColumn key="hour" step={props.step?.hour} {...hourColumnProps} />
-                )
-              if (column.unit === 'minute')
-                return (
-                  <TimePickerMinuteColumn
-                    key="minute"
-                    step={props.step?.minute}
-                    {...minuteColumnProps}
-                  />
-                )
-              if (column.unit === 'second')
-                return (
-                  <TimePickerSecondColumn
-                    key="second"
-                    step={props.step?.second}
-                    {...secondColumnProps}
-                  />
-                )
-              return <TimePickerPeriodColumn key="period" {...periodColumnProps} />
-            })}
-          </TimePickerPanel>
-          <TimeRangePickerFooter {...footerProps} />
-        </TimePickerContent>
-      </TimePickerPortal>
+      {props.popover === false ? content : <TimePickerPortal>{content}</TimePickerPortal>}
     </TimeRangePickerRoot>
   )
 }

@@ -1,17 +1,26 @@
 <script setup lang="ts">
-import { useAttrs, normalizeClass } from 'vue'
+import { computed, inject, useAttrs, normalizeClass } from 'vue'
 import { getTimePickerDirection } from '@fex-design/core/time-picker/scroll'
-import { usePopoverContext } from '../popover/context'
+import { popoverKey } from '../popover/context'
 import { cn } from '@fex-design/utils'
 import { PopoverContent } from '../popover'
+import { timePickerContextKey } from './context'
 defineOptions({ name: 'TimePickerContent', inheritAttrs: false })
 const attrs = useAttrs()
-const { triggerElement } = usePopoverContext('TimePickerContent')
+const context = inject(timePickerContextKey, null)
+const inheritedPopover = inject(popoverKey, null)
+const popover = computed(() =>
+  context?.parentPopover !== inheritedPopover ? inheritedPopover : null,
+)
+const dir = computed(
+  () => attrs.dir ?? getTimePickerDirection(inheritedPopover?.triggerElement.value),
+)
 </script>
 <template>
   <PopoverContent
+    v-if="popover"
     v-bind="attrs"
-    :dir="attrs.dir ?? getTimePickerDirection(triggerElement)"
+    :dir="dir"
     :class="cn('overflow-hidden p-0', normalizeClass(attrs.class))"
     :style="[
       {
@@ -24,4 +33,13 @@ const { triggerElement } = usePopoverContext('TimePickerContent')
   >
     <slot />
   </PopoverContent>
+  <div
+    v-else
+    v-bind="attrs"
+    :dir="dir"
+    :class="cn('overflow-hidden p-0', normalizeClass(attrs.class))"
+    :style="attrs.style"
+  >
+    <slot />
+  </div>
 </template>

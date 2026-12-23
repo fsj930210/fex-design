@@ -140,6 +140,16 @@ export function TimePicker({
       })}
     </TimePickerPanel>
   )
+  const content = (
+    <TimePickerContent
+      {...contentProps}
+      className={cn(classNames?.popup, contentProps?.className)}
+      style={{ ...styles?.popup, ...contentProps?.style }}
+    >
+      {panelRender ? panelRender(panel) : panel}
+      {footer}
+    </TimePickerContent>
+  )
   return (
     <TimePickerRoot {...options}>
       <TimePickerTrigger
@@ -162,16 +172,11 @@ export function TimePicker({
       >
         {triggerRender}
       </TimePickerTrigger>
-      <TimePickerPortal>
-        <TimePickerContent
-          {...contentProps}
-          className={cn(classNames?.popup, contentProps?.className)}
-          style={{ ...styles?.popup, ...contentProps?.style }}
-        >
-          {panelRender ? panelRender(panel) : panel}
-          {footer}
-        </TimePickerContent>
-      </TimePickerPortal>
+      {options.popover === false ? (
+        content
+      ) : (
+        <TimePickerPortal>{content}</TimePickerPortal>
+      )}
     </TimePickerRoot>
   )
 }

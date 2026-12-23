@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { TimePicker } from '@fex-design/vue/ui/time-picker'
-import {
-  TimePickerPanel,
-  TimePickerHourColumn,
-  TimePickerMinuteColumn,
-  TimePickerSecondColumn,
-} from '@fex-design/vue/primitive/time-picker'
+import { TimePicker, TimePickerPanel, TimePickerHourColumn, TimePickerMinuteColumn, TimePickerSecondColumn } from '@fex-design/vue/ui/time-picker'
 defineOptions({ name: 'TimePickerItemExample' })
 </script>
 <template>

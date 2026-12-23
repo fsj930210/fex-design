@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { TimePicker } from "@fex-design/svelte/ui/time-picker";
-  import type { TimeValue } from "@fex-design/svelte/primitive/time-picker";
+  import { TimePicker, TimeValue } from "@fex-design/svelte/ui/time-picker";
+  ;
   import { Button } from "@fex-design/svelte/ui/button";
   import { format } from "@fex-design/core/date/utils";
   const initialValue: TimeValue = { hour: 9, minute: 30, second: 0 };

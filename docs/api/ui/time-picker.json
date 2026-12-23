@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/time-picker",
     "solid": "@fex-design/solid/ui/time-picker",
     "svelte": "@fex-design/svelte/ui/time-picker",
-    "angular": "@fex-design/angular/ui/time-picker"
+    "angular": "@fex-design/angular/ui/time-picker",
+    "lit": "@fex-design/lit/ui/time-picker"
   },
   "props": [
     {
@@ -124,6 +125,11 @@
       "name": "styles",
       "type": "TimePickerStyles<FrameworkNativeStyle>",
       "description": "Native styles for the same DOM slots; selectedItem overrides item styles. Popup styles are applied inside the portal."
+    },
+    {
+      "name": "popover",
+      "type": "boolean",
+      "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
     },
     {
       "name": "contentProps",
@@ -353,6 +359,11 @@
           "description": "定位、容器、挂载和关闭策略；不能覆盖 open/defaultOpen/disabled/trigger 或内部事件。"
         },
         {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        },
+        {
           "name": "needConfirm",
           "type": "boolean",
           "default": true,
@@ -469,27 +480,62 @@
     "react": {
       "typeOverrides": {
         "FrameworkNativeStyle": "CSSProperties"
-      }
+      },
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     },
     "vue": {
       "typeOverrides": {
         "FrameworkNativeStyle": "StyleValue"
-      }
+      },
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     },
     "solid": {
       "typeOverrides": {
         "FrameworkNativeStyle": "JSX.CSSProperties"
-      }
+      },
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     },
     "svelte": {
       "typeOverrides": {
         "FrameworkNativeStyle": "HTMLAttributes<HTMLElement>['style']"
-      }
+      },
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     },
     "angular": {
       "typeOverrides": {
         "FrameworkNativeStyle": "Record<string, string | number | null | undefined>"
-      }
+      },
+      "props": [
+        {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        }
+      ]
     }
   }
 }

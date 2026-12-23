@@ -1,8 +1,7 @@
-import { Button } from '@fex-design/solid/primitive/button'
+import { Button } from '@fex-design/solid/ui/button'
 import { createSignal } from 'solid-js'
-import type { TimeValue } from '@fex-design/solid/primitive/time-picker'
 import { format } from '@fex-design/core/date/utils'
-import { TimePicker } from '@fex-design/solid/ui/time-picker'
+import { TimePicker, TimeValue } from '@fex-design/solid/ui/time-picker'
 
 export function TimePickerConfirmExample() {
   const [committed, setCommitted] = createSignal<TimeValue | null>({

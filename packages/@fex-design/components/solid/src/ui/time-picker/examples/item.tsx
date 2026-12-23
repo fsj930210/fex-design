@@ -1,10 +1,4 @@
-import { TimePicker } from '@fex-design/solid/ui/time-picker'
-import {
-  TimePickerPanel,
-  TimePickerHourColumn,
-  TimePickerMinuteColumn,
-  TimePickerSecondColumn,
-} from '@fex-design/solid/primitive/time-picker'
+import { TimePicker, TimePickerPanel, TimePickerHourColumn, TimePickerMinuteColumn, TimePickerSecondColumn } from '@fex-design/solid/ui/time-picker'
 
 export function TimePickerItemExample() {
   return (

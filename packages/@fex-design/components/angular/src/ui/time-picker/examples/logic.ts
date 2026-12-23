@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
-import { TimePickerState } from '@fex-design/angular/primitive/time-picker'
+import { TimePickerState } from '@fex-design/angular/ui/time-picker'
 @Component({
   selector: 'time-picker-use-time-picker-example',
   standalone: true,

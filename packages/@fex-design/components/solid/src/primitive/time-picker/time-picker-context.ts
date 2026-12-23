@@ -4,8 +4,10 @@ import type {
   TimePickerSnapshot,
 } from '@fex-design/core/time-picker/types'
 import { createContext, useContext, type Accessor } from 'solid-js'
+import type { PopoverContextValue } from '../popover/popover-context'
 
 export interface TimePickerContextValue {
+  parentPopover: PopoverContextValue | undefined
   controller: TimePickerController
   snapshot: Accessor<TimePickerSnapshot>
   format: Accessor<string>

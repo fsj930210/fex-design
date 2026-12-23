@@ -9,7 +9,7 @@
   [placeholder]="placeholder()"
   [allowClear]="allowClear()"
 ></div>
-<ng-template popoverPortal
+<ng-template #content
   ><div timePickerContent [class]="contentProps()?.class ?? ''" [style]="contentProps()?.style">
     <div timePickerPanel [class]="panelProps()?.class" [style]="panelProps()?.style">
       @for (column of columns(); track column.unit) { @switch (column.unit) { @case ('hour') {
@@ -55,3 +55,8 @@
       [confirmButtonProps]="footerProps()?.confirmButtonProps"
     ></div></div
 ></ng-template>
+@if (popoverEnabled()) {
+<ng-template popoverPortal><ng-container [ngTemplateOutlet]="content" /></ng-template>
+} @else {
+<ng-container [ngTemplateOutlet]="content" />
+}

@@ -6,6 +6,7 @@ import { useTimeRangePicker } from './use-time-range-picker'
 import { TimeRangePickerContext } from './time-range-picker-context'
 
 export interface TimeRangePickerRootProps extends TimeRangePickerOptions {
+  popover?: boolean | undefined
   popoverProps?: TimePickerPopoverOptions | undefined
   children?: ReactNode | undefined
 }
@@ -22,6 +23,7 @@ export function TimeRangePickerRoot(props: TimeRangePickerRootProps) {
         disabled={props.disabled}
         readOnly={props.readOnly}
         disabledTime={props.disabledTime}
+        popover={props.popover}
         popoverProps={props.popoverProps}
         onChange={(value, details) => range.controller.select(value, details.reason)}
         onOpenChange={range.controller.setOpen}

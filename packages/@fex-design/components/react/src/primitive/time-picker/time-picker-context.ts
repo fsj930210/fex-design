@@ -1,8 +1,10 @@
 import type { DisabledTime } from '@fex-design/core/time-picker/types'
 import { createContext, use } from 'react'
+import type { PopoverContextValue } from '../popover/popover-context'
 import type { useTimePicker } from './use-time-picker'
 
 export interface TimePickerContextValue extends ReturnType<typeof useTimePicker> {
+  parentPopover: PopoverContextValue | null
   format: string
   use12Hours: boolean
   disabled: boolean

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { format } from "@fex-design/core/date/utils";
-  import type { TimeRangeValue } from "@fex-design/svelte/primitive/time-picker";
-  import { TimeRangePicker } from "@fex-design/svelte/ui/time-picker";
+  ;
+  import { TimeRangePicker, TimeRangeValue } from "@fex-design/svelte/ui/time-picker";
   const initial: TimeRangeValue = [
     { hour: 9, minute: 30, second: 0 },
     { hour: 17, minute: 30, second: 0 },

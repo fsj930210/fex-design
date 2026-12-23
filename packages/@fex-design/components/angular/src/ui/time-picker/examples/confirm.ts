@@ -1,8 +1,8 @@
-import { Button } from '@fex-design/angular/primitive/button'
-import type { TimeValue } from '@fex-design/angular/primitive/time-picker'
+import { Button } from '@fex-design/angular/ui/button'
 import { format } from '@fex-design/core/date/utils'
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { TimePicker } from '@fex-design/angular/ui/time-picker'
+import type { TimeValue } from '@fex-design/angular/ui/time-picker'
 @Component({
   selector: 'time-picker-confirm-example',
   standalone: true,

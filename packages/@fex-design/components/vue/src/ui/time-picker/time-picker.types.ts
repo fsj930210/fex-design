@@ -16,6 +16,7 @@ import type {
 } from '@fex-design/core/time-picker/types'
 
 export interface TimePickerProps extends Omit<TimePickerControllerOptions, 'onChange'> {
+  popover?: boolean | undefined
   hourColumnProps?:
     | Omit<InstanceType<typeof TimePickerHourColumn>['$props'], 'children'>
     | undefined

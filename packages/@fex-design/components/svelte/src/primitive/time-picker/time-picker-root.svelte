@@ -5,8 +5,12 @@
     TimePickerChangeDetails,
     TimeValue,
   } from "@fex-design/core/time-picker/types";
-  import { setContext, type Snippet, type ComponentProps } from "svelte";
+  import { getContext, setContext, type Snippet, type ComponentProps } from "svelte";
   import Popover from "../popover/popover.svelte";
+  import {
+    popoverContextKey,
+    type PopoverContext,
+  } from "../popover/popover-context";
   import { timePickerContextKey, type TimePickerContext } from "./context";
 
   interface Props extends Omit<
@@ -25,6 +29,7 @@
     disabled?: boolean;
     readOnly?: boolean;
     disabledTime?: DisabledTime | undefined;
+    popover?: boolean | undefined;
     children?: Snippet;
   }
 
@@ -39,6 +44,7 @@
     readOnly = false,
     disabledTime,
     children,
+    popover = true,
     ...rest
   }: Props = $props();
   const { controller, snapshot } = useTimePicker(() => ({
@@ -52,6 +58,7 @@
     onChange: (next, details) => onchange?.(next, details),
   }));
   setContext(timePickerContextKey, {
+    parentPopover: getContext<PopoverContext | undefined>(popoverContextKey),
     controller,
     snapshot,
     format: () => format ?? (use12Hours ? "hh:mm:ss A" : "HH:mm:ss"),
@@ -62,6 +69,10 @@
   } satisfies TimePickerContext);
 </script>
 
-<Popover {...rest} {...popoverProps} {disabled} trigger={["focus", "click"]}
-  >{@render children?.()}</Popover
->
+{#if popover === false}
+  {@render children?.()}
+{:else}
+  <Popover {...rest} {...popoverProps} {disabled} trigger={["focus", "click"]}
+    >{@render children?.()}</Popover
+  >
+{/if}

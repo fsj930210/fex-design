@@ -17,17 +17,20 @@ import TimePickerTrigger from './time-picker-trigger.vue'
 import type { TimePickerInputProps } from './time-picker-input-props'
 import { useTimeRangePickerContext } from './time-range-picker-context'
 defineOptions({ name: 'TimeRangePickerTrigger', inheritAttrs: false })
-const props = defineProps<{
-  class?: string
-  style?: StyleValue
-  size?: InputSize
-  variant?: InputVariant
-  dir?: 'ltr' | 'rtl' | 'auto'
-  startInputProps?: TimePickerInputProps
-  endInputProps?: TimePickerInputProps
-  placeholder?: readonly [string, string]
-  allowClear?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    class?: string
+    style?: StyleValue
+    size?: InputSize
+    variant?: InputVariant
+    dir?: 'ltr' | 'rtl' | 'auto'
+    startInputProps?: TimePickerInputProps
+    endInputProps?: TimePickerInputProps
+    placeholder?: readonly [string, string]
+    allowClear?: boolean
+  }>(),
+  { allowClear: true },
+)
 const { controller, snapshot, options } = useTimeRangePickerContext()
 const fields: Partial<Record<TimeRangePart, HTMLInputElement>> = {}
 // Synchronize the core confirmation request after the endpoint DOM updates.
@@ -161,10 +164,7 @@ function open(time: TimePickerController) {
             "
             aria-label="清除时间范围"
             @pointerdown.stop.prevent
-            @click.stop.prevent="
-              state.controller.clear()
-              controller.clear()
-            "
+            @click.stop.prevent="controller.clear()"
           />
         </div>
       </InputRoot> </template

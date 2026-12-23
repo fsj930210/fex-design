@@ -48,6 +48,7 @@ export class TimeRangePickerRoot implements OnChanges, OnInit {
   readonly disabled = input(false, { transform: booleanAttribute })
   readonly readOnly = input(false, { transform: booleanAttribute })
   readonly disabledTime = input<DisabledTime>()
+  readonly popoverEnabled = input(true, { alias: 'popover', transform: booleanAttribute })
   readonly popoverProps = input<TimePickerPopoverOptions>()
   readonly change = output<{ value: TimeRangeValue | null; details: TimeRangeChangeDetails }>()
   readonly openChange = output<boolean>()
@@ -75,7 +76,7 @@ export class TimeRangePickerRoot implements OnChanges, OnInit {
       ...this.popoverProps(),
       trigger: ['focus', 'click'],
       disabled: this.disabled(),
-      open: this.rangeSnapshot().open,
+      open: this.popoverEnabled() ? this.rangeSnapshot().open : false,
     }))
     const subscription = this.popover.openChange.subscribe((open) =>
       this.range.controller.setOpen(open),

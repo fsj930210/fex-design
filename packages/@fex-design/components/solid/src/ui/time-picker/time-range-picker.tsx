@@ -48,40 +48,41 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
         props.use12Hours,
       ).columns,
   )
+  const content = () => (
+    <TimePickerContent {...local.contentProps}>
+      <TimePickerPanel {...local.panelProps}>
+        <For each={columns()}>
+          {(column) => (
+            <Switch>
+              <Match when={column.unit === 'hour'}>
+                <TimePickerHourColumn step={props.step?.hour} {...local.hourColumnProps} />
+              </Match>
+              <Match when={column.unit === 'minute'}>
+                <TimePickerMinuteColumn
+                  step={props.step?.minute}
+                  {...local.minuteColumnProps}
+                />
+              </Match>
+              <Match when={column.unit === 'second'}>
+                <TimePickerSecondColumn
+                  step={props.step?.second}
+                  {...local.secondColumnProps}
+                />
+              </Match>
+              <Match when={column.unit === 'period'}>
+                <TimePickerPeriodColumn {...local.periodColumnProps} />
+              </Match>
+            </Switch>
+          )}
+        </For>
+      </TimePickerPanel>
+      <TimeRangePickerFooter {...local.footerProps} />
+    </TimePickerContent>
+  )
   return (
     <TimeRangePickerRoot {...rest}>
       <TimeRangePickerTrigger {...rest} />
-      <TimePickerPortal>
-        <TimePickerContent {...local.contentProps}>
-          <TimePickerPanel {...local.panelProps}>
-            <For each={columns()}>
-              {(column) => (
-                <Switch>
-                  <Match when={column.unit === 'hour'}>
-                    <TimePickerHourColumn step={props.step?.hour} {...local.hourColumnProps} />
-                  </Match>
-                  <Match when={column.unit === 'minute'}>
-                    <TimePickerMinuteColumn
-                      step={props.step?.minute}
-                      {...local.minuteColumnProps}
-                    />
-                  </Match>
-                  <Match when={column.unit === 'second'}>
-                    <TimePickerSecondColumn
-                      step={props.step?.second}
-                      {...local.secondColumnProps}
-                    />
-                  </Match>
-                  <Match when={column.unit === 'period'}>
-                    <TimePickerPeriodColumn {...local.periodColumnProps} />
-                  </Match>
-                </Switch>
-              )}
-            </For>
-          </TimePickerPanel>
-          <TimeRangePickerFooter {...local.footerProps} />
-        </TimePickerContent>
-      </TimePickerPortal>
+      {rest.popover === false ? content() : <TimePickerPortal>{content()}</TimePickerPortal>}
     </TimeRangePickerRoot>
   )
 }

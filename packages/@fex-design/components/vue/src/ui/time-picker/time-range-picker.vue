@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineComponent } from 'vue'
 import { analyzeTimeFormat } from '@fex-design/core/date/utils'
 import type {
   TimeRangeValue,
@@ -21,10 +21,18 @@ import type { TimeRangePickerProps } from './time-range-picker.types'
 defineOptions({ name: 'TimeRangePicker', inheritAttrs: false })
 const props = withDefaults(defineProps<TimeRangePickerProps>(), {
   open: undefined,
+  allowClear: true,
   needConfirm: true,
   use12Hours: false,
   disabled: false,
   readOnly: false,
+    popover: true
+})
+const InlineHost = defineComponent({
+  name: 'TimeRangePickerInlineHost',
+  setup(_, { slots }) {
+    return () => slots.default?.()
+  },
 })
 const emit = defineEmits<{
   change: [value: TimeRangeValue | null, details: TimeRangeChangeDetails]
@@ -60,6 +68,7 @@ function openChange(open: boolean) {
     :disabled="disabled"
     :read-only="readOnly"
     :disabled-time="disabledTime"
+    :popover="popover"
     :popover-props="popoverProps"
     @change="change"
     @open-change="openChange"
@@ -78,7 +87,7 @@ function openChange(open: boolean) {
       <template v-if="$slots.prefix" #prefix><slot name="prefix" /></template>
       <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
     </TimeRangePickerTrigger>
-    <TimePickerPortal
+    <component :is="popover === false ? InlineHost : TimePickerPortal"
       ><TimePickerContent v-bind="contentProps"
         ><TimePickerPanel v-bind="panelProps">
           <template v-for="column in columns" :key="column.unit">
@@ -100,6 +109,6 @@ function openChange(open: boolean) {
             <TimePickerPeriodColumn v-bind="periodColumnProps" v-else />
           </template> </TimePickerPanel
         ><TimeRangePickerFooter v-bind="footerProps" /></TimePickerContent
-    ></TimePickerPortal>
+    ></component>
   </TimeRangePickerRoot>
 </template>

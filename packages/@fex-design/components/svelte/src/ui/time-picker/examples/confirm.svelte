@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Button } from "@fex-design/svelte/primitive/button";
-  import type { TimeValue } from "@fex-design/svelte/primitive/time-picker";
+  ;
   import { format } from "@fex-design/core/date/utils";
-  import { TimePicker } from "@fex-design/svelte/ui/time-picker";
+  import { TimePicker, TimeValue } from "@fex-design/svelte/ui/time-picker";
   let committed = $state<TimeValue | null>({ hour: 9, minute: 30, second: 0 });
   let draft = $state<TimeValue | null>({ hour: 9, minute: 30, second: 0 });
   let open = $state(false);

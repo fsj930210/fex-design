@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { format } from '@fex-design/core/date/utils'
-import type { TimeRangeValue } from '@fex-design/vue/primitive/time-picker'
-import { TimeRangePicker } from '@fex-design/vue/ui/time-picker'
+import { TimeRangePicker, TimeRangeValue } from '@fex-design/vue/ui/time-picker'
 defineOptions({ name: 'TimePickerRangeExample' })
 const initial: TimeRangeValue = [
   { hour: 9, minute: 30, second: 0 },

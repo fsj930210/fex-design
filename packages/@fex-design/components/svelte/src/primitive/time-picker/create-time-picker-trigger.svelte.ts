@@ -2,18 +2,22 @@ import { getContext } from 'svelte'
 import { fromStore } from 'svelte/store'
 import type { HTMLAttributes } from 'svelte/elements'
 import { popoverContextKey, type PopoverContext } from '../popover/popover-context'
+import { timePickerContextKey, type TimePickerContext } from './context'
 
 export function createTimePickerTrigger() {
-  const { overlay, snapshot, triggerElement } = getContext<PopoverContext>(popoverContextKey)
-  const state = fromStore(snapshot)
+  const context = getContext<TimePickerContext>(timePickerContextKey)
+  const inheritedPopover = getContext<PopoverContext | undefined>(popoverContextKey)
+  const popover = context.parentPopover !== inheritedPopover ? inheritedPopover : undefined
+  const state = popover ? fromStore(popover.snapshot) : { current: { open: false } }
   function action(element: HTMLElement) {
-    triggerElement.current = element
-    overlay.setReferenceElement(element)
+    if (!popover) return
+    popover.triggerElement.current = element
+    popover.overlay.setReferenceElement(element)
     return {
       destroy() {
-        if (triggerElement.current === element) {
-          triggerElement.current = null
-          overlay.setReferenceElement(null)
+        if (popover.triggerElement.current === element) {
+          popover.triggerElement.current = null
+          popover.overlay.setReferenceElement(null)
         }
       },
     }
@@ -28,13 +32,13 @@ export function createTimePickerTrigger() {
     }
   }
   function click(event: MouseEvent) {
-    if (!event.defaultPrevented) overlay.trigger.click(info(event))
+    if (!event.defaultPrevented) popover?.overlay.trigger.click(info(event))
   }
   function focus(event: FocusEvent) {
-    if (!event.defaultPrevented) overlay.trigger.focus(info(event))
+    if (!event.defaultPrevented) popover?.overlay.trigger.focus(info(event))
   }
   function blur(event: FocusEvent) {
-    if (!event.defaultPrevented) overlay.trigger.blur(info(event))
+    if (!event.defaultPrevented) popover?.overlay.trigger.blur(info(event))
   }
   function props(): HTMLAttributes<HTMLElement> {
     return {

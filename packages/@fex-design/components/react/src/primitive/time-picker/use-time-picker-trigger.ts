@@ -1,22 +1,34 @@
-import type { HTMLAttributes, RefCallback } from 'react'
+import { use, type HTMLAttributes, type RefCallback } from 'react'
 import { useMemoizedFn } from '@fex-design/react/hooks/use-memoized-fn'
 import { useCoreStore } from '@fex-design/react/hooks/use-core-store'
-import { usePopoverContext } from '../popover/popover-context'
+import { PopoverContext } from '../popover/popover-context'
+import type { SnapshotStore } from '@fex-design/core/store/create-store'
+import { useTimePickerContext } from './time-picker-context'
+
+const CLOSED_SNAPSHOT = { open: false }
+const NO_POPOVER_STORE: SnapshotStore<typeof CLOSED_SNAPSHOT> = {
+  subscribe: () => () => {},
+  getSnapshot: () => CLOSED_SNAPSHOT,
+}
 
 export function useTimePickerTrigger() {
-  const { overlay, triggerRef } = usePopoverContext('TimePickerTrigger')
-  const snapshot = useCoreStore(overlay)
+  const context = useTimePickerContext('TimePickerTrigger')
+  const inheritedPopover = use(PopoverContext)
+  const popover = context.parentPopover !== inheritedPopover ? inheritedPopover : null
+  const snapshot = useCoreStore(popover?.overlay ?? NO_POPOVER_STORE)
+  const open = popover ? snapshot.open : context.snapshot.open
   const ref: RefCallback<HTMLElement> = useMemoizedFn((element) => {
-    triggerRef.current = element
-    overlay.setReferenceElement(element)
+    if (!popover) return
+    popover.triggerRef.current = element
+    popover.overlay.setReferenceElement(element)
   })
   const props: HTMLAttributes<HTMLElement> & { 'data-state': 'open' | 'closed' } = {
     'aria-haspopup': 'dialog',
-    'aria-expanded': snapshot.open,
-    'data-state': snapshot.open ? 'open' : 'closed',
+    'aria-expanded': open,
+    'data-state': open ? 'open' : 'closed',
     onClick(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.click({
+        popover?.overlay.trigger.click({
           target: event.target,
           currentTarget: event.currentTarget,
           event,
@@ -26,7 +38,7 @@ export function useTimePickerTrigger() {
     },
     onBlur(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.blur({
+        popover?.overlay.trigger.blur({
           target: event.target,
           currentTarget: event.currentTarget,
           event,
@@ -36,7 +48,7 @@ export function useTimePickerTrigger() {
     },
     onFocus(event) {
       if (!event.defaultPrevented)
-        overlay.trigger.focus({
+        popover?.overlay.trigger.focus({
           target: event.target,
           currentTarget: event.currentTarget,
           event,

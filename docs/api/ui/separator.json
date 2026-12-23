@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/separator",
     "solid": "@fex-design/solid/ui/separator",
     "svelte": "@fex-design/svelte/ui/separator",
-    "angular": "@fex-design/angular/ui/separator"
+    "angular": "@fex-design/angular/ui/separator",
+    "lit": "@fex-design/lit/ui/separator"
   },
   "props": [
     {
@@ -18,7 +19,10 @@
       "default": "horizontal",
       "description": "分隔线方向。",
       "editor": "enum",
-      "options": ["horizontal", "vertical"]
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
     }
   ],
   "events": [],

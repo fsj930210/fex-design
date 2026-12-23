@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/separator",
     "solid": "@fex-design/solid/primitive/separator",
     "svelte": "@fex-design/svelte/primitive/separator",
-    "angular": "@fex-design/angular/primitive/separator"
+    "angular": "@fex-design/angular/primitive/separator",
+    "lit": "@fex-design/lit/primitive/separator"
   },
   "props": [],
   "events": [],
@@ -82,7 +83,10 @@
           "default": "horizontal",
           "description": "分隔线方向。",
           "editor": "enum",
-          "options": ["horizontal", "vertical"]
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
         }
       ],
       "events": [],
@@ -97,7 +101,10 @@
               "default": "horizontal",
               "description": "分隔线方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "className",
@@ -119,7 +126,10 @@
               "default": "horizontal",
               "description": "分隔线方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -141,7 +151,10 @@
               "default": "horizontal",
               "description": "分隔线方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -163,7 +176,10 @@
               "default": "horizontal",
               "description": "分隔线方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",
@@ -185,7 +201,10 @@
               "default": "horizontal",
               "description": "分隔线方向。",
               "editor": "enum",
-              "options": ["horizontal", "vertical"]
+              "options": [
+                "horizontal",
+                "vertical"
+              ]
             },
             {
               "name": "class",

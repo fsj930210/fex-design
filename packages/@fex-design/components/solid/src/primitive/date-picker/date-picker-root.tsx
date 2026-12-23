@@ -6,7 +6,7 @@ import { PickerOwnerContext } from './owner-context'
 import { PickerContainerContext } from './container-context'
 import { getDatePickerPopoverOptions } from '@fex-design/core/date-picker/options'
 import type { CalendarValue } from '@fex-design/core/calendar'
-import { type JSX, splitProps, type ParentProps } from 'solid-js'
+import { splitProps, type ParentProps } from 'solid-js'
 import { Popover, type PopoverProps } from '../popover'
 import { DatePickerContext } from './context'
 import { useDatePicker, type UseDatePickerOptions } from './use-date-picker'
@@ -19,9 +19,7 @@ export interface DatePickerRootProps<TValue extends CalendarValue = CalendarValu
     UseDatePickerOptions<TValue>,
     Omit<PickerAppearance, 'startInputProps' | 'endInputProps'> {
   popoverProps?: PickerAppearance['popoverProps'] | undefined
-  containerRender?:
-    | ((children: JSX.Element, state: ReturnType<typeof useDatePicker<TValue>>) => JSX.Element)
-    | undefined
+  popover?: boolean | undefined
 }
 
 export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>(
@@ -30,7 +28,7 @@ export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>(
   const parentPopover = useContext(PopoverContext)
   const [local, rest] = splitProps(props, [
     'children',
-    'containerRender',
+    'popover',
     'popoverProps',
     'inputProps',
     'calendarProps',
@@ -58,7 +56,7 @@ export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>(
   ])
   const [, options] = splitProps(local, [
     'children',
-    'containerRender',
+    'popover',
     'popoverProps',
     'inputProps',
     'calendarProps',
@@ -71,8 +69,8 @@ export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>(
       <PickerContainerContext.Provider value={{ parentPopover }}>
         <PickerOwnerContext.Provider value={datePicker}>
           <DatePickerContext.Provider value={datePicker as never}>
-            {local.containerRender ? (
-              local.containerRender(local.children, datePicker)
+            {local.popover === false ? (
+              local.children
             ) : (
               <Popover
                 {...getDatePickerPopoverOptions({ ...rest, ...local.popoverProps })}

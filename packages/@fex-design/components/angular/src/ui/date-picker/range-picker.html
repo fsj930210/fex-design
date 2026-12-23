@@ -47,10 +47,4 @@
     }
   </div>
 </ng-template>
-@if (containerTemplate(); as container) {
-<ng-container
-  [ngTemplateOutlet]="container"
-  [ngTemplateOutletInjector]="injector"
-  [ngTemplateOutletContext]="{ $implicit: context(), state: context(), content: content }"
-/>
-} @else { <ng-container [ngTemplateOutlet]="content" /> }
+<ng-container [ngTemplateOutlet]="content" />

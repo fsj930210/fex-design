@@ -3,6 +3,7 @@ import type { InputSize, InputVariant } from '@fex-design/core/input/types'
 import type { PickerAppearance } from '../../primitive/date-picker/appearance.types'
 import type { DatePickerFooterContent } from '@fex-design/vue/primitive/date-picker'
 export interface RangePickerProps extends RangePickerOptions, PickerAppearance {
+  popover?: boolean | undefined
   size?: InputSize | undefined
   variant?: InputVariant | undefined
   startPlaceholder?: string | undefined

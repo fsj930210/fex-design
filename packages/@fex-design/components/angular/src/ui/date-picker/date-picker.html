@@ -2,8 +2,13 @@
   datePickerRoot
   [value]="resolvedValue()"
   [clearable]="clearable()"
+  [popover]="popover()"
+  [popoverProps]="popoverProps()"
+  [open]="open()"
+  [defaultOpen]="defaultOpen()"
   [defaultValue]="defaultValue()"
   (change)="handleChange($any($event))"
+  (openChange)="openChange.emit($event)"
 >
   <div datePickerTrigger [placeholder]="placeholder()"></div>
   <div datePickerContent>

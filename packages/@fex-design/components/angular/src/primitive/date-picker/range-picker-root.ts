@@ -16,19 +16,17 @@ import { PickerContainerToken } from './container-context'
 import { PickerOwnerToken } from './owner-context'
 import { optionalPickerBoolean } from './boolean-input'
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
-  contentChild,
   inject,
   input,
   output,
-  TemplateRef,
   type OnChanges,
   type OnInit,
 } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
 import type {
   CalendarDate,
   CalendarRange,
@@ -52,7 +50,6 @@ import { RangePickerState, type UseRangePickerOptions } from './use-range-picker
   selector: 'div[rangePickerRoot]',
   exportAs: 'rangePickerRoot',
   standalone: true,
-  imports: [NgTemplateOutlet],
   hostDirectives: [Popover],
   providers: [
     { provide: PickerAppearanceToken, useFactory: () => inject(RangePickerRoot).appearance },
@@ -85,6 +82,7 @@ export class RangePickerRoot<TValue extends CalendarValue = CalendarValue>
   readonly disabledDate = input<(date: CalendarDate, info: DatePickerDisabledDateInfo) => boolean>()
   readonly allowEmpty = input<boolean | { start?: boolean; end?: boolean }>()
   readonly order = input(undefined, { transform: optionalPickerBoolean })
+  readonly popoverEnabled = input(true, { alias: 'popover', transform: booleanAttribute })
   readonly popoverProps = input<DatePickerPopoverProps>()
   readonly inputProps = input<DatePickerInputProps>()
   readonly startInputProps = input<DatePickerEndpointProps>()
@@ -106,7 +104,6 @@ export class RangePickerRoot<TValue extends CalendarValue = CalendarValue>
   private readonly destroyRef = inject(DestroyRef)
   readonly state = inject(RangePickerState<TValue>)
   readonly popover = inject(Popover)
-  readonly containerTemplate = contentChild<TemplateRef<unknown>>('container')
   readonly context = computed(() => this.state.context())
   private readonly onChange = (value: CalendarRange<TValue>) => this.change.emit(value)
   private readonly onOpenChange = (open: boolean) => this.openChange.emit(open)
@@ -121,8 +118,8 @@ export class RangePickerRoot<TValue extends CalendarValue = CalendarValue>
     this.state.setOptions(this.options())
     this.popover.connectOptions(() => ({
       ...getDatePickerPopoverOptions(this.popoverProps()),
-      open: this.containerTemplate() ? false : this.context().open,
-      disabled: this.containerTemplate() ? true : this.context().disabled,
+      open: this.popoverEnabled() ? this.context().open : false,
+      disabled: this.popoverEnabled() ? this.context().disabled : true,
     }))
   }
   registerTrigger(element: HTMLElement | null) {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import {
   DatePickerRoot,
   DatePickerTrigger,
@@ -7,18 +8,14 @@ import {
   DatePickerFooter,
 } from '@fex-design/vue/primitive/date-picker'
 defineOptions({ name: 'DatePickerContainerExample' })
+const open = ref(true)
 </script>
 <template>
-  <div class="flex flex-wrap items-start gap-4">
-    <DatePickerRoot :default-open="true">
-      <template #container="{ content, state }">
-        <div
-          class="flex flex-col items-start gap-2 data-[open=false]:[&_[data-slot=date-picker-content]]:hidden"
-          :data-open="state.open.value ? 'true' : 'false'"
-        >
-          <component :is="content" />
-        </div>
-      </template>
+  <div
+    class="flex flex-col items-start gap-2 data-[open=false]:[&_[data-slot=date-picker-content]]:hidden"
+    :data-open="open ? 'true' : 'false'"
+  >
+    <DatePickerRoot :popover="false" :open="open" @open-change="open = $event">
       <DatePickerTrigger />
       <DatePickerContent>
         <DatePickerPanel />

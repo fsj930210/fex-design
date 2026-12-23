@@ -1,5 +1,3 @@
-import { tagClassName, tagActionClassName } from './tag'
-
 export const datePickerContentClassName =
   'min-w-[min(var(--floating-reference-width,0px),720px,var(--floating-available-width,calc(100vw-16px)))] max-w-[min(720px,var(--floating-available-width,calc(100vw-16px)))] overflow-hidden p-0 max-[480px]:overflow-x-hidden max-[480px]:overflow-y-auto'
 
@@ -32,13 +30,6 @@ export const datePickerAffixClassName = [
 
 export const datePickerMultipleTagsClassName =
   'flex min-w-0 flex-1 flex-wrap items-center self-center gap-1'
-
-/** @deprecated Use the Tag primitive. */
-export const datePickerTagClassName = tagClassName({ size: 'sm' })
-/** @deprecated Use the Tag primitive. */
-export const datePickerTagRemoveClassName = tagActionClassName
-/** @deprecated Use the Tag primitive. */
-export const datePickerTagOverflowClassName = tagClassName({ size: 'sm' })
 
 export const datePickerMultipleInputClassName = 'w-6 min-w-6 flex-none px-0 caret-foreground'
 

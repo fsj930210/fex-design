@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, output, TemplateRef } from '@angular/core'
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  forwardRef,
+  input,
+  output,
+  TemplateRef,
+} from '@angular/core'
 import { NG_VALUE_ACCESSOR } from '@angular/forms'
 import {
   DatePickerContent,
@@ -7,7 +15,10 @@ import {
   DatePickerTrigger,
   DatePickerRoot,
 } from '@fex-design/angular/primitive/date-picker'
-import type { DatePickerSelectionValue } from '@fex-design/angular/primitive/date-picker'
+import type {
+  DatePickerPopoverProps,
+  DatePickerSelectionValue,
+} from '@fex-design/angular/primitive/date-picker'
 import { FormControlBase } from '../../forms/form-control-base'
 
 @Component({
@@ -20,7 +31,9 @@ import { FormControlBase } from '../../forms/form-control-base'
     DatePickerPanel,
     DatePickerFooter,
   ],
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: DatePicker, multi: true }],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DatePicker), multi: true },
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './date-picker.html',
 })
@@ -38,9 +51,11 @@ export class DatePicker extends FormControlBase<DatePickerSelectionValue> {
   readonly maxDate = input<unknown>()
   readonly multiple = input(false)
   readonly defaultOpen = input(false)
-  readonly popoverProps = input<unknown>()
+  readonly popover = input(true, { transform: booleanAttribute })
+  readonly popoverProps = input<DatePickerPopoverProps>()
   readonly showTime = input<unknown>()
-  readonly open = input(false)
+  readonly open = input<boolean | undefined>(undefined)
+  readonly openChange = output<boolean>()
   readonly disabledTime = input<unknown>()
   readonly disabled = input(false)
   readonly disabledDate = input<unknown>()

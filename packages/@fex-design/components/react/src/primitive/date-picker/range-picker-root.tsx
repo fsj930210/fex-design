@@ -20,15 +20,13 @@ export interface RangePickerRootProps<TValue extends CalendarValue = CalendarVal
     UseRangePickerOptions<TValue>,
     PickerAppearance {
   popoverProps?: PickerAppearance['popoverProps'] | undefined
+  popover?: boolean | undefined
   children?: ReactNode | undefined
-  containerRender?:
-    | ((children: ReactNode, state: ReturnType<typeof useRangePicker<TValue>>) => ReactNode)
-    | undefined
 }
 
 export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>({
   children,
-  containerRender,
+  popover = true,
   placement,
   sideOffset,
   popoverProps,
@@ -84,9 +82,7 @@ export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>({
     }),
   )
 
-  const content = containerRender ? (
-    containerRender(children, rangePicker)
-  ) : (
+  const content = popover ? (
     <PopoverRoot
       {...getDatePickerPopoverOptions({
         ...props,
@@ -98,6 +94,8 @@ export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>({
     >
       {children}
     </PopoverRoot>
+  ) : (
+    children
   )
   return (
     <PickerAppearanceContext

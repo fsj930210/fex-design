@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DatePicker, RangePicker } from '@fex-design/vue/ui/date-picker'
 import {
+  DatePicker,
+  RangePicker,
   DatePickerFooter,
   DatePickerPreset,
   type DatePickerSelectionValue,
-} from '@fex-design/vue/primitive/date-picker'
+} from '@fex-design/vue/ui/date-picker'
 import { getCalendarToday, type CalendarRange } from '@fex-design/core/calendar'
 defineOptions({ name: 'DatePickerPresetsExample' })
 const value = ref<DatePickerSelectionValue>(null)

@@ -20,7 +20,7 @@ import {
   getDatePickerPopoverOptions,
 } from '@fex-design/core/date-picker/options'
 import { popoverKey } from '../popover/context'
-import { inject, provide, useAttrs, useSlots } from 'vue'
+import { inject, provide, useAttrs } from 'vue'
 import PopoverRoot from '../popover/popover-root.vue'
 import { rangePickerContextKey } from './context'
 import { useRangePicker } from './use-range-picker'
@@ -30,6 +30,7 @@ const props = withDefaults(
   defineProps<
     PickerAppearance & {
       popoverProps?: PickerAppearance['popoverProps']
+      popover?: boolean | undefined
       value?: CalendarRange<CalendarValue> | undefined
       defaultValue?: CalendarRange<CalendarValue> | undefined
       open?: boolean | undefined
@@ -50,6 +51,7 @@ const props = withDefaults(
     }
   >(),
   {
+    popover: true,
     open: undefined,
     defaultOpen: undefined,
     needConfirm: undefined,
@@ -67,9 +69,6 @@ const emit = defineEmits<{
   'update:open': [open: boolean]
 }>()
 const attrs = useAttrs()
-const slots = useSlots()
-// A tiny functional component reuses the default slot inside a replacement container.
-const content = () => slots.default?.({ state: picker })
 function popupOptions() {
   return getDatePickerPopoverOptions({ ...attrs, ...props.popoverProps })
 }
@@ -83,6 +82,7 @@ const onOpenChange = (open: boolean) => {
 }
 const picker = useRangePicker<CalendarValue>(() => {
   const {
+    popover,
     popoverProps,
     inputProps,
     startInputProps,
@@ -102,10 +102,13 @@ defineExpose({ controller: picker.controller })
 </script>
 
 <template>
-  <slot v-if="slots.container" name="container" :state="picker" :content="content" />
-  <template v-else>
-    <PopoverRoot v-bind="popupOptions()" :open="picker.open.value" @open-change="picker.setOpen">
-      <slot :state="picker" />
-    </PopoverRoot>
-  </template>
+  <PopoverRoot
+    v-if="popover"
+    v-bind="popupOptions()"
+    :open="picker.open.value"
+    @open-change="picker.setOpen"
+  >
+    <slot :state="picker" />
+  </PopoverRoot>
+  <slot v-else :state="picker" />
 </template>

@@ -1,5 +1,4 @@
-import { DatePicker, RangePicker, createDatePickerDateTime } from '@fex-design/react/ui/date-picker'
-import type { DatePickerDisabledTime } from '@fex-design/react/primitive/date-picker'
+import { DatePicker, RangePicker, createDatePickerDateTime, DatePickerDisabledTime } from '@fex-design/react/ui/date-picker'
 
 export function DatePickerDateTimeDisabledExample() {
   const initial = createDatePickerDateTime(2026, 10, 15, 9, 30, 0)

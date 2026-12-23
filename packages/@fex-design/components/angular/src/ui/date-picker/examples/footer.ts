@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { DatePicker, RangePicker } from '@fex-design/angular/ui/date-picker'
-import { DatePickerConfirm } from '@fex-design/angular/primitive/date-picker'
+import { DatePicker, RangePicker, DatePickerConfirm } from '@fex-design/angular/ui/date-picker'
 @Component({
   selector: 'date-picker-footer-example',
   standalone: true,

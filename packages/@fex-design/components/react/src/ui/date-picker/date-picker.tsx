@@ -13,14 +13,13 @@ export function DatePicker<TValue extends CalendarValue = CalendarValue>({
   ref,
   triggerRender,
   panelRender,
-  containerRender,
   footer,
   'aria-invalid': ariaInvalid,
   'data-warning': dataWarning,
   ...options
 }: DatePickerProps<TValue>) {
   return (
-    <DatePickerRoot {...options} containerRender={containerRender}>
+    <DatePickerRoot {...options}>
       <DatePickerTrigger
         placeholder={placeholder}
         prefix={prefix}

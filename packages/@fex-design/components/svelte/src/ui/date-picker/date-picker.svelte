@@ -16,7 +16,6 @@
     style,
     class: className,
     trigger,
-    container,
     panel,
     footer,
     value,
@@ -25,7 +24,7 @@
   }: DatePickerProps = $props();
 </script>
 
-<DatePickerRoot {...options} {value} {onChange} {container}>
+<DatePickerRoot {...options} {value} {onChange}>
   {#snippet children(state)}
     <DatePickerTrigger
       {placeholder}

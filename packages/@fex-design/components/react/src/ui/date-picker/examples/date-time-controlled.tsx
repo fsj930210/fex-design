@@ -1,5 +1,4 @@
-import { DatePicker, createDatePickerDateTime } from '@fex-design/react/ui/date-picker'
-import type { DatePickerSelectionValue } from '@fex-design/react/primitive/date-picker'
+import { DatePicker, createDatePickerDateTime, DatePickerSelectionValue } from '@fex-design/react/ui/date-picker'
 import { Button } from '@fex-design/react/ui/button'
 import { useState } from 'react'
 

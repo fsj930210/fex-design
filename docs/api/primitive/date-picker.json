@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/date-picker",
     "solid": "@fex-design/solid/primitive/date-picker",
     "svelte": "@fex-design/svelte/primitive/date-picker",
-    "angular": "@fex-design/angular/primitive/date-picker"
+    "angular": "@fex-design/angular/primitive/date-picker",
+    "lit": "@fex-design/lit/primitive/date-picker"
   },
   "props": [
     {
@@ -125,9 +126,9 @@
       "description": "组合触发区域、面板容器及面板内容。"
     },
     {
-      "name": "containerRender",
-      "type": "(children: ReactNode, state: DatePickerContextValue) => ReactNode",
-      "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+      "name": "popover",
+      "type": "boolean",
+      "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
     },
     {
       "name": "showTime",
@@ -274,9 +275,9 @@
           "description": "组合触发区域、面板容器及面板内容。"
         },
         {
-          "name": "containerRender",
-          "type": "(children: ReactNode, state: DatePickerContextValue) => ReactNode",
-          "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         },
         {
           "name": "showTime",
@@ -420,6 +421,11 @@
           "description": "与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。"
         },
         {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        },
+        {
           "name": "showTime",
           "type": "boolean | DatePickerShowTime",
           "default": false,
@@ -477,10 +483,6 @@
         {
           "name": "default",
           "description": "{ state }；组合默认部件。"
-        },
-        {
-          "name": "container",
-          "description": "{ state, content }；替换默认 Popover。"
         }
       ],
       "slotLabel": "Slots"
@@ -595,9 +597,9 @@
           "description": "组合触发区域、面板容器及面板内容。"
         },
         {
-          "name": "containerRender",
-          "type": "(children: JSX.Element, state: DatePickerContextValue) => JSX.Element",
-          "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         },
         {
           "name": "showTime",
@@ -746,9 +748,9 @@
           "description": "默认组合内容，参数为状态。"
         },
         {
-          "name": "container",
-          "type": "Snippet<[DatePickerContextValue, Snippet<[DatePickerContextValue]> | undefined]>",
-          "description": "参数为状态和可复用内容 snippet；自行连接开关。"
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         },
         {
           "name": "showTime",
@@ -892,6 +894,11 @@
           "description": "与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。"
         },
         {
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+        },
+        {
           "name": "showTime",
           "type": "boolean | DatePickerShowTime",
           "default": false,
@@ -929,10 +936,6 @@
         {
           "name": "content projection",
           "description": "投影触发元素和内容部件。"
-        },
-        {
-          "name": "#container",
-          "description": "let-state=\"state\"、let-content=\"content\"；自定义容器模板。"
         }
       ],
       "slotLabel": "Templates / Projection"
@@ -1044,7 +1047,6 @@
       "title": "替换面板容器",
       "description": "替换默认 Popover，继续使用相同选择逻辑。"
     },
-
     {
       "id": "direction",
       "title": "LTR / RTL",
@@ -2066,9 +2068,9 @@
           "description": "组合触发区域、面板容器及面板内容。"
         },
         {
-          "name": "containerRender",
-          "type": "(children: ReactNode, state: RangePickerContextValue) => ReactNode",
-          "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+          "name": "popover",
+          "type": "boolean",
+          "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
         },
         {
           "name": "showTime",
@@ -2231,9 +2233,9 @@
               "description": "组合触发区域、面板容器及面板内容。"
             },
             {
-              "name": "containerRender",
-              "type": "(children: ReactNode, state: RangePickerContextValue) => ReactNode",
-              "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+              "name": "popover",
+              "type": "boolean",
+              "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
             },
             {
               "name": "showTime",
@@ -2393,6 +2395,11 @@
               "description": "与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。"
             },
             {
+              "name": "popover",
+              "type": "boolean",
+              "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+            },
+            {
               "name": "showTime",
               "type": "boolean | DatePickerShowTime",
               "default": false,
@@ -2450,10 +2457,6 @@
             {
               "name": "default",
               "description": "{ state }；组合默认部件。"
-            },
-            {
-              "name": "container",
-              "description": "{ state, content }；替换默认 Popover。"
             }
           ],
           "slotLabel": "Slots"
@@ -2584,9 +2587,9 @@
               "description": "组合触发区域、面板容器及面板内容。"
             },
             {
-              "name": "containerRender",
-              "type": "(children: JSX.Element, state: RangePickerContextValue) => JSX.Element",
-              "description": "替换 Popover；渲染 children 并用 state 连接开关。"
+              "name": "popover",
+              "type": "boolean",
+              "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
             },
             {
               "name": "showTime",
@@ -2751,9 +2754,9 @@
               "description": "默认组合内容，参数为状态。"
             },
             {
-              "name": "container",
-              "type": "Snippet<[RangePickerContextValue, Snippet<[RangePickerContextValue]> | undefined]>",
-              "description": "参数为状态和可复用内容 snippet；自行连接开关。"
+              "name": "popover",
+              "type": "boolean",
+              "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
             },
             {
               "name": "showTime",
@@ -2913,6 +2916,11 @@
               "description": "与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。"
             },
             {
+              "name": "popover",
+              "type": "boolean",
+              "description": "是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。"
+            },
+            {
               "name": "showTime",
               "type": "boolean | DatePickerShowTime",
               "default": false,
@@ -2950,10 +2958,6 @@
             {
               "name": "content projection",
               "description": "投影触发元素和内容部件。"
-            },
-            {
-              "name": "#container",
-              "description": "let-state=\"state\"、let-content=\"content\"；自定义容器模板。"
             }
           ],
           "slotLabel": "Templates / Projection"

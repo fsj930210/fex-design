@@ -59,13 +59,13 @@ DatePicker 单选空值为 `null`，多选空值为 `[]`；RangePicker 值为 `{
 | `suffix`          | `JSX.Element`                                                               | —          | 否   | 输入后缀内容；默认日历图标持续显示，仅在允许清除、有内容且触发区域 hover/focus 时被清除入口替换，移出并失焦后恢复。                     |
 | `inputProps`      | `DatePickerInputProps`                                                      | —          | 否   | 默认 Input 的外观、安全原生属性和事件；class/style 作用于输入区域，属性和事件作用于实际 input。                                         |
 | `popoverProps`    | `DatePickerPopoverProps`                                                    | —          | 否   | 仅开放定位、挂载容器、关闭策略、挂载策略及 root 样式；默认 placement=bottom、sideOffset=6。                                             |
+| `popover`         | `boolean`                                                                   | `true`      | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。                                                   |
 | `calendarProps`   | `DatePickerCalendarProps`                                                   | —          | 否   | locale 控制星期、月份、年月标题、导航名称和今天文字；支持 cellRender 与结构化样式。                                                     |
 | `classNames`      | `DatePickerClassNames`                                                      | —          | 否   | separator、panelGroup、tags、tag、tagRemove、tagOverflow、footer、today、cancel、confirm 的类名。只作用于已有部件，按钮键用于默认底部。 |
 | `styles`          | `DatePickerStyles<DatePickerStyle>`                                         | —          | 否   | 与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。                                                                          |
 | `footer`          | `JSX.Element \| ((actions) => JSX.Element)`                                 | —          | 否   | 省略或 undefined 显示今天；needConfirm 时另显示取消与确定。null 隐藏整个底部，有效内容或渲染函数替换；隐藏不改变确认规则。              |
 | `triggerRender`   | `(binding: DatePickerTriggerBinding) => JSX.Element`                        | —          | 否   | 替换触发元素；必须绑定 props 和 ref。                                                                                                   |
 | `panelRender`     | `(panel: JSX.Element, state: DatePickerContextValue) => JSX.Element`        | —          | 否   | 替换面板内容，panel 是可复用的默认面板。                                                                                                |
-| `containerRender` | `(children: JSX.Element, state: DatePickerContextValue) => JSX.Element`     | —          | 否   | 替换 Popover；渲染 children 并用 state 连接开关。                                                                                       |
 | `class`           | `string`                                                                    | —          | 否   | 合并到可见触发区域。                                                                                                                    |
 | `style`           | `JSX.CSSProperties \| string`                                               | —          | 否   | 可见触发区域样式；浮层样式通过 popoverProps 配置。                                                                                      |
 | `ref`             | `(element: HTMLElement) => void`                                            | —          | 否   | 默认触发区域引用，不是内部 input 的引用。                                                                                               |
@@ -99,13 +99,13 @@ DatePicker 单选空值为 `null`，多选空值为 `[]`；RangePicker 值为 `{
 | `startInputProps`  | `DatePickerEndpointProps`                                                   | —          | 否   | 开始输入的安全原生属性；优先于共享配置，id/name 应在此设置。                                                                            |
 | `endInputProps`    | `DatePickerEndpointProps`                                                   | —          | 否   | 结束输入的安全原生属性；优先于共享配置，id/name 应在此设置。                                                                            |
 | `popoverProps`     | `DatePickerPopoverProps`                                                    | —          | 否   | 仅开放定位、挂载容器、关闭策略、挂载策略及 root 样式；默认 placement=bottom、sideOffset=6。                                             |
+| `popover`          | `boolean`                                                                   | `true`      | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。                                                   |
 | `calendarProps`    | `DatePickerCalendarProps`                                                   | —          | 否   | locale 控制星期、月份、年月标题、导航名称和今天文字；支持 cellRender 与结构化样式。                                                     |
 | `classNames`       | `DatePickerClassNames`                                                      | —          | 否   | separator、panelGroup、tags、tag、tagRemove、tagOverflow、footer、today、cancel、confirm 的类名。只作用于已有部件，按钮键用于默认底部。 |
 | `styles`           | `DatePickerStyles<DatePickerStyle>`                                         | —          | 否   | 与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。                                                                          |
 | `footer`           | `JSX.Element \| ((actions) => JSX.Element)`                                 | —          | 否   | 省略或 undefined 显示今天；needConfirm 时另显示取消与确定。null 隐藏整个底部，有效内容或渲染函数替换；隐藏不改变确认规则。              |
 | `triggerRender`    | `(binding: RangePickerTriggerBinding) => JSX.Element`                       | —          | 否   | 替换触发元素；必须绑定 props 和 ref。                                                                                                   |
 | `panelRender`      | `(panel: JSX.Element, state: RangePickerContextValue) => JSX.Element`       | —          | 否   | 替换面板内容，panel 是可复用的默认面板。                                                                                                |
-| `containerRender`  | `(children: JSX.Element, state: RangePickerContextValue) => JSX.Element`    | —          | 否   | 替换 Popover；渲染 children 并用 state 连接开关。                                                                                       |
 | `class`            | `string`                                                                    | —          | 否   | 合并到可见触发区域。                                                                                                                    |
 | `style`            | `JSX.CSSProperties \| string`                                               | —          | 否   | 可见触发区域样式；浮层样式通过 popoverProps 配置。                                                                                      |
 | `ref`              | `(element: HTMLElement) => void`                                            | —          | 否   | 默认触发区域引用，不是内部 input 的引用。                                                                                               |
@@ -180,10 +180,9 @@ export function ControlledDatePicker() {
 | --------------- | -------------------------------- |
 | triggerRender   | `{ props, ref, state }`          |
 | panelRender     | `(defaultPanel, state)`          |
-| containerRender | `(children, state)`              |
 | footer          | `(actions) / JSX.Element / null` |
 
-Primitive Root 的容器入口接收默认组合内容；Trigger 的内容入口替换输入，Panel 的内容入口替换日历内部结构。替换容器时渲染提供的内容，并连接当前开关状态和关闭动作。默认面板入口可以复用，渲染入口存在但返回空内容仍视为替换。RangePicker 只提供后缀便利入口；前缀可通过 inputProps.prefix 配置。
+Trigger 的内容入口替换输入，Panel 的内容入口替换日历内部结构。Root 传 `popover={false}` 时不自建 Popover，内容就地渲染，可接入外部 Popover 或容器。RangePicker 只提供后缀便利入口；前缀可通过 inputProps.prefix 配置。
 
 底部动作参数：`canConfirm(): boolean`, `today()`, `close()`, `clear()`, `confirm()`, `cancel()`. Angular 模板从 state 中读取这些字段与方法。
 

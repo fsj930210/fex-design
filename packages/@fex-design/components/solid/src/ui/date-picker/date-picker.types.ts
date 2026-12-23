@@ -17,6 +17,6 @@ export type DatePickerProps<TValue extends CalendarValue = CalendarValue> =
     > & {
       triggerRender?: DatePickerTriggerProps['children'] | undefined
       panelRender?: ((panel: JSX.Element, state: DatePickerContextValue) => JSX.Element) | undefined
-      containerRender?: DatePickerRootProps<TValue>['containerRender'] | undefined
+      popover?: DatePickerRootProps<TValue>['popover'] | undefined
       footer?: DatePickerFooterProps['children'] | undefined
     }

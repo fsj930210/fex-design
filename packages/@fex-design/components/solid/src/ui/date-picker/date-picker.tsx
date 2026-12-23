@@ -17,11 +17,10 @@ export function DatePicker<TValue extends CalendarValue = CalendarValue>(
     'ref',
     'triggerRender',
     'panelRender',
-    'containerRender',
     'footer',
   ])
   return (
-    <DatePickerRoot {...options} containerRender={local.containerRender}>
+    <DatePickerRoot {...options}>
       <DatePickerTrigger
         placeholder={local.placeholder}
         prefix={local.prefix}

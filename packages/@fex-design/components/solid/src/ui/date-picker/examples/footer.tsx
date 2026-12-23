@@ -1,5 +1,4 @@
-import { DatePicker, RangePicker } from '@fex-design/solid/ui/date-picker'
-import { DatePickerConfirm } from '@fex-design/solid/primitive/date-picker'
+import { DatePicker, RangePicker, DatePickerConfirm } from '@fex-design/solid/ui/date-picker'
 export function DatePickerFooterExample() {
   return (
     <div class="flex flex-wrap items-start gap-4">

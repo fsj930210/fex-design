@@ -26,13 +26,9 @@
   import { rangePickerContextKey } from "./context";
   import { useRangePicker } from "./date-picker-state.svelte";
 
-  import type { RangePickerContextValue } from "./context";
-
   interface Props extends PickerAppearance {
     popoverProps?: PickerAppearance["popoverProps"];
-    container?: Snippet<
-      [RangePickerContextValue, Snippet<[RangePickerContextValue]> | undefined]
-    >;
+    popover?: boolean | undefined;
     children?: Snippet<[RangePickerContextValue]>;
     value?: CalendarRange<CalendarValue> | undefined;
     defaultValue?: CalendarRange<CalendarValue> | undefined;
@@ -60,7 +56,7 @@
   const picker = useRangePicker<CalendarValue>(() => {
     const {
       children,
-      container,
+      popover,
       popoverProps,
       inputProps,
       startInputProps,
@@ -80,8 +76,8 @@
   setContext(rangePickerContextKey, picker);
 </script>
 
-{#if props.container}
-  {@render props.container(picker, props.children)}
+{#if props.popover === false}
+  {@render props.children?.(picker)}
 {:else}
   <Popover
     {...getDatePickerPopoverOptions(props.popoverProps)}

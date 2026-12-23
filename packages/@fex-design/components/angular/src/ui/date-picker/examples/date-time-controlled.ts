@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { DatePicker, createDatePickerDateTime } from '@fex-design/angular/ui/date-picker'
-import type { DatePickerSelectionValue } from '@fex-design/angular/primitive/date-picker'
+import type { DatePickerSelectionValue } from '@fex-design/angular/ui/date-picker'
 import { Button } from '@fex-design/angular/ui/button'
 @Component({
   selector: 'date-picker-date-time-controlled-example',

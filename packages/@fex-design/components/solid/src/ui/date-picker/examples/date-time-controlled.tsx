@@ -1,5 +1,4 @@
-import { DatePicker, createDatePickerDateTime } from '@fex-design/solid/ui/date-picker'
-import type { DatePickerSelectionValue } from '@fex-design/solid/primitive/date-picker'
+import { DatePicker, createDatePickerDateTime, DatePickerSelectionValue } from '@fex-design/solid/ui/date-picker'
 import { Button } from '@fex-design/solid/ui/button'
 import { createSignal } from 'solid-js'
 

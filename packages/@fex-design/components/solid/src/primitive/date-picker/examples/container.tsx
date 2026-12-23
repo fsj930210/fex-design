@@ -1,3 +1,4 @@
+import { createSignal } from 'solid-js'
 import {
   DatePickerRoot,
   DatePickerTrigger,
@@ -6,19 +7,13 @@ import {
   DatePickerFooter,
 } from '@fex-design/solid/primitive/date-picker'
 export function DatePickerContainerExample() {
+  const [open, setOpen] = createSignal(true)
   return (
-    <div class="flex flex-wrap items-start gap-4">
-      <DatePickerRoot
-        defaultOpen
-        containerRender={(content, state) => (
-          <div
-            class="flex flex-col items-start gap-2 data-[open=false]:[&_[data-slot=date-picker-content]]:hidden"
-            data-open={state.open() ? 'true' : 'false'}
-          >
-            {content}
-          </div>
-        )}
-      >
+    <div
+      class="flex flex-col items-start gap-2 data-[open=false]:[&_[data-slot=date-picker-content]]:hidden"
+      data-open={open() ? 'true' : 'false'}
+    >
+      <DatePickerRoot popover={false} open={open()} onOpenChange={setOpen}>
         <DatePickerTrigger />
         <DatePickerContent>
           <DatePickerPanel />

@@ -1,17 +1,10 @@
 <script setup lang="ts">
-import { h } from 'vue'
 import { DatePicker, RangePicker } from '@fex-design/vue/ui/date-picker'
 import { createCalendarDate } from '@fex-design/core/calendar/temporal'
-import type { CalendarCellRenderContext } from '@fex-design/core/calendar'
+import { createCustomCell } from './cell-render-parts'
 defineOptions({ name: 'DatePickerCellRenderExample' })
 const date = createCalendarDate(2026, 10, 15)
-const customCell = ({ cell }: CalendarCellRenderContext) =>
-  cell.panel === 'date' && cell.date.day === 15
-    ? h('span', {
-        class:
-          'pointer-events-none absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary',
-      })
-    : null
+const customCell = createCustomCell()
 </script>
 <template>
   <div class="flex w-full min-w-0 flex-col gap-4">

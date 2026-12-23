@@ -14,14 +14,13 @@ export function RangePicker<TValue extends CalendarValue = CalendarValue>({
   ref,
   triggerRender,
   panelRender,
-  containerRender,
   footer,
   'aria-invalid': ariaInvalid,
   'data-warning': dataWarning,
   ...options
 }: RangePickerProps<TValue>) {
   return (
-    <RangePickerRoot {...options} containerRender={containerRender}>
+    <RangePickerRoot {...options}>
       <RangePickerTrigger
         startPlaceholder={startPlaceholder}
         endPlaceholder={endPlaceholder}

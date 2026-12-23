@@ -27,6 +27,6 @@ export type RangePickerProps<TValue extends CalendarValue = CalendarValue> =
       panelRender?:
         | ((panel: JSX.Element, state: RangePickerContextValue) => JSX.Element)
         | undefined
-      containerRender?: RangePickerRootProps<TValue>['containerRender'] | undefined
+      popover?: RangePickerRootProps<TValue>['popover'] | undefined
       footer?: DatePickerFooterProps['children'] | undefined
     }

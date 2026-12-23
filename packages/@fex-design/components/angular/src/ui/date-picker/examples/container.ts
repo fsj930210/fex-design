@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { DatePicker } from '@fex-design/angular/ui/date-picker'
 @Component({
   selector: 'date-picker-container-example',
   standalone: true,
-  imports: [NgTemplateOutlet, DatePicker],
+  imports: [DatePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './container.html',
 })
-export class DatePickerContainerExample {}
+export class DatePickerContainerExample {
+  readonly open = signal(true)
+}

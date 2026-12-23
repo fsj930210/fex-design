@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   clearable: undefined,
   multiple: undefined,
   footer: undefined,
+    popover: true
 })
 const emit = defineEmits<{
   'update:value': [value: DatePickerSelectionValue]
@@ -43,9 +44,6 @@ function openChange(open: boolean) {
 </script>
 <template>
   <DatePickerRoot v-bind="rootOptions()" @change="change" @open-change="openChange">
-    <template v-if="$slots.container" #container="binding"
-      ><slot name="container" v-bind="binding"
-    /></template>
     <template #default="{ state }">
       <DatePickerTrigger
         v-bind="attrs"

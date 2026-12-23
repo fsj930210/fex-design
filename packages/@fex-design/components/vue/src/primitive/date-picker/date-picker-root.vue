@@ -15,7 +15,7 @@ import {
   getDatePickerPopoverOptions,
 } from '@fex-design/core/date-picker/options'
 import { popoverKey } from '../popover/context'
-import { inject, provide, useAttrs, useSlots } from 'vue'
+import { inject, provide, useAttrs } from 'vue'
 import PopoverRoot from '../popover/popover-root.vue'
 import { datePickerContextKey, type DatePickerSelectionValue } from './context'
 import { useDatePicker } from './use-date-picker'
@@ -25,6 +25,7 @@ const props = withDefaults(
   defineProps<
     Omit<PickerAppearance, 'startInputProps' | 'endInputProps'> & {
       popoverProps?: PickerAppearance['popoverProps']
+      popover?: boolean | undefined
       value?: DatePickerSelectionValue | undefined
       defaultValue?: DatePickerSelectionValue | undefined
       open?: boolean | undefined
@@ -45,6 +46,7 @@ const props = withDefaults(
     }
   >(),
   {
+    popover: true,
     open: undefined,
     defaultOpen: undefined,
     multiple: undefined,
@@ -61,9 +63,6 @@ const emit = defineEmits<{
   'update:open': [open: boolean]
 }>()
 const attrs = useAttrs()
-const slots = useSlots()
-// A tiny functional component reuses the default slot inside a replacement container.
-const content = () => slots.default?.({ state: picker })
 function popupOptions() {
   return getDatePickerPopoverOptions({ ...attrs, ...props.popoverProps })
 }
@@ -76,7 +75,7 @@ const onOpenChange = (open: boolean) => {
   emit('openChange', open)
 }
 const picker = useDatePicker<CalendarValue>(() => {
-  const { popoverProps, inputProps, calendarProps, classNames, styles, ...options } = props
+  const { popover, popoverProps, inputProps, calendarProps, classNames, styles, ...options } = props
   return { ...definedPickerOptions(options), onChange, onOpenChange }
 })
 provide(pickerAppearanceKey, () => props)
@@ -87,10 +86,13 @@ defineExpose({ controller: picker.controller })
 </script>
 
 <template>
-  <slot v-if="slots.container" name="container" :state="picker" :content="content" />
-  <template v-else>
-    <PopoverRoot v-bind="popupOptions()" :open="picker.open.value" @open-change="picker.setOpen">
-      <slot :state="picker" />
-    </PopoverRoot>
-  </template>
+  <PopoverRoot
+    v-if="popover"
+    v-bind="popupOptions()"
+    :open="picker.open.value"
+    @open-change="picker.setOpen"
+  >
+    <slot :state="picker" />
+  </PopoverRoot>
+  <slot v-else :state="picker" />
 </template>

@@ -1,12 +1,13 @@
 import { NgTemplateOutlet } from '@angular/common'
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { signal } from '@angular/core'
-import { DatePicker, RangePicker } from '@fex-design/angular/ui/date-picker'
 import {
+  DatePicker,
+  RangePicker,
   DatePickerFooter,
   DatePickerPreset,
   type DatePickerSelectionValue,
-} from '@fex-design/angular/primitive/date-picker'
+} from '@fex-design/angular/ui/date-picker'
 import { getCalendarToday, type CalendarRange } from '@fex-design/core/calendar'
 @Component({
   selector: 'date-picker-presets-example',

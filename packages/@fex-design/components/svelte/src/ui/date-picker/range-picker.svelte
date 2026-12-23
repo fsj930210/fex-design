@@ -17,14 +17,13 @@
     style,
     class: className,
     trigger,
-    container,
     panel,
     footer,
     ...options
   }: RangePickerProps = $props();
 </script>
 
-<RangePickerRoot {...options} {container}>
+<RangePickerRoot {...options}>
   {#snippet children(state)}
     <RangePickerTrigger
       {startPlaceholder}

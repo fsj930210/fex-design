@@ -119,9 +119,7 @@ export class DatePickerTrigger implements AfterViewInit, OnDestroy {
   private reference: HTMLElement | null = this.element
   private readonly localPopover = inject(Popover, { optional: true })
   private ownedPopover() {
-    return this.root.containerTemplate() && this.localPopover === this.root.popover
-      ? null
-      : this.localPopover
+    return this.root.popoverEnabled() ? this.localPopover : null
   }
   private registerReference(element: HTMLElement | null) {
     const popover = this.ownedPopover()

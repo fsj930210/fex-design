@@ -28,16 +28,12 @@
   } from "./context";
   import { useDatePicker } from "./date-picker-state.svelte";
 
-  import type { DatePickerContextValue } from "./context";
-
   interface Props extends Omit<
     PickerAppearance,
     "startInputProps" | "endInputProps"
   > {
     popoverProps?: PickerAppearance["popoverProps"];
-    container?: Snippet<
-      [DatePickerContextValue, Snippet<[DatePickerContextValue]> | undefined]
-    >;
+    popover?: boolean | undefined;
     children?: Snippet<[DatePickerContextValue]>;
     value?: DatePickerSelectionValue | undefined;
     defaultValue?: DatePickerSelectionValue | undefined;
@@ -65,7 +61,7 @@
   const picker = useDatePicker<CalendarValue>(() => {
     const {
       children,
-      container,
+      popover,
       popoverProps,
       inputProps,
       calendarProps,
@@ -83,8 +79,8 @@
   setContext(datePickerContextKey, picker);
 </script>
 
-{#if props.container}
-  {@render props.container(picker, props.children)}
+{#if props.popover === false}
+  {@render props.children?.(picker)}
 {:else}
   <Popover
     {...getDatePickerPopoverOptions(props.popoverProps)}

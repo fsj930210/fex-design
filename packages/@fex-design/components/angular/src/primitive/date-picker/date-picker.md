@@ -106,6 +106,7 @@ The empty DatePicker value is `null` for single selection and `[]` for multiple 
 | `disabledDate`  | `(date: CalendarDate, info: DatePickerDisabledDateInfo<TValue>) => boolean` | —                      | No       | Return true to disable. Info contains picker/panel; ranges also provide activePart, from (the opposite endpoint) and rangeValue for dynamic limits.                               |
 | `inputProps`    | `DatePickerInputProps`                                                      | —                      | No       | Appearance, safe native attributes and events for the default Input. Class/style target the input wrapper; attributes and events target the actual input.                         |
 | `popoverProps`  | `DatePickerPopoverProps`                                                    | —                      | No       | Positioning, mount container, dismissal, mounting and root styles only; default placement is bottom and sideOffset is 6.                                                          |
+| `popover`       | `boolean`                                                                   | `true`                  | No       | Whether the component creates its own Popover; pass false to render content in place inside an external container or host.                                                        |
 | `calendarProps` | `DatePickerCalendarProps`                                                   | —                      | No       | Locale controls weekdays, months, header text, navigation labels and Today text; also supports cellRender and semantic styles.                                                    |
 | `classNames`    | `DatePickerClassNames`                                                      | —                      | No       | Classes for separator, panelGroup, tags, tag, tagRemove, tagOverflow, footer, today, cancel and confirm. Only existing parts are styled; button keys apply to the default footer. |
 | `styles`        | `DatePickerStyles<DatePickerStyle>`                                         | —                      | No       | The same semantic keys as classNames, using the framework-specific DatePickerStyle.                                                                                               |
@@ -133,6 +134,7 @@ The empty DatePicker value is `null` for single selection and `[]` for multiple 
 | `startInputProps` | `DatePickerEndpointProps`                                                   | —                      | No       | Safe native attributes for the start input; override shared settings. Set its id/name here.                                                                                       |
 | `endInputProps`   | `DatePickerEndpointProps`                                                   | —                      | No       | Safe native attributes for the end input; override shared settings. Set its id/name here.                                                                                         |
 | `popoverProps`    | `DatePickerPopoverProps`                                                    | —                      | No       | Positioning, mount container, dismissal, mounting and root styles only; default placement is bottom and sideOffset is 6.                                                          |
+| `popover`         | `boolean`                                                                   | `true`                  | No       | Whether the component creates its own Popover; pass false to render content in place inside an external container or host.                                                        |
 | `calendarProps`   | `DatePickerCalendarProps`                                                   | —                      | No       | Locale controls weekdays, months, header text, navigation labels and Today text; also supports cellRender and semantic styles.                                                    |
 | `classNames`      | `DatePickerClassNames`                                                      | —                      | No       | Classes for separator, panelGroup, tags, tag, tagRemove, tagOverflow, footer, today, cancel and confirm. Only existing parts are styled; button keys apply to the default footer. |
 | `styles`          | `DatePickerStyles<DatePickerStyle>`                                         | —                      | No       | The same semantic keys as classNames, using the framework-specific DatePickerStyle.                                                                                               |
@@ -213,13 +215,13 @@ Use native `dir="ltr"` / `dir="rtl"`; there is no direction prop. Default layout
 
 | Entry      | Parameters / content                                                |
 | ---------- | ------------------------------------------------------------------- |
-| Root       | `content projection; #container: state, content`                    |
+| Root       | `content projection`                                                |
 | Trigger    | `default TemplateRef: state, trigger, ref; #prefix / #suffix`       |
 | Panel      | `default TemplateRef: state, calendar`                              |
 | PanelGroup | `default TemplateRef: state, dates`                                 |
 | Footer     | `content: TemplateRef / string / number / null; content projection` |
 
-The Primitive Root container entry receives the composed content; Trigger content replaces the input and Panel content replaces the calendar body. A replacement container must render the supplied content and connect the current open state and closing actions. Reuse the provided default panel as needed. A present renderer returning empty content still replaces the default. RangePicker has a suffix convenience entry; configure its prefix through inputProps.prefix.
+Trigger content replaces the input and Panel content replaces the calendar body. Pass `popover={false}` on Root to render content in place without creating a Popover, so it can be embedded in an external Popover or host.RangePicker has a suffix convenience entry; configure its prefix through inputProps.prefix.
 
 Footer actions: `canConfirm: boolean`, `today()`, `close()`, `clear()`, `confirm()`, `cancel()`. Angular templates read these fields and methods from state.
 
@@ -259,7 +261,7 @@ Primitive also exports `DatePickerPicker`, `DatePickerValue<TPicker>`, `DatePick
 
 Presentation parts inherit native div/button attributes, class/style and events. References and content use framework-native forms. Cell.cell and CellTrigger.cell are required. Full Grid/Row/Cell/CellTrigger/WeekHeader props and slots follow [Calendar](../calendar/calendar.md).
 
-Primitive Trigger additionally accepts triggerProps: NativeAttributes for custom trigger elements; UI does not expose it. Panel default TemplateRef parameters are state/calendar; Root #container parameters are state/content. Footer uses its content input or content projection. DatePickerWeekHeader/Grid/Row/Cell/CellTrigger are Calendar aliases retaining calendarWeekHeader/calendarGrid/calendarRow/calendarCell/calendarCellTrigger selectors.
+Primitive Trigger additionally accepts triggerProps: NativeAttributes for custom trigger elements; UI does not expose it. Panel default TemplateRef parameters are state/calendar; Footer uses its content input or content projection. DatePickerWeekHeader/Grid/Row/Cell/CellTrigger are Calendar aliases retaining calendarWeekHeader/calendarGrid/calendarRow/calendarCell/calendarCellTrigger selectors.
 
 ## Standalone logic API
 

@@ -1,10 +1,11 @@
 import { createSignal } from 'solid-js'
-import { DatePicker, RangePicker } from '@fex-design/solid/ui/date-picker'
 import {
+  DatePicker,
+  RangePicker,
   DatePickerFooter,
   DatePickerPreset,
   type DatePickerSelectionValue,
-} from '@fex-design/solid/primitive/date-picker'
+} from '@fex-design/solid/ui/date-picker'
 import { getCalendarToday, type CalendarRange } from '@fex-design/core/calendar'
 
 export function DatePickerPresetsExample() {

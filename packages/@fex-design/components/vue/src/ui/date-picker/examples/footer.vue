@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { DatePicker, RangePicker } from '@fex-design/vue/ui/date-picker'
-import { DatePickerConfirm } from '@fex-design/vue/primitive/date-picker'
+import { DatePicker, RangePicker, DatePickerConfirm } from '@fex-design/vue/ui/date-picker'
 defineOptions({ name: 'DatePickerFooterExample' })
 </script>
 <template>

@@ -19,9 +19,7 @@ export interface RangePickerRootProps<TValue extends CalendarValue = CalendarVal
     UseRangePickerOptions<TValue>,
     PickerAppearance {
   popoverProps?: PickerAppearance['popoverProps'] | undefined
-  containerRender?:
-    | ((children: JSX.Element, state: ReturnType<typeof useRangePicker<TValue>>) => JSX.Element)
-    | undefined
+  popover?: boolean | undefined
 }
 
 export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>(
@@ -30,7 +28,7 @@ export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>(
   const parentPopover = useContext(PopoverContext)
   const [local, rest] = splitProps(props, [
     'children',
-    'containerRender',
+    'popover',
     'popoverProps',
     'inputProps',
     'startInputProps',
@@ -60,7 +58,7 @@ export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>(
   ])
   const [, options] = splitProps(local, [
     'children',
-    'containerRender',
+    'popover',
     'popoverProps',
     'inputProps',
     'startInputProps',
@@ -75,8 +73,8 @@ export function RangePickerRoot<TValue extends CalendarValue = CalendarValue>(
       <PickerContainerContext.Provider value={{ parentPopover }}>
         <PickerOwnerContext.Provider value={rangePicker}>
           <RangePickerContext.Provider value={rangePicker as never}>
-            {local.containerRender ? (
-              local.containerRender(local.children, rangePicker)
+            {local.popover === false ? (
+              local.children
             ) : (
               <Popover
                 {...getDatePickerPopoverOptions({ ...rest, ...local.popoverProps })}

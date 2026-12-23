@@ -27,6 +27,6 @@ export type RangePickerProps<TValue extends CalendarValue = CalendarValue> =
       'data-warning'?: string | undefined
       triggerRender?: RangePickerTriggerProps['children'] | undefined
       panelRender?: ((panel: ReactNode, state: RangePickerContextValue) => ReactNode) | undefined
-      containerRender?: RangePickerRootProps<TValue>['containerRender'] | undefined
+      popover?: RangePickerRootProps<TValue>['popover'] | undefined
       footer?: DatePickerFooterProps['children'] | undefined
     }

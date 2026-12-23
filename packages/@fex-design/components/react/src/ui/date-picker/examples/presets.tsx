@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { DatePicker, RangePicker } from '@fex-design/react/ui/date-picker'
 import {
+  DatePicker,
+  RangePicker,
   DatePickerFooter,
   DatePickerPreset,
   type DatePickerSelectionValue,
-} from '@fex-design/react/primitive/date-picker'
+} from '@fex-design/react/ui/date-picker'
 import { getCalendarToday, type CalendarRange } from '@fex-design/core/calendar'
 
 export function DatePickerPresetsExample() {

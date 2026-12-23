@@ -18,11 +18,10 @@ export function RangePicker<TValue extends CalendarValue = CalendarValue>(
     'ref',
     'triggerRender',
     'panelRender',
-    'containerRender',
     'footer',
   ])
   return (
-    <RangePickerRoot {...options} containerRender={local.containerRender}>
+    <RangePickerRoot {...options}>
       <RangePickerTrigger
         startPlaceholder={local.startPlaceholder}
         endPlaceholder={local.endPlaceholder}

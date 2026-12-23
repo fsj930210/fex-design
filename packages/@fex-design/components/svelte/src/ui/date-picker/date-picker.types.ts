@@ -8,14 +8,13 @@ import type {
 
 export type DatePickerProps = Omit<
   ComponentProps<typeof DatePickerRoot>,
-  'children' | 'container' | 'startInputProps' | 'endInputProps'
+  'children' | 'startInputProps' | 'endInputProps'
 > &
   Pick<
     ComponentProps<typeof DatePickerTrigger>,
     'placeholder' | 'prefix' | 'suffix' | 'size' | 'variant' | 'class' | 'style'
   > & {
     trigger?: ComponentProps<typeof DatePickerTrigger>['children'] | undefined
-    container?: ComponentProps<typeof DatePickerRoot>['container'] | undefined
     panel?: Snippet<[Snippet, DatePickerContextValue]> | undefined
     footer?: DatePickerFooterContent | undefined
   }

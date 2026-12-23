@@ -30,9 +30,7 @@ export class DatePickerContent {
   private readonly scope = inject(PickerContainerToken, { optional: true })
   private readonly localPopover = inject(Popover, { optional: true })
   protected readonly customContainer = computed(
-    () =>
-      !this.localPopover ||
-      Boolean(this.scope?.containerTemplate() && this.localPopover === this.scope.popover),
+    () => !this.localPopover || !this.scope?.popoverEnabled(),
   )
   protected readonly contentClassName = createHostClassName(
     datePickerContentClassName,

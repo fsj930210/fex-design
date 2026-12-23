@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { NgTemplateOutlet } from '@angular/common'
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import {
   DatePickerRoot,
   DatePickerTrigger,
@@ -11,7 +10,6 @@ import {
   selector: 'date-picker-container-example',
   standalone: true,
   imports: [
-    NgTemplateOutlet,
     DatePickerRoot,
     DatePickerTrigger,
     DatePickerContent,
@@ -21,4 +19,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './container.html',
 })
-export class DatePickerContainerExample {}
+export class DatePickerContainerExample {
+  readonly open = signal(true)
+}

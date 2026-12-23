@@ -19,6 +19,6 @@ export type DatePickerProps<TValue extends CalendarValue = CalendarValue> =
       'data-warning'?: string | undefined
       triggerRender?: DatePickerTriggerProps['children'] | undefined
       panelRender?: ((panel: ReactNode, state: DatePickerContextValue) => ReactNode) | undefined
-      containerRender?: DatePickerRootProps<TValue>['containerRender'] | undefined
+      popover?: DatePickerRootProps<TValue>['popover'] | undefined
       footer?: DatePickerFooterProps['children'] | undefined
     }

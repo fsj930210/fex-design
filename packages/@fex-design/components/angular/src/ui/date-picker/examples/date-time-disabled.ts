@@ -1,10 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
-import {
-  DatePicker,
-  RangePicker,
-  createDatePickerDateTime,
-} from '@fex-design/angular/ui/date-picker'
-import type { DatePickerDisabledTime } from '@fex-design/angular/primitive/date-picker'
+import { DatePicker, RangePicker, createDatePickerDateTime } from '@fex-design/angular/ui/date-picker'
+import type { DatePickerDisabledTime } from '@fex-design/angular/ui/date-picker'
 @Component({
   selector: 'date-picker-date-time-disabled-example',
   standalone: true,

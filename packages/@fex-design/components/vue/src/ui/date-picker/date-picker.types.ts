@@ -4,6 +4,7 @@ import type { PickerAppearance } from '../../primitive/date-picker/appearance.ty
 import type { DatePickerFooterContent } from '@fex-design/vue/primitive/date-picker'
 export interface DatePickerProps
   extends DatePickerOptions, Omit<PickerAppearance, 'startInputProps' | 'endInputProps'> {
+  popover?: boolean | undefined
   size?: InputSize | undefined
   variant?: InputVariant | undefined
   placeholder?: string | undefined

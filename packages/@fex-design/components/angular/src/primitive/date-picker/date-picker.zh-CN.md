@@ -94,6 +94,7 @@ DatePicker 单选空值为 `null`，多选空值为 `[]`；RangePicker 值为 `{
 | `disabledDate`  | `(date: CalendarDate, info: DatePickerDisabledDateInfo<TValue>) => boolean` | —          | 否   | 返回 true 禁用。info 包含 picker、panel；范围还包含 activePart、from（另一端）和 rangeValue，可据此动态限制跨度。                       |
 | `inputProps`    | `DatePickerInputProps`                                                      | —          | 否   | 默认 Input 的外观、安全原生属性和事件；class/style 作用于输入区域，属性和事件作用于实际 input。                                         |
 | `popoverProps`  | `DatePickerPopoverProps`                                                    | —          | 否   | 仅开放定位、挂载容器、关闭策略、挂载策略及 root 样式；默认 placement=bottom、sideOffset=6。                                             |
+| `popover`       | `boolean`                                                                   | `true`      | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。                                                   |
 | `calendarProps` | `DatePickerCalendarProps`                                                   | —          | 否   | locale 控制星期、月份、年月标题、导航名称和今天文字；支持 cellRender 与结构化样式。                                                     |
 | `classNames`    | `DatePickerClassNames`                                                      | —          | 否   | separator、panelGroup、tags、tag、tagRemove、tagOverflow、footer、today、cancel、confirm 的类名。只作用于已有部件，按钮键用于默认底部。 |
 | `styles`        | `DatePickerStyles<DatePickerStyle>`                                         | —          | 否   | 与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。                                                                          |
@@ -121,6 +122,7 @@ DatePicker 单选空值为 `null`，多选空值为 `[]`；RangePicker 值为 `{
 | `startInputProps` | `DatePickerEndpointProps`                                                   | —      | 否   | 开始输入的安全原生属性；优先于共享配置，id/name 应在此设置。                                                                            |
 | `endInputProps`   | `DatePickerEndpointProps`                                                   | —      | 否   | 结束输入的安全原生属性；优先于共享配置，id/name 应在此设置。                                                                            |
 | `popoverProps`    | `DatePickerPopoverProps`                                                    | —      | 否   | 仅开放定位、挂载容器、关闭策略、挂载策略及 root 样式；默认 placement=bottom、sideOffset=6。                                             |
+| `popover`         | `boolean`                                                                   | `true`  | 否   | 是否由组件自建 Popover；传 false 时不建 Popover，内容就地渲染，可接入外部容器或宿主。                                                   |
 | `calendarProps`   | `DatePickerCalendarProps`                                                   | —      | 否   | locale 控制星期、月份、年月标题、导航名称和今天文字；支持 cellRender 与结构化样式。                                                     |
 | `classNames`      | `DatePickerClassNames`                                                      | —      | 否   | separator、panelGroup、tags、tag、tagRemove、tagOverflow、footer、today、cancel、confirm 的类名。只作用于已有部件，按钮键用于默认底部。 |
 | `styles`          | `DatePickerStyles<DatePickerStyle>`                                         | —      | 否   | 与 classNames 相同的结构键，值使用当前框架的 DatePickerStyle。                                                                          |
@@ -201,13 +203,13 @@ readonly opened = signal(false)
 
 | 入口       | 参数 / 内容                                                         |
 | ---------- | ------------------------------------------------------------------- |
-| Root       | `content projection; #container: state, content`                    |
+| Root       | `content projection`                                                |
 | Trigger    | `default TemplateRef: state, trigger, ref; #prefix / #suffix`       |
 | Panel      | `default TemplateRef: state, calendar`                              |
 | PanelGroup | `default TemplateRef: state, dates`                                 |
 | Footer     | `content: TemplateRef / string / number / null; content projection` |
 
-Primitive Root 的容器入口接收默认组合内容；Trigger 的内容入口替换输入，Panel 的内容入口替换日历内部结构。替换容器时渲染提供的内容，并连接当前开关状态和关闭动作。默认面板入口可以复用，渲染入口存在但返回空内容仍视为替换。RangePicker 只提供后缀便利入口；前缀可通过 inputProps.prefix 配置。
+Trigger 的内容入口替换输入，Panel 的内容入口替换日历内部结构。Root 传 `popover={false}` 时不自建 Popover，内容就地渲染，可接入外部 Popover 或容器。RangePicker 只提供后缀便利入口；前缀可通过 inputProps.prefix 配置。
 
 底部动作参数：`canConfirm: boolean`, `today()`, `close()`, `clear()`, `confirm()`, `cancel()`. Angular 模板从 state 中读取这些字段与方法。
 
@@ -247,7 +249,7 @@ Primitive 另导出 `DatePickerPicker`、`DatePickerValue<TPicker>`、`DatePicke
 
 展示部件默认继承原生 div/button 属性、class/style 和原生事件；引用与内容使用本框架原生方式。Cell.cell、CellTrigger.cell 是必填参数。Grid/Row/Cell/CellTrigger/WeekHeader 的完整参数与插槽沿用 [Calendar](../calendar/calendar.zh-CN.md)。
 
-Trigger 的专属 triggerProps 接受自定义触发元素的 NativeAttributes；UI 不提供此参数。Panel 的默认 TemplateRef 参数为 state/calendar，Root 的 #container 参数为 state/content；Footer 使用 content 输入或内容投影。DatePickerWeekHeader/Grid/Row/Cell/CellTrigger 是 Calendar 部件别名，仍使用 calendarWeekHeader/calendarGrid/calendarRow/calendarCell/calendarCellTrigger selector。
+Trigger 的专属 triggerProps 接受自定义触发元素的 NativeAttributes；UI 不提供此参数。Panel 的默认 TemplateRef 参数为 state/calendar，Footer 使用 content 输入或内容投影。DatePickerWeekHeader/Grid/Row/Cell/CellTrigger 是 Calendar 部件别名，仍使用 calendarWeekHeader/calendarGrid/calendarRow/calendarCell/calendarCellTrigger selector。
 
 ## 独立逻辑接口
 

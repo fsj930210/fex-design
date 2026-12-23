@@ -16,3 +16,6 @@ export type {
   DatePickerDisabledTime,
 } from '@fex-design/core/date-picker/types'
 export { createCalendarDateTime as createDatePickerDateTime } from '@fex-design/core/calendar/temporal'
+export { DatePickerConfirm } from '@fex-design/angular/primitive/date-picker'
+export { DatePickerFooter, DatePickerPreset } from '@fex-design/angular/primitive/date-picker'
+export type { DatePickerSelectionValue } from '@fex-design/angular/primitive/date-picker'

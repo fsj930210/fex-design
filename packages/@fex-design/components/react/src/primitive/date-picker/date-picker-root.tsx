@@ -20,15 +20,13 @@ export interface DatePickerRootProps<TValue extends CalendarValue = CalendarValu
     UseDatePickerOptions<TValue>,
     Omit<PickerAppearance, 'startInputProps' | 'endInputProps'> {
   popoverProps?: PickerAppearance['popoverProps'] | undefined
+  popover?: boolean | undefined
   children?: ReactNode | undefined
-  containerRender?:
-    | ((children: ReactNode, state: ReturnType<typeof useDatePicker<TValue>>) => ReactNode)
-    | undefined
 }
 
 export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>({
   children,
-  containerRender,
+  popover = true,
   placement,
   sideOffset,
   popoverProps,
@@ -82,9 +80,7 @@ export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>({
     }),
   )
 
-  const content = containerRender ? (
-    containerRender(children, datePicker)
-  ) : (
+  const content = popover ? (
     <PopoverRoot
       {...getDatePickerPopoverOptions({
         ...props,
@@ -96,6 +92,8 @@ export function DatePickerRoot<TValue extends CalendarValue = CalendarValue>({
     >
       {children}
     </PopoverRoot>
+  ) : (
+    children
   )
   return (
     <PickerAppearanceContext

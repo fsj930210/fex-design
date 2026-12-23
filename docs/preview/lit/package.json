@@ -1,0 +1,18 @@
+{
+  "name": "@fex-design/docs-preview-lit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4115 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fex-design/components-styles": "workspace:*",
+    "@fex-design/docs-shared": "workspace:*",
+    "@fex-design/lit": "workspace:*",
+    "@fex-design/styles": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "lit": "^3.3.0",
+    "vite": "catalog:"
+  }
+}

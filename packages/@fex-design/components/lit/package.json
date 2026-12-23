@@ -1,0 +1,30 @@
+{
+  "name": "@fex-design/lit",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["src/**/*.ts"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./light": "./src/light.ts",
+    "./shadow": "./src/shadow.ts",
+    "./primitive/button": "./src/primitive/button/index.ts",
+    "./ui/button": "./src/ui/button/index.ts",
+    "./icons/loading": "./src/icons/loading.ts",
+    "./icons/plus": "./src/icons/plus.ts",
+    "./shared/light-dom": "./src/shared/light-dom.ts"
+  },
+  "scripts": {
+    "generate:styles": "node scripts/generate-styles.mjs"
+  },
+  "dependencies": {
+    "@fex-design/components-styles": "workspace:*",
+    "@fex-design/core": "workspace:*",
+    "@fex-design/utils": "workspace:*",
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "4.3.3",
+    "@tailwindcss/oxide": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

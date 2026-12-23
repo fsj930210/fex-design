@@ -12,7 +12,7 @@ import {
   checkboxIndicatorClassName,
   checkboxMinusIconClassName,
 } from '@fex-design/components-styles/checkbox'
-import { listboxItemClassName, listboxRootClassName } from '@fex-design/components-styles/listbox'
+import { listboxItemClassName } from '@fex-design/components-styles/listbox'
 import {
   transferPanelBodyClassName,
   transferPanelFooterClassName,
@@ -90,23 +90,24 @@ export function TransferPanel<TItem extends TransferDataItem>(props: TransferPan
 
   const defaultBody = () => (
     <ListboxRoot
-      data-variant="transfer"
+      selectable
+      variant="transfer"
       multiple
       disabled={props.disabled}
-      items={props.api.items}
       value={props.api.checkedKeys}
-      getItemValue={(item) => readTransferKey(item, props.fields)}
-      getItemDisabled={(item) => props.disabled || readTransferDisabled(item, props.fields)}
       onChange={(keys) =>
         props.api.setCheckedKeys(Array.isArray(keys) ? keys : keys == null ? [] : [keys])
       }
-      class={listboxRootClassName({ variant: 'transfer' })}
     >
       <For each={props.api.items}>
         {(item) => {
           const key = () => readTransferKey(item, props.fields)
           return (
-            <ListboxItem value={key()} class={listboxItemClassName({ size: 'sm' })}>
+            <ListboxItem
+              value={key()}
+              disabled={props.disabled || readTransferDisabled(item, props.fields)}
+              class={listboxItemClassName({ size: 'sm' })}
+            >
               <span
                 aria-hidden="true"
                 data-checked={props.api.isChecked(key()) || undefined}

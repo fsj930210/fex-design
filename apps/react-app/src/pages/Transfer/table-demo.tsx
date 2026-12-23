@@ -1,7 +1,7 @@
 import {
   rowSelectionFeature,
   type RowSelectionState,
-} from '@fex-design/core/data-table/features/row-selection'
+} from '@fex-design/core/table/features/row-selection'
 import {
   createDataTableSelectionColumn,
   DataTable,

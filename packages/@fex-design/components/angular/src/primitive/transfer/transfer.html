@@ -45,19 +45,22 @@
           [ngTemplateOutletContext]="{ $implicit: panelApi }"
         />
         } @else {
-        <fex-listbox
-          data-variant="transfer"
+        <div
+          listboxRoot
+          [selectable]="true"
+          variant="transfer"
           multiple
           [value]="listValue($any(side))"
-          [disabledValues]="enabledKeys($any(side)).length === 0 && disabled() ? panelKeys($any(side)) : []"
-          [class]="listClass"
           (change)="setChecked($any(side), $event)"
-          >@for (item of panelItems($any(side)); track itemKey(item)) {
-          <fex-listbox-item
+        >
+          @for (item of panelItems($any(side)); track itemKey(item)) {
+          <div
+            listboxItem
             [value]="itemKey(item)"
             [disabled]="itemDisabled(item)"
             [class]="itemClass"
-            ><span
+          >
+            <span
               aria-hidden="true"
               [attr.data-checked]="panelApi.isChecked(itemKey(item)) || null"
               class="flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-border text-primary-foreground data-[checked=true]:border-primary data-[checked=true]:bg-primary"
@@ -70,10 +73,10 @@
             />
             } @else {
             <span class="min-w-0 flex-1 truncate text-sm">{{ itemLabel(item) }}</span>
-            }</fex-listbox-item
-          >
-          }</fex-listbox
-        >
+            }
+          </div>
+          }
+        </div>
         }
       </div>
       @if (template($any(side), 'footer'); as customFooter) {

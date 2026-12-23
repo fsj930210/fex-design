@@ -15,14 +15,11 @@
   import { buttonClassName } from "@fex-design/components-styles/button";
   import {
     checkboxCheckIconClassName,
-    checkboxClassName,
+    checkboxControlClassName,
     checkboxIndicatorClassName,
     checkboxMinusIconClassName,
   } from "@fex-design/components-styles/checkbox";
-  import {
-    listboxItemClassName,
-    listboxRootClassName,
-  } from "@fex-design/components-styles/listbox";
+  import { listboxItemClassName } from "@fex-design/components-styles/listbox";
   import {
     transferActionsClassName,
     transferLayoutClassName,
@@ -210,7 +207,7 @@
           {#if header}{@render header(panel)}{:else}<Checkbox
               checked={checkedState(typedSide)}
               disabled={disabled || enabledKeys(typedSide).length === 0}
-              class={checkboxClassName()}
+              class={checkboxControlClassName}
               aria-label={`Select all ${title[typedSide] ?? (typedSide === "source" ? "Source" : "Target")}`}
               onCheckedChange={(next) => toggleAll(typedSide, next === true)}
               >{#snippet children(current)}<CheckboxIndicator
@@ -231,19 +228,16 @@
         </header>
         <div data-slot="transfer-panel-body" class={transferPanelBodyClassName}>
           {#if body}{@render body(panel)}{:else}<Listbox
-              data-variant="transfer"
+              selectable
+              variant="transfer"
               multiple
               {disabled}
-              items={panel.items}
               value={panel.checkedKeys}
-              getItemValue={(entry) => readTransferKey(entry, fields)}
-              getItemDisabled={(entry) =>
-                disabled || readTransferDisabled(entry, fields)}
               onChange={(value) => change(typedSide, value)}
-              class={listboxRootClassName({ variant: "transfer" })}
               >{#snippet children()}{#each panel.items as entry (readTransferKey(entry, fields))}{@const key =
                     readTransferKey(entry, fields)}<ListboxItem
                     value={key}
+                    disabled={disabled || readTransferDisabled(entry, fields)}
                     class={listboxItemClassName({ size: "sm" })}
                     >{#snippet children()}<span
                         aria-hidden="true"

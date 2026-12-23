@@ -9,7 +9,7 @@ import {
   checkboxIndicatorClassName,
   checkboxMinusIconClassName,
 } from '@fex-design/components-styles/checkbox'
-import { listboxItemClassName, listboxRootClassName } from '@fex-design/components-styles/listbox'
+import { listboxItemClassName } from '@fex-design/components-styles/listbox'
 import {
   transferActionsClassName,
   transferLayoutClassName,
@@ -129,23 +129,25 @@ function DefaultBody<TItem extends Record<string, unknown>>({
   const { disabled } = useTransfer<TItem>()
   return (
     <ListboxRoot
-      data-variant="transfer"
+      selectable
+      variant="transfer"
       multiple
       disabled={disabled}
-      items={api.items}
       value={api.checkedKeys}
-      getItemValue={(item) => readTransferKey(item as TItem, fields)}
-      getItemDisabled={(item) => disabled || readTransferDisabled(item as TItem, fields)}
       onChange={(keys) =>
         api.setCheckedKeys(Array.isArray(keys) ? keys : keys === undefined ? [] : [keys])
       }
-      className={listboxRootClassName({ variant: 'transfer' })}
     >
       {api.items.map((item) => {
         const key = readTransferKey(item, fields)
         const selected = api.isChecked(key)
         return (
-          <ListboxItem key={key} value={key} className={listboxItemClassName({ size: 'sm' })}>
+          <ListboxItem
+            key={key}
+            value={key}
+            disabled={disabled || readTransferDisabled(item, fields)}
+            className={listboxItemClassName({ size: 'sm' })}
+          >
             <span
               aria-hidden="true"
               data-checked={selected ? 'true' : undefined}

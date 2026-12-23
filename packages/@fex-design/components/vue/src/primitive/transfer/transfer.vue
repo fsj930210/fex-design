@@ -19,7 +19,7 @@ import {
   checkboxIndicatorClassName,
   checkboxMinusIconClassName,
 } from '@fex-design/components-styles/checkbox'
-import { listboxItemClassName, listboxRootClassName } from '@fex-design/components-styles/listbox'
+import { listboxItemClassName } from '@fex-design/components-styles/listbox'
 import {
   transferActionsClassName,
   transferLayoutClassName,
@@ -205,7 +205,8 @@ function hasRegion(side: TransferSide, region: 'header' | 'footer') {
         <div data-slot="transfer-panel-body" :class="transferPanelBodyClassName">
           <slot :name="`${side}Body`" :api="api(side)">
             <ListboxRoot
-              data-variant="transfer"
+              selectable
+              variant="transfer"
               multiple
               :disabled="props.disabled"
               :items="api(side).items"
@@ -214,7 +215,6 @@ function hasRegion(side: TransferSide, region: 'header' | 'footer') {
               :get-item-disabled="
                 (item) => props.disabled || readTransferDisabled(item as TItem, fields)
               "
-              :class="listboxRootClassName({ variant: 'transfer' })"
               @change="listChange(side, $event)"
             >
               <ListboxItem

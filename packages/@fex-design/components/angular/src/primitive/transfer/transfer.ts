@@ -14,11 +14,11 @@ import {
 import { buttonClassName } from '@fex-design/components-styles/button'
 import {
   checkboxCheckIconClassName,
-  checkboxClassName,
+  checkboxControlClassName,
   checkboxIndicatorClassName,
   checkboxMinusIconClassName,
 } from '@fex-design/components-styles/checkbox'
-import { listboxItemClassName, listboxRootClassName } from '@fex-design/components-styles/listbox'
+import { listboxItemClassName } from '@fex-design/components-styles/listbox'
 import {
   transferActionsClassName,
   transferLayoutClassName,
@@ -157,9 +157,8 @@ export class Transfer<TItem extends TransferDataItem = TransferDataItem> {
   protected readonly bodyClass = transferPanelBodyClassName
   protected readonly footerClass = transferPanelFooterClassName
   protected readonly actionsClass = transferActionsClassName
-  protected readonly listClass = listboxRootClassName({ variant: 'transfer' })
   protected readonly itemClass = listboxItemClassName({ size: 'sm' })
-  protected readonly checkboxClass = checkboxClassName()
+  protected readonly checkboxClass = checkboxControlClassName
   protected readonly indicatorClass = checkboxIndicatorClassName
   protected readonly checkIconClass = checkboxCheckIconClassName
   protected readonly minusIconClass = checkboxMinusIconClassName

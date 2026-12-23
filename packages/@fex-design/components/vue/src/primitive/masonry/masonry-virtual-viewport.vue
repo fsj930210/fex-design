@@ -4,7 +4,7 @@ import { resolveMasonryColumns, resolveMasonryGap } from '@fex-design/core/mason
 import { masonryVirtualViewportClassName } from '@fex-design/components-styles/masonry'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { cn } from '@fex-design/utils'
-import { computed, shallowRef, useAttrs } from 'vue'
+import { computed, shallowRef, useAttrs, type ComponentPublicInstance } from 'vue'
 import { useCoreStore } from '@fex-design/vue/composables/use-core-store'
 import { useMasonryContext } from './context'
 defineOptions({ inheritAttrs: false })
@@ -42,6 +42,9 @@ const virtualizer = useVirtualizer(
     laneAssignmentMode: 'measured' as const,
   })),
 )
+function measureElement(element: Element | ComponentPublicInstance | null) {
+  virtualizer.value.measureElement(element instanceof Element ? element : null)
+}
 </script>
 <template>
   <div
@@ -55,7 +58,7 @@ const virtualizer = useVirtualizer(
       <div
         v-for="virtualItem in virtualizer.getVirtualItems()"
         :key="String(virtualItem.key)"
-        :ref="virtualizer.measureElement"
+        :ref="measureElement"
         :data-index="virtualItem.index"
         :data-column="virtualItem.lane"
         class="absolute start-0 top-0 min-w-0"

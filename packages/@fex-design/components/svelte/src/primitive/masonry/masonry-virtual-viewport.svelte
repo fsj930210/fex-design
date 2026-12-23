@@ -7,7 +7,7 @@
   import { masonryVirtualViewportClassName } from "@fex-design/components-styles/masonry";
   import { createVirtualizer } from "@tanstack/svelte-virtual";
   import { cn } from "@fex-design/utils";
-  import { getContext, onMount, type Snippet } from "svelte";
+  import { getContext, untrack, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { get } from "svelte/store";
   import { readableCoreStore } from "@fex-design/svelte/stores/core-store";
@@ -60,19 +60,22 @@
     get(virtualizer).measureElement(node);
     return { destroy: () => get(virtualizer).measureElement(null) };
   }
-  onMount(() => {
-    const update = () =>
+  // The adapter reads options once; item and layout changes must go through setOptions.
+  $effect(() => {
+    const list = items;
+    const layoutGap = gap;
+    const laneCount = columns;
+    untrack(() =>
       get(virtualizer).setOptions({
-        count: items.length,
-        getItemKey: (index) => getItemKey(items[index] as T, index),
-        estimateSize: (index) => estimateSize(items[index] as T, index),
+        count: list.length,
+        getItemKey: (index) => getItemKey(list[index] as T, index),
+        estimateSize: (index) => estimateSize(list[index] as T, index),
         overscan,
-        gap: gap.row,
-        lanes: columns,
+        gap: layoutGap.row,
+        lanes: laneCount,
         laneAssignmentMode: "measured",
-      });
-    update();
-    return context.controller.subscribe(update);
+      }),
+    );
   });
 </script>
 

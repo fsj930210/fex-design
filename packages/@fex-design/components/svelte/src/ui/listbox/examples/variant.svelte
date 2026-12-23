@@ -1,0 +1,20 @@
+<script lang="ts">
+  import { Listbox } from "@fex-design/svelte/ui/listbox";
+
+  const options = [
+    { value: "react", label: "React" },
+    { value: "vue", label: "Vue" },
+    { value: "solid", label: "Solid" },
+  ];
+</script>
+
+<div class="grid w-full max-w-2xl gap-6 md:grid-cols-2">
+  <section class="grid min-w-0 gap-2">
+    <h3>中性默认</h3>
+    <Listbox {options} />
+  </section>
+  <section class="grid min-w-0 gap-2">
+    <h3>card 卡片外观</h3>
+    <Listbox {options} variant="card" />
+  </section>
+</div>

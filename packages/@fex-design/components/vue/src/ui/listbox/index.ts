@@ -1,5 +1,12 @@
-export { default as Listbox, default as ListboxRoot } from './listbox-root.vue'
-export { default as ListboxGroup } from './listbox-group.vue'
-export { default as ListboxGroupLabel } from './listbox-group-label.vue'
-export { default as ListboxItem } from './listbox-item.vue'
-export { default as ListboxItemIndicator } from './listbox-item-indicator.vue'
+export { default as Listbox } from './listbox.vue'
+export type {
+  ListboxChangeMeta,
+  ListboxClassNames,
+  ListboxFieldNames,
+  ListboxOption,
+  ListboxOptionState,
+  ListboxOrientation,
+  ListboxVirtualOptions,
+  ListboxStyles,
+  SelectionValue,
+} from './types'

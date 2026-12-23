@@ -1,0 +1,477 @@
+{
+  "name": "Listbox",
+  "slug": "listbox",
+  "layer": "ui",
+  "status": "stable",
+  "description": "从一组条目中选择一个或多个值的可键盘选项列表，UI 是单个数据驱动快捷组件，只把 options 映射到 Listbox Primitive 部件。",
+  "importPath": {
+    "react": "@fex-design/react/ui/listbox",
+    "vue": "@fex-design/vue/ui/listbox",
+    "solid": "@fex-design/solid/ui/listbox",
+    "svelte": "@fex-design/svelte/ui/listbox",
+    "angular": "@fex-design/angular/ui/listbox",
+    "lit": "@fex-design/lit/ui/listbox"
+  },
+  "props": [
+    {
+      "name": "options",
+      "type": "readonly (TItem | ListboxGroupInput<TItem>)[]",
+      "description": "选项数据，必填。支持嵌套 options 分组，或用 group 字段平铺分组。"
+    },
+    {
+      "name": "fieldNames",
+      "type": "ListboxFieldNames<TItem>",
+      "description": "字段映射，默认 value:'value'、label:'label'，禁用取 disabled、分组取 group。"
+    },
+    {
+      "name": "value",
+      "type": "SelectionValue | SelectionValue[]",
+      "description": "受控选中值；单选传标量，多选传数组。"
+    },
+    {
+      "name": "defaultValue",
+      "type": "SelectionValue | SelectionValue[]",
+      "description": "非受控初始选中值；单选传标量，多选传数组。"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "开启多选，点击条目在选中与未选中之间切换。",
+      "editor": "boolean"
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": false,
+      "description": "是否可选中（\"选中\"交互：点击/键盘选中）；与 checkable 相互独立、互不隐含，两者均未开启时为纯展示列表（role 从 listbox 切换为 list）。",
+      "editor": "boolean"
+    },
+    {
+      "name": "checkable",
+      "type": "boolean",
+      "default": false,
+      "description": "勾选模式（\"勾选\"交互）：条目以 checkbox 呈现并隐含多选，内置带半选态的全选行；独立于 selectable，无需同时传 selectable。",
+      "editor": "boolean"
+    },
+    {
+      "name": "showSelectAll",
+      "type": "boolean",
+      "default": true,
+      "description": "checkable 时是否渲染内置全选行。",
+      "editor": "boolean"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "禁用全部条目的用户变更。",
+      "editor": "boolean"
+    },
+    {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal'",
+      "default": "vertical",
+      "description": "条目排列方向，同时写入 aria-orientation。",
+      "editor": "enum",
+      "options": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'card'",
+      "default": "default",
+      "description": "条目外观预设；默认中性行式，card 显式开启卡片外观。",
+      "editor": "enum",
+      "options": [
+        "default",
+        "card"
+      ]
+    },
+    {
+      "name": "virtual",
+      "type": "ListboxVirtualOptions",
+      "description": "虚拟滚动配置：itemHeight 为每行固定高度（必填），overscan 为视窗外预渲染行数（默认 4）。开启后只挂载可视区条目。"
+    },
+    {
+      "name": "labelRender",
+      "type": "(item: TItem, state: ListboxOptionState) => FrameworkNode",
+      "description": "替换 ListboxItemLabel 的内容，可返回图标、头像或两行说明等任意节点；不传时直接渲染 options[].label。"
+    },
+    {
+      "name": "indicator",
+      "type": "boolean | { render: (item: TItem, state: ListboxOptionState) => FrameworkNode }",
+      "default": true,
+      "description": "标记部件开关与内容，作用于整个列表：默认渲染内置勾选图标，false 移除整个部件，对象形式用自定义内容替换（仍保留选中显示逻辑）。"
+    },
+    {
+      "name": "classNames",
+      "type": "ListboxClassNames",
+      "description": "分别设置 root、group、groupLabel、item、itemLabel 和 itemIndicator 的 class，部件名对应真实 Primitive 部件。"
+    },
+    {
+      "name": "styles",
+      "type": "ListboxStyles",
+      "description": "分别设置 root、group、groupLabel、item、itemLabel 和 itemIndicator 的内联样式。"
+    }
+  ],
+  "events": [
+    {
+      "name": "onChange",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "SelectionValue | SelectionValue[] | undefined"
+        },
+        {
+          "name": "meta",
+          "type": "ListboxChangeMeta"
+        }
+      ],
+      "description": "选中值变化时通知；单选首参为标量，多选为数组。"
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "--listbox-item-min-height",
+      "description": "条目最小高度；中性默认 2rem，card 为 4rem。"
+    },
+    {
+      "name": "--listbox-item-background",
+      "description": "条目背景色；中性默认透明，card 为主题背景。"
+    },
+    {
+      "name": "--listbox-item-border-color",
+      "description": "条目边框色；中性默认透明，card 为主题边框。"
+    },
+    {
+      "name": "--listbox-item-radius",
+      "description": "条目圆角。"
+    },
+    {
+      "name": "--listbox-item-hover-background",
+      "description": "条目悬停背景色。"
+    },
+    {
+      "name": "--listbox-item-selected-background",
+      "description": "条目选中背景色。"
+    },
+    {
+      "name": "--listbox-item-selected-border-color",
+      "description": "条目选中边框色；中性默认透明，card 为主色 40%。"
+    },
+    {
+      "name": "--listbox-indicator-color",
+      "description": "选中标记颜色。"
+    },
+    {
+      "name": "--listbox-indicator-size",
+      "description": "选中标记尺寸。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础用法",
+      "description": "默认渲染纯展示列表：条目只呈现内容，不可选中、无键盘交互，role 为 list。"
+    },
+    {
+      "id": "selectable",
+      "title": "可选中",
+      "description": "selectable 开启单选列表：点击或键盘切换选中，默认显示勾选标记。"
+    },
+    {
+      "id": "group",
+      "title": "分组",
+      "description": "用嵌套 options 表达分组，UI 自动插入分组标题。"
+    },
+    {
+      "id": "multiple",
+      "title": "多选",
+      "description": "在 selectable 基础上加 multiple 开启多选：点击条目切换选中状态，行尾显示勾选标记。"
+    },
+    {
+      "id": "controlled",
+      "title": "受控与非受控",
+      "description": "前提：分别开启 selectable 与 checkable。用外部 Button 修改受控选中值与受控勾选值，并显示变更反馈，对照非受控初始值。"
+    },
+    {
+      "id": "custom-item",
+      "title": "自定义条目",
+      "description": "前提：开启 selectable 并默认选中演示条目，另附对照条目。用 labelRender 定制两行内容，用 indicator 提供自定义标记，并演示移除标记。"
+    },
+    {
+      "id": "virtual",
+      "title": "虚拟滚动",
+      "description": "virtual 渲染上千条目时只挂载可视区行，方向键切换 active 时自动滚动跟随。"
+    },
+    {
+      "id": "scroll-load",
+      "title": "滚动加载更多",
+      "description": "滚动接近底部时追加下一页数据，演示大列表的分页加载模式。"
+    },
+    {
+      "id": "checkable",
+      "title": "勾选与全选",
+      "description": "checkable 独立开启勾选模式（无需同时传 selectable）：checkbox 呈现在条目文案之前并隐含多选，内置带半选态的全选行，键盘 Ctrl+A 全选。"
+    },
+    {
+      "id": "orientation",
+      "title": "横向排列",
+      "description": "orientation=\"horizontal\" 让条目横向排列。"
+    },
+    {
+      "id": "variant",
+      "title": "外观预设",
+      "description": "对照中性默认与 card 卡片外观，卡片外观通过 variant 显式开启。"
+    },
+    {
+      "id": "states",
+      "title": "状态",
+      "description": "开启 selectable 对照未选中、已选中、禁用、禁用且已选中与整体禁用；开启 checkable 对照未勾选、已勾选、禁用与禁用且已勾选。"
+    },
+    {
+      "id": "direction",
+      "title": "LTR 与 RTL",
+      "description": "对照 LTR 与 RTL 排列。"
+    },
+    {
+      "id": "css-variables",
+      "title": "实例 CSS Variables",
+      "description": "覆盖单个 Listbox 的条目尺寸、背景、选中态与标记颜色。"
+    },
+    {
+      "id": "semantic-styles",
+      "title": "结构化样式",
+      "description": "前提：开启 selectable。用 classNames 与 styles 覆盖条目各语义部件，演示一套与默认明显不同的虚线边框 + 等宽字体样式。"
+    }
+  ],
+  "frameworks": {
+    "react": {
+      "typeOverrides": {
+        "FrameworkNode": "ReactNode",
+        "FrameworkStyle": "CSSProperties"
+      }
+    },
+    "solid": {
+      "typeOverrides": {
+        "FrameworkNode": "JSX.Element",
+        "FrameworkStyle": "JSX.CSSProperties"
+      }
+    },
+    "svelte": {
+      "typeOverrides": {
+        "FrameworkNode": "Snippet",
+        "FrameworkStyle": "string"
+      }
+    },
+    "vue": {
+      "typeOverrides": {
+        "FrameworkNode": "VNodeChild",
+        "FrameworkStyle": "StyleValue"
+      },
+      "omitProps": [
+        "labelRender",
+        "indicator"
+      ],
+      "slots": [
+        {
+          "name": "label",
+          "description": "替换 ListboxItemLabel 的内容，作用域提供 item 与 state。"
+        },
+        {
+          "name": "indicator",
+          "description": "替换标记部件内容，作用域提供 item 与 state。"
+        }
+      ]
+    },
+    "angular": {
+      "typeOverrides": {
+        "FrameworkNode": "string",
+        "FrameworkStyle": "string"
+      },
+      "omitProps": [
+        "labelRender",
+        "indicator"
+      ],
+      "slots": [
+        {
+          "name": "label",
+          "description": "替换 ListboxItemLabel 的内容，模板作用域提供 item 与 state。"
+        },
+        {
+          "name": "indicator",
+          "description": "替换标记部件内容，模板作用域提供 item 与 state。"
+        }
+      ],
+      "slotLabel": "模板定制段"
+    }
+  },
+  "components": [],
+  "types": [
+    {
+      "name": "ListboxOption",
+      "description": "UI 默认数据项；label 是任意节点，可承载图标、头像或两行说明。",
+      "props": [
+        {
+          "name": "value",
+          "type": "SelectionValue",
+          "description": "条目值。"
+        },
+        {
+          "name": "label",
+          "type": "FrameworkNode",
+          "description": "条目主内容，交给 ListboxItemLabel 承接。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "禁用该条目。"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": "所属分组名，用于平铺分组。"
+        },
+        {
+          "name": "data",
+          "type": "unknown",
+          "description": "原始数据项，保留给内容定制回调使用。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxGroupInput",
+      "description": "分组项；label 作为分组标题，options 为子项。",
+      "props": [
+        {
+          "name": "label",
+          "type": "unknown",
+          "description": "分组标题内容。"
+        },
+        {
+          "name": "options",
+          "type": "readonly TItem[]",
+          "description": "分组下的子项。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxFieldNames",
+      "description": "options 数据到条目字段的映射。",
+      "props": [
+        {
+          "name": "value",
+          "type": "keyof TItem",
+          "description": "条目值字段。"
+        },
+        {
+          "name": "label",
+          "type": "keyof TItem",
+          "description": "条目主内容字段。"
+        },
+        {
+          "name": "disabled",
+          "type": "keyof TItem",
+          "description": "禁用字段，默认 disabled。"
+        },
+        {
+          "name": "group",
+          "type": "keyof TItem",
+          "description": "分组字段，默认 group。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxVirtualOptions",
+      "description": "虚拟滚动配置。",
+      "props": [
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "description": "每行固定高度，用于估算虚拟列表总高。"
+        },
+        {
+          "name": "overscan",
+          "type": "number",
+          "description": "视窗外预渲染行数，默认 4。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxOptionState",
+      "description": "传给内容定制回调的条目状态。",
+      "props": [
+        {
+          "name": "selected",
+          "type": "boolean",
+          "description": "条目是否已选中。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "条目是否禁用。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxClassNames",
+      "description": "各语义部件可选的 class 集合，键名对应真实 Primitive 部件。",
+      "props": [
+        {
+          "name": "root",
+          "type": "string",
+          "description": "列表根元素 class。"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": "分组容器 class。"
+        },
+        {
+          "name": "groupLabel",
+          "type": "string",
+          "description": "分组标题 class。"
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "description": "条目 class。"
+        },
+        {
+          "name": "itemLabel",
+          "type": "string",
+          "description": "条目主内容 class。"
+        },
+        {
+          "name": "itemIndicator",
+          "type": "string",
+          "description": "标记部件 class。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxChangeMeta",
+      "description": "选中值变化时附带的元信息。",
+      "props": [
+        {
+          "name": "selectedValues",
+          "type": "SelectionValue[]",
+          "description": "变更后的选中值。"
+        },
+        {
+          "name": "previousSelectedValues",
+          "type": "SelectionValue[]",
+          "description": "变更前的选中值。"
+        },
+        {
+          "name": "changedValues",
+          "type": "SelectionValue[]",
+          "description": "本次发生增减的值。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<div class="grid w-full max-w-2xl gap-3">
+  <div listboxRoot orientation="horizontal">
+    @for (option of options; track option.value) {
+    <div listboxItem [value]="option.value">
+      <span listboxItemLabel>{{ option.label }}</span>
+    </div>
+    }
+  </div>
+</div>

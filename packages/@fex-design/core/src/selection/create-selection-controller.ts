@@ -24,6 +24,19 @@ export function createSelectionController(options: SelectionOptions = {}): Selec
   )
   let controlledSnapshot = store.getSnapshot()
 
+  // 受控值由外部直接改写 props，不经过 commit，store 内部快照会滞后。
+  // 懒检测到外部变化后，需要在微任务里对齐 store 快照并补发通知，
+  // 否则纯靠订阅（而非响应式 getter）派生状态的消费者（如 bulk 全选态）会停留旧值。
+  // 推迟到微任务是为了避免在各框架渲染阶段同步触发订阅者。
+  let pendingControlledNotify = false
+  function flushControlledNotify() {
+    pendingControlledNotify = false
+    // 期间若发生 commit，store 快照已是最新，跳过以免覆盖。
+    if (!Object.is(store.getSnapshot(), controlledSnapshot)) {
+      store.setSnapshot(controlledSnapshot)
+    }
+  }
+
   const getCurrentSnapshot = () => {
     if (isControlled()) {
       const nextSnapshot = createSelectionSnapshot(
@@ -37,6 +50,10 @@ export function createSelectionController(options: SelectionOptions = {}): Selec
         return controlledSnapshot
       }
       controlledSnapshot = nextSnapshot
+      if (!pendingControlledNotify) {
+        pendingControlledNotify = true
+        queueMicrotask(flushControlledNotify)
+      }
       return controlledSnapshot
     }
 

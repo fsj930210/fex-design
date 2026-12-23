@@ -1,45 +1,31 @@
-# Listbox
+# React UI Listbox
 
-Listbox renders keyboard-selectable option lists for single or multiple selection. It uses `@fex-design/core/selection` for controlled and uncontrolled selection state.
+UI Listbox is the options-driven shortcut. It maps `options` onto the Listbox primitive parts (root, group, group label, item, item label, item indicator) and keeps selection state in `@fex-design/core/selection`. It creates no DOM structure of its own.
 
 ## Import
 
-```tsx
-import { ListboxRoot, ListboxItem } from '@fex-design/react/ui/listbox'
-```
+    import { Listbox } from '@fex-design/react/ui/listbox'
 
-## Usage
+## API
 
-```tsx
-const options = [{ value: 'kickflip', title: 'Kickflip' }]
+- Listbox: options (required), fieldNames, value, defaultValue, multiple, disabled, orientation, variant, onChange, labelRender, indicator, classNames, styles.
+- `options` accepts a flat list or nested groups; a group is an item with an `options` array whose `label` becomes the group heading.
+- `labelRender(item, state)` replaces the content of `ListboxItemLabel` and may return any node, including a two-line description.
+- `indicator` applies to the whole list: it defaults to the built-in check icon, `false` removes the part, `{ render }` supplies custom content while keeping the selected-state behavior. There is no per-item override — use one Listbox per customization when a list mixes marks.
+- `classNames` / `styles` target `root`, `group`, `groupLabel`, `item`, `itemLabel`, and `itemIndicator` — each key maps to a real primitive part.
+- `virtual?: { itemHeight, overscan }`: enables virtual scrolling. Only visible rows are mounted for large `options`; `itemHeight` is the fixed row height, `overscan` (default 4) is the number of rows rendered outside the viewport.
 
-<ListboxRoot items={options} defaultValue="kickflip" onChange={(value, meta) => console.log(value, meta.selectedItems)}>
-  {options.map((option) => (
-    <ListboxItem key={option.value} value={option.value} title={option.title} />
-  ))}
-</ListboxRoot>
-```
+## Selection modes
 
-## Props
+- `selectable`: pass `selectable` for a selectable list; explicit false forces a display-only list (role switches from listbox to list, selection/keyboard interactions disabled). Unset follows `checkable` — display-only by default.
+- `checkable` (default false): checkbox-based multi-select with the checkbox before the label (checked rows keep the plain background) and a built-in select-all row (indeterminate state included); Ctrl+A toggles select-all when the list is focused.
+- `showSelectAll` (default true): hides the built-in select-all row when false.
 
-| Name           | Type                                 | Default      | Required | Description                                                |
-| -------------- | ------------------------------------ | ------------ | -------- | ---------------------------------------------------------- |
-| `items`        | `TItem[]`                            | `[]`         | No       | Items used to map selected values back to `selectedItems`. |
-| `value`        | `SelectionValue \| SelectionValue[]` | -            | No       | Controlled selected value.                                 |
-| `defaultValue` | `SelectionValue \| SelectionValue[]` | -            | No       | Initial uncontrolled selected value.                       |
-| `multiple`     | `boolean`                            | `false`      | No       | Enables multiple selection.                                |
-| `orientation`  | `'vertical' \| 'horizontal'`         | `'vertical'` | No       | Layout and ARIA orientation.                               |
-| `disabled`     | `boolean`                            | `false`      | No       | Disables all items from user changes.                      |
-| `onChange`     | `(valueOrValues, meta) => void`      | -            | No       | Fires when selected values change.                         |
+## Virtual scrolling
 
-## Events
+    import { Listbox } from '@fex-design/react/ui/listbox'
+    <Listbox options={options} virtual={{ itemHeight: 32, overscan: 4 }} />
 
-`onChange` receives a single value in single mode and an array in multiple mode. Meta includes `selectedItem`, `selectedItems`, `selectedValues`, `previousSelectedValues`, and `changedValues`.
+## Accessibility
 
-## Controlled And Uncontrolled
-
-Use `value` with `onChange` for controlled usage. Use `defaultValue` for uncontrolled usage.
-
-## Notes
-
-Use `ListboxGroup`, `ListboxGroupLabel`, `ListboxItem`, and `ListboxItemIndicator` for grouped layouts and custom item structure.
+The listbox root renders role="listbox" with aria-multiselectable and aria-orientation. Each item renders role="option" with aria-selected and aria-disabled. The root is the single tab stop (tabIndex=0) and uses aria-activedescendant to point at the active option: Arrow keys move the active value (Left/Right when horizontal), Home/End jump to the ends, and Enter/Space selects. In virtual mode the active option is scrolled into view automatically and carries aria-posinset/aria-setsize. Give the listbox an accessible name when no visible heading is present.

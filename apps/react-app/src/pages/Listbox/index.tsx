@@ -2,12 +2,7 @@ import {
   ListboxItem as PrimitiveListboxItem,
   ListboxRoot as PrimitiveListboxRoot,
 } from '@fex-design/react/primitive/listbox'
-import {
-  ListboxGroup,
-  ListboxGroupLabel,
-  ListboxItem,
-  ListboxRoot,
-} from '@fex-design/react/ui/listbox'
+import { Listbox } from '@fex-design/react/ui/listbox'
 import { Card } from '@fex-design/react/ui/card'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -15,31 +10,40 @@ import { Link } from 'react-router'
 const tricks = [
   {
     value: 'kickflip',
-    title: 'Kickflip',
+    label: 'Kickflip',
     description: 'Flip the board 360 degrees along its long axis',
   },
   {
     value: 'heelflip',
-    title: 'Heelflip',
+    label: 'Heelflip',
     description: 'Flip the board in the opposite direction of a kickflip',
   },
-  { value: 'tre-flip', title: 'Tre Flip', description: 'A 360 flip with a backside shove-it' },
+  { value: 'tre-flip', label: 'Tre Flip', description: 'A 360 flip with a backside shove-it' },
   {
     value: 'fs-540',
-    title: 'FS 540',
+    label: 'FS 540',
     description: 'Flip the board 540 degrees along its long axis',
   },
   {
     value: 'mc-twist',
-    title: '360 Varial McTwist',
+    label: '360 Varial McTwist',
     description: 'A 540 inverted aerial with board rotation',
   },
   {
     value: 'the-900',
-    title: 'The 900',
+    label: 'The 900',
     description: 'Legendary 900 aerial rotation pioneered by Tony Hawk',
   },
 ] as const
+
+type Trick = (typeof tricks)[number]
+
+const renderLabel = (trick: Trick) => (
+  <>
+    <span className="block truncate text-sm font-medium leading-5 text-foreground">{trick.label}</span>
+    <span className="block text-xs leading-5 text-muted-foreground">{trick.description}</span>
+  </>
+)
 
 export function ListboxPage() {
   const [selectedTrick, setSelectedTrick] = useState<string | number | undefined>('kickflip')
@@ -70,7 +74,7 @@ export function ListboxPage() {
             description="Headless root and item parts without default item layout."
           >
             <PrimitiveListboxRoot
-              items={tricks}
+              selectable
               defaultValue="kickflip"
               className="flex max-w-xl flex-col gap-2"
             >
@@ -80,7 +84,7 @@ export function ListboxPage() {
                   value={trick.value}
                   className="rounded-md border border-border bg-background p-3 text-sm data-[selected=true]:border-primary/40 data-[selected=true]:bg-primary/5"
                 >
-                  {trick.title}
+                  {trick.label}
                 </PrimitiveListboxItem>
               ))}
             </PrimitiveListboxRoot>
@@ -90,113 +94,82 @@ export function ListboxPage() {
             title="Single"
             description="Controlled single selection uses onChange instead of onValueChange."
           >
-            <ListboxRoot
-              items={tricks}
+            <Listbox
+              options={tricks.slice(0, 4)}
+              selectable
               value={selectedTrick}
+              labelRender={renderLabel}
               onChange={(value) => setSelectedTrick(Array.isArray(value) ? value[0] : value)}
               className="max-w-xl"
-            >
-              {tricks.slice(0, 4).map((trick) => (
-                <ListboxItem
-                  key={trick.value}
-                  value={trick.value}
-                  title={trick.title}
-                  description={trick.description}
-                />
-              ))}
-            </ListboxRoot>
+            />
           </Card>
 
           <Card
             title="Multiple"
-            description="Multiple selection returns the selected values array and selectedItems metadata."
+            description="Multiple selection returns the selected values array, and change metadata carries the previous and changed values."
           >
-            <ListboxRoot
+            <Listbox
+              options={tricks.slice(0, 4)}
+              selectable
               multiple
-              items={tricks}
               value={selectedTricks}
+              labelRender={renderLabel}
               onChange={(values) =>
                 setSelectedTricks(
                   Array.isArray(values) ? values : values === undefined ? [] : [values],
                 )
               }
               className="max-w-xl"
-            >
-              {tricks.slice(0, 4).map((trick) => (
-                <ListboxItem
-                  key={trick.value}
-                  value={trick.value}
-                  title={trick.title}
-                  description={trick.description}
-                />
-              ))}
-            </ListboxRoot>
+            />
           </Card>
 
           <Card title="Horizontal" description="Horizontal orientation lays items out in rows.">
-            <ListboxRoot items={tricks} defaultValue="tre-flip" orientation="horizontal">
-              {tricks.slice(0, 4).map((trick) => (
-                <ListboxItem
-                  key={trick.value}
-                  value={trick.value}
-                  title={trick.title}
-                  description={trick.description}
-                  className="w-56"
-                />
-              ))}
-            </ListboxRoot>
+            <Listbox
+              options={tricks.slice(0, 4)}
+              selectable
+              defaultValue="tre-flip"
+              orientation="horizontal"
+              labelRender={renderLabel}
+              className="max-w-xl"
+            />
           </Card>
 
           <Card
             title="Grouped Items"
             description="Group related options and keep the same selection controller."
           >
-            <ListboxRoot
+            <Listbox
+              options={[
+                {
+                  label: 'Basic Tricks',
+                  options: tricks.slice(0, 2),
+                },
+                {
+                  label: 'Advanced Tricks',
+                  options: tricks.slice(4),
+                },
+              ]}
+              selectable
               multiple
-              items={tricks}
               defaultValue={['kickflip', 'heelflip']}
+              labelRender={renderLabel}
               className="mx-auto max-w-xl"
-            >
-              <ListboxGroup>
-                <ListboxGroupLabel>Basic Tricks</ListboxGroupLabel>
-                {tricks.slice(0, 2).map((trick) => (
-                  <ListboxItem
-                    key={trick.value}
-                    value={trick.value}
-                    title={trick.title}
-                    description={trick.description}
-                  />
-                ))}
-              </ListboxGroup>
-              <ListboxGroup>
-                <ListboxGroupLabel>Advanced Tricks</ListboxGroupLabel>
-                {tricks.slice(4).map((trick) => (
-                  <ListboxItem
-                    key={trick.value}
-                    value={trick.value}
-                    title={trick.title}
-                    description={trick.description}
-                  />
-                ))}
-              </ListboxGroup>
-            </ListboxRoot>
+            />
           </Card>
 
           <Card
             title="Disabled"
             description="Disabled values can be displayed as selected but cannot be changed by user actions."
           >
-            <ListboxRoot items={tricks} defaultValue="fs-540" className="max-w-xl">
-              {tricks.slice(2, 5).map((trick) => (
-                <ListboxItem
-                  key={trick.value}
-                  value={trick.value}
-                  disabled={trick.value === 'fs-540'}
-                  title={trick.title}
-                  description={trick.description}
-                />
-              ))}
-            </ListboxRoot>
+            <Listbox
+              options={tricks.slice(2, 5).map((trick) =>
+                trick.value === 'fs-540' ? { ...trick, disabled: true } : trick,
+              )}
+              selectable
+              defaultValue="fs-540"
+              labelRender={renderLabel}
+              className="max-w-xl"
+            />
           </Card>
         </div>
       </div>

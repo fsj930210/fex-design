@@ -1,0 +1,15 @@
+<div class="grid w-full max-w-md gap-3">
+  <div listboxRoot>
+    @for (group of groups; track group.label) {
+    <div listboxGroup>
+      <div listboxGroupLabel>{{ group.label }}</div>
+      @for (option of group.items; track option.value) {
+      <div listboxItem [value]="option.value">
+        <span listboxItemLabel>{{ option.label }}</span>
+        <span listboxItemIndicator></span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

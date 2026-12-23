@@ -1,40 +1,30 @@
-# Listbox
+# Solid UI Listbox
 
-Solid Listbox uses the shared selection core with fine-grained rendering through a Solid primitive adapter.
+UI Listbox is the options-driven shortcut. It maps `options` onto the Listbox primitive parts (root, group, group label, item, item label, item indicator) and keeps selection state in `@fex-design/core/selection`. It creates no DOM structure of its own.
 
 ## Import
 
-```tsx
-import { ListboxRoot, ListboxItem } from '@fex-design/solid/ui/listbox'
-```
+    import { Listbox } from '@fex-design/solid/ui/listbox'
 
-## Usage
+## API
 
-```tsx
-<ListboxRoot
-  items={options}
-  defaultValue="kickflip"
-  onChange={(value, meta) => console.log(value, meta.selectedItems)}
->
-  <For each={options}>{(option) => <ListboxItem value={option.value} title={option.title} />}</For>
-</ListboxRoot>
-```
+- Listbox: options (required), fieldNames, value, defaultValue, multiple, disabled, orientation, variant, onChange, labelRender, indicator, classNames, styles.
+- `options` accepts a flat list or nested groups; a group is an item with an `options` array whose `label` becomes the group heading.
+- `labelRender(item, state)` replaces the content of `ListboxItemLabel` and may return any JSX, including a two-line description.
+- `indicator` applies to the whole list: it defaults to the built-in check icon, `false` removes the part, `{ render }` supplies custom content while keeping the selected-state behavior. There is no per-item override — use one Listbox per customization when a list mixes marks.
+- `classNames` / `styles` target `root`, `group`, `groupLabel`, `item`, `itemLabel`, and `itemIndicator` — each key maps to a real primitive part.
+- `virtual?: { itemHeight, overscan }`: enables virtual scrolling for large `options`; only visible rows are mounted. `itemHeight` is the fixed row height, `overscan` (default 4) is rows rendered outside the viewport.
 
-## Props
+## Selection modes
 
-| Name           | Type                                 | Default      | Required | Description                            |
-| -------------- | ------------------------------------ | ------------ | -------- | -------------------------------------- |
-| `items`        | `TItem[]`                            | `[]`         | No       | Items used for selected item metadata. |
-| `value`        | `SelectionValue \| SelectionValue[]` | -            | No       | Controlled selected value.             |
-| `defaultValue` | `SelectionValue \| SelectionValue[]` | -            | No       | Initial uncontrolled value.            |
-| `multiple`     | `boolean`                            | `false`      | No       | Enables multiple selection.            |
-| `orientation`  | `'vertical' \| 'horizontal'`         | `'vertical'` | No       | Layout orientation.                    |
-| `onChange`     | `(valueOrValues, meta) => void`      | -            | No       | Selection change callback.             |
+- `selectable`: pass `selectable` for a selectable list; explicit false forces a display-only list (role switches from listbox to list, selection/keyboard interactions disabled). Unset follows `checkable` — display-only by default.
+- `checkable` (default false): checkbox-based multi-select with the checkbox before the label (checked rows keep the plain background) and a built-in select-all row (indeterminate state included); Ctrl+A toggles select-all when the list is focused.
+- `showSelectAll` (default true): hides the built-in select-all row when false.
 
-## Events
+## Virtual scrolling
 
-`onChange` returns a single value in single mode and an array in multiple mode.
+    <Listbox options={options} virtual={{ itemHeight: 32, overscan: 4 }} />
 
-## Controlled And Uncontrolled
+## Accessibility
 
-Use `value` with `onChange` for controlled usage. Use `defaultValue` for uncontrolled usage.
+The listbox root renders role="listbox" with aria-multiselectable and aria-orientation. Each item renders role="option" with aria-selected and aria-disabled. The root is the single tab stop (tabIndex=0) and uses aria-activedescendant: Arrow keys move the active value (Left/Right when horizontal), Home/End jump to the ends, Enter/Space selects, and in virtual mode the active option scrolls into view with aria-posinset/aria-setsize. Give the listbox an accessible name when no visible heading is present.

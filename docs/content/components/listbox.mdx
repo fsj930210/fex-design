@@ -1,0 +1,59 @@
+---
+title: Listbox
+description: 从一组条目中选择一个或多个值的可键盘选项列表。
+---
+
+## 何时使用
+
+Listbox 用于在一组条目中选择单项或多项。条目内容需要自定义时用 Listbox；需要下拉浮层选择时使用 Select；需要父子级联勾选时使用 Tree。条目数量很大时开启 `virtual`，只挂载可视区行，键盘方向键切换 active 时会自动滚动跟随。
+
+## 示例
+
+<Demos />
+
+## API
+
+<ApiContainer>
+<ApiSection layer="ui" title="UI API">
+  <ApiComposition layer="ui">
+    UI `Listbox` 接收 options 数据，内部映射到 Primitive 部件；无分组时不渲染 Group 层。
+
+    ```text
+    Listbox
+    └── ListboxRoot
+        └── ListboxList
+            ├── ListboxGroup (optional)
+            │   ├── ListboxGroupLabel (optional)
+            │   └── ListboxItem ...
+            └── ListboxItem ...
+                ├── ListboxItemLabel
+                └── ListboxItemIndicator (optional)
+    ```
+
+  </ApiComposition>
+</ApiSection>
+
+<ApiSection layer="primitive" title="Primitive API">
+  <ApiComposition layer="primitive">
+    `ListboxItem` 声明 value 与 disabled；`ListboxItemLabel` 承接条目主内容，`ListboxItemIndicator` 承载选中标记。
+
+    ```text
+    ListboxRoot
+    └── ListboxList (数据驱动 + virtual 可选)
+        ├── ListboxGroup (optional)
+        │   ├── ListboxGroupLabel (optional)
+        │   └── ListboxItem ...
+        └── ListboxItem ...
+            ├── ListboxItemLabel
+            └── ListboxItemIndicator (optional)
+    ```
+
+  </ApiComposition>
+</ApiSection>
+</ApiContainer>
+
+## CSS Variables
+
+Listbox 默认使用中性的行式外观，`variant="card"` 会改为卡片外观；两者都通过组件私有 CSS 变量定制。变量可以写在单个 Listbox、局部容器或主题根节点上；条目与选中标记的尺寸、背景和颜色都可按实例覆盖。
+
+<CssVariables />

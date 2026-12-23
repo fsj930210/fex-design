@@ -1,0 +1,13 @@
+<div class="grid w-full max-w-md gap-3">
+  <div class="max-h-72 overflow-auto" (scroll)="onScroll($event)">
+    <div listbox [options]="options()"></div>
+    @if (loading()) {
+      <p class="py-2 text-center text-sm text-muted-foreground">加载中…</p>
+    }
+    @if (!hasMore()) {
+      <p class="py-2 text-center text-sm text-muted-foreground">
+        已加载全部 {{ total }} 项
+      </p>
+    }
+  </div>
+</div>

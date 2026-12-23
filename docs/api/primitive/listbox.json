@@ -1,0 +1,824 @@
+{
+  "name": "Listbox",
+  "slug": "listbox",
+  "layer": "primitive",
+  "status": "stable",
+  "description": "可键盘选择的选项列表 Primitive，支持单选与多选。",
+  "importPath": {
+    "react": "@fex-design/react/primitive/listbox",
+    "vue": "@fex-design/vue/primitive/listbox",
+    "solid": "@fex-design/solid/primitive/listbox",
+    "svelte": "@fex-design/svelte/primitive/listbox",
+    "angular": "@fex-design/angular/primitive/listbox",
+    "lit": "@fex-design/lit/primitive/listbox"
+  },
+  "props": [],
+  "events": [],
+  "cssVariables": [
+    {
+      "name": "--listbox-item-min-height",
+      "description": "条目最小高度；中性默认 2rem，card 为 4rem。"
+    },
+    {
+      "name": "--listbox-item-background",
+      "description": "条目背景色；中性默认透明，card 为主题背景。"
+    },
+    {
+      "name": "--listbox-item-border-color",
+      "description": "条目边框色；中性默认透明，card 为主题边框。"
+    },
+    {
+      "name": "--listbox-item-radius",
+      "description": "条目圆角。"
+    },
+    {
+      "name": "--listbox-item-hover-background",
+      "description": "条目悬停背景色。"
+    },
+    {
+      "name": "--listbox-item-selected-background",
+      "description": "条目选中背景色。"
+    },
+    {
+      "name": "--listbox-item-selected-border-color",
+      "description": "条目选中边框色；中性默认透明，card 为主色 40%。"
+    },
+    {
+      "name": "--listbox-indicator-color",
+      "description": "选中标记颜色。"
+    },
+    {
+      "name": "--listbox-indicator-size",
+      "description": "选中标记尺寸。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": "基础用法",
+      "description": "默认渲染纯展示列表：条目只呈现内容，不可选中、无键盘交互，role 为 list。"
+    },
+    {
+      "id": "selectable",
+      "title": "可选中",
+      "description": "selectable 开启单选列表：点击或键盘切换选中，Indicator 默认显示勾选标记。"
+    },
+    {
+      "id": "group",
+      "title": "分组",
+      "description": "用 ListboxGroup 与 ListboxGroupLabel 组织条目。"
+    },
+    {
+      "id": "multiple",
+      "title": "多选",
+      "description": "在 selectable 基础上加 multiple 开启多选：点击条目切换选中状态，行尾显示勾选标记。"
+    },
+    {
+      "id": "controlled",
+      "title": "受控与非受控",
+      "description": "前提：分别开启 selectable 与 checkable。用外部 Button 修改受控选中值与受控勾选值，并显示变更反馈，对照非受控初始值。"
+    },
+    {
+      "id": "custom-item",
+      "title": "自定义条目",
+      "description": "前提：开启 selectable 并默认选中演示条目，另附对照条目。分别自定义条目内容、Indicator 标记，并移除 Indicator。"
+    },
+    {
+      "id": "virtual",
+      "title": "虚拟滚动",
+      "description": "ListboxList 配合 virtual 渲染上千条目，只挂载可视区行，方向键切换 active 时自动滚动跟随。"
+    },
+    {
+      "id": "scroll-load",
+      "title": "滚动加载更多",
+      "description": "外层滚动容器接近底部时追加下一页数据，演示大列表的分页加载模式。"
+    },
+    {
+      "id": "checkable",
+      "title": "勾选与全选",
+      "description": "ListboxRoot 传 checkable（无需同时传 selectable），ListboxItemIndicator 以 checkbox 呈现在条目文案之前，数据驱动列表内置带半选态的全选行。"
+    },
+    {
+      "id": "orientation",
+      "title": "横向排列",
+      "description": "orientation=\"horizontal\" 让条目横向排列。"
+    },
+    {
+      "id": "variant",
+      "title": "外观预设",
+      "description": "对照中性默认与 card 卡片外观，卡片外观通过 variant 显式开启。"
+    },
+    {
+      "id": "states",
+      "title": "状态",
+      "description": "开启 selectable 对照未选中、已选中、禁用、禁用且已选中与整体禁用；开启 checkable 对照未勾选、已勾选、禁用与禁用且已勾选。"
+    },
+    {
+      "id": "direction",
+      "title": "LTR 与 RTL",
+      "description": "对照 LTR 与 RTL 排列。"
+    },
+    {
+      "id": "css-variables",
+      "title": "实例 CSS Variables",
+      "description": "覆盖单个 Listbox 的条目尺寸、背景、选中态与标记颜色。"
+    }
+  ],
+  "types": [
+    {
+      "name": "ListboxVirtualOptions",
+      "description": "虚拟滚动配置。",
+      "props": [
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "description": "每行固定高度，用于估算虚拟列表总高。"
+        },
+        {
+          "name": "overscan",
+          "type": "number",
+          "description": "视窗外预渲染行数，默认 4。"
+        }
+      ]
+    },
+    {
+      "name": "ListboxChangeMeta",
+      "description": "选中值变化时附带的元信息。",
+      "props": [
+        {
+          "name": "selectedValues",
+          "type": "SelectionValue[]",
+          "description": "变更后的选中值。"
+        },
+        {
+          "name": "previousSelectedValues",
+          "type": "SelectionValue[]",
+          "description": "变更前的选中值。"
+        },
+        {
+          "name": "changedValues",
+          "type": "SelectionValue[]",
+          "description": "本次发生增减的值。"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "ListboxRoot",
+      "slug": "listbox-root",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxRoot 组件继承原生 div，持有选中值、禁用和方向，并为条目提供上下文。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "SelectionValue | SelectionValue[]",
+          "description": "受控选中值；单选传标量，多选传数组。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "SelectionValue | SelectionValue[]",
+          "description": "非受控初始选中值；单选传标量，多选传数组。"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": false,
+          "description": "开启多选，点击条目在选中与未选中之间切换。",
+          "editor": "boolean"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": false,
+          "description": "是否可选中（\"选中\"交互：点击/键盘选中）；与 checkable 相互独立、互不隐含，两者均未开启时为纯展示列表（role=list）。",
+          "editor": "boolean"
+        },
+        {
+          "name": "checkable",
+          "type": "boolean",
+          "default": false,
+          "description": "勾选模式（\"勾选\"交互）：indicator 呈现 checkbox 并隐含多选；独立于 selectable，无需同时传 selectable。",
+          "editor": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "禁用全部条目的用户变更。",
+          "editor": "boolean"
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "default": "vertical",
+          "description": "条目排列方向，同时写入 aria-orientation。",
+          "editor": "enum",
+          "options": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'card' | 'grid' | 'transfer'",
+          "default": "default",
+          "description": "条目外观预设；默认中性行式，card 显式开启卡片外观。",
+          "editor": "enum",
+          "options": [
+            "default",
+            "card",
+            "grid",
+            "transfer"
+          ]
+        },
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "组合内容。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "SelectionValue | SelectionValue[] | undefined"
+            },
+            {
+              "name": "meta",
+              "type": "ListboxChangeMeta"
+            }
+          ],
+          "description": "选中值变化时通知；单选首参为标量，多选为数组。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "events": [
+            {
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": "SelectionValue | SelectionValue[] | undefined"
+                },
+                {
+                  "name": "meta",
+                  "type": "ListboxChangeMeta"
+                }
+              ],
+              "description": "选中值变化时通知；单选首参为标量，多选为数组。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "组合内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "events": [
+            {
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": "[SelectionValue | SelectionValue[] | undefined, ListboxChangeMeta]"
+                }
+              ],
+              "description": "选中值变化时输出 [value, meta]。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    },
+    {
+      "name": "ListboxItem",
+      "slug": "listbox-item",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxItem 组件继承原生 div，声明条目值与禁用态，条目内容完全由调用方组合。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "SelectionValue",
+          "description": "条目值。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "禁用该条目，点击与键盘均不选中。",
+          "editor": "boolean"
+        },
+        {
+          "name": "posinset",
+          "type": "number",
+          "description": "该条目在全体 option 中的位置，由 ListboxList 传入并写入 aria-posinset。"
+        },
+        {
+          "name": "setsize",
+          "type": "number",
+          "description": "全体 option 数量，由 ListboxList 传入并写入 aria-setsize。"
+        },
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "条目内容。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onSelect",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "SelectionValue"
+            }
+          ],
+          "description": "该条目被用户选中时通知。"
+        }
+      ],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "events": [
+            {
+              "name": "select",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": "SelectionValue"
+                }
+              ],
+              "description": "该条目被用户选中时通知。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "条目内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "events": [
+            {
+              "name": "select",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": "SelectionValue"
+                }
+              ],
+              "description": "该条目被用户选中时通知。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    },
+    {
+      "name": "ListboxItemLabel",
+      "slug": "listbox-item-label",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxItemLabel 组件继承原生 span，作为条目的主内容区，承接任意节点内容。",
+      "nativeElement": "span",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "条目标签内容，可以是图标、头像、富文本或两行说明等任意节点。"
+        }
+      ],
+      "events": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "条目标签内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "条目标签内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    },
+    {
+      "name": "ListboxItemIndicator",
+      "slug": "listbox-item-indicator",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxItemIndicator 组件继承原生 span，默认渲染勾选图标，仅在条目选中时显示。",
+      "nativeElement": "span",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "自定义标记内容；省略时使用默认勾选图标。"
+        }
+      ],
+      "events": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "自定义标记内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "自定义标记内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    },
+    {
+      "name": "ListboxGroup",
+      "slug": "listbox-group",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxGroup 组件继承原生 div，把一组条目及其标题组织在一起。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "组合内容。"
+        }
+      ],
+      "events": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "组合内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    },
+    {
+      "name": "ListboxList",
+      "slug": "listbox-list",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "数据驱动的列表部件：接收归一化分组，可选 virtual 开启虚拟滚动，并注册键盘导航所需的全量条目。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "groups",
+          "type": "readonly NormalizedListboxGroup<TItem>[]",
+          "description": "归一化后的分组数据，由 normalizeListboxOptions 生成。"
+        },
+        {
+          "name": "virtual",
+          "type": "ListboxVirtualOptions",
+          "description": "虚拟滚动配置；不传时渲染全部条目。"
+        },
+        {
+          "name": "renderItem",
+          "type": "(option, meta: { posinset, setsize }) => FrameworkNode",
+          "description": "渲染单个条目的内容（label / indicator 等 Primitive 部件）。React/Solid 为 prop，Vue 为 item slot，Svelte 为 renderItem snippet，Angular 为 rowTemplate。"
+        },
+        {
+          "name": "showSelectAll",
+          "type": "boolean",
+          "default": true,
+          "description": "checkable 时是否渲染内置全选行（含半选态）。",
+          "editor": "boolean"
+        }
+      ],
+      "events": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "omitProps": [
+            "renderItem"
+          ]
+        },
+        "vue": {
+          "omitProps": [
+            "renderItem"
+          ],
+          "slots": [
+            {
+              "name": "item",
+              "description": "渲染单条内容，作用域提供 option / posinset / setsize。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "omitProps": [
+            "renderItem"
+          ]
+        },
+        "svelte": {
+          "omitProps": [
+            "renderItem"
+          ],
+          "slots": [
+            {
+              "name": "renderItem",
+              "description": "渲染单条内容。"
+            }
+          ]
+        },
+        "angular": {
+          "omitProps": [
+            "renderItem"
+          ],
+          "slots": [
+            {
+              "name": "rowTemplate",
+              "description": "渲染单条内容的模板。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ListboxGroupLabel",
+      "slug": "listbox-group-label",
+      "layer": "primitive",
+      "status": "stable",
+      "description": "ListboxGroupLabel 组件继承原生 div，作为 ListboxGroup 的分组标题。",
+      "nativeElement": "div",
+      "importPath": {
+        "react": "@fex-design/react/primitive/listbox",
+        "vue": "@fex-design/vue/primitive/listbox",
+        "solid": "@fex-design/solid/primitive/listbox",
+        "svelte": "@fex-design/svelte/primitive/listbox",
+        "angular": "@fex-design/angular/primitive/listbox"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "FrameworkNode",
+          "description": "分组标题内容。"
+        }
+      ],
+      "events": [],
+      "demos": [],
+      "frameworks": {
+        "react": {
+          "typeOverrides": {
+            "FrameworkNode": "ReactNode"
+          },
+          "slots": []
+        },
+        "vue": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "分组标题内容。"
+            }
+          ]
+        },
+        "solid": {
+          "typeOverrides": {
+            "FrameworkNode": "JSX.Element"
+          },
+          "slots": []
+        },
+        "svelte": {
+          "typeOverrides": {
+            "FrameworkNode": "Snippet"
+          },
+          "slots": []
+        },
+        "angular": {
+          "omitProps": [
+            "children"
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "分组标题内容投影。"
+            }
+          ],
+          "slotLabel": "Content projection"
+        }
+      }
+    }
+  ]
+}

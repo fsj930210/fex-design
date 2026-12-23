@@ -1,0 +1,98 @@
+@if (root.checkable() && showSelectAll()) {
+  <div
+    data-slot="listbox-select-all"
+    [class]="selectAllClass"
+    (click)="$event.stopPropagation(); !root.bulkSnapshot().disabled && root.toggleAll()"
+  >
+    <div checkboxRoot [disabled]="root.bulkSnapshot().disabled" (click)="$event.stopPropagation()">
+      <input
+        checkboxControl
+        type="checkbox"
+        [tabindex]="-1"
+        [checked]="root.bulkSnapshot().checkState === 'all' ? true : root.bulkSnapshot().checkState === 'some' ? 'indeterminate' : false"
+        (change)="root.toggleAll()"
+      />
+      <span checkboxIndicator></span>
+    </div>
+    <span>全选</span>
+  </div>
+}
+@if (virtual()) {
+<div [style.height.px]="virtualizer.getTotalSize()" class="relative">
+  @for (virtualItem of virtualizer.getVirtualItems(); track virtualItem.key) {
+  <div
+    #itemElement
+    [attr.data-index]="virtualItem.index"
+    class="absolute inset-x-0 top-0"
+    [style.transform]="'translateY(' + virtualItem.start + 'px)'"
+  >
+    @if (isGroupAt(virtualItem.index)) {
+    <div [class]="[groupLabelClassName, groupLabelClass()]">{{ groupLabelAt(virtualItem.index) }}</div>
+    } @else if (optionAt(virtualItem.index); as option) {
+    <ng-container
+      *ngTemplateOutlet="
+        row;
+        context: {
+          $implicit: option,
+          option: option,
+          posinset: posinsetAt(virtualItem.index),
+          setsize: optionCount()
+        }
+      "
+    />
+    }
+  </div>
+  }
+</div>
+} @else {
+@for (group of groups(); track $index) {
+  @if (group.label !== undefined) {
+  <div [attr.role]="'group'" [attr.data-orientation]="root.orientation()" [class]="[groupClassName, groupClass()]" [style]="groupStyle()">
+    <div [class]="[groupLabelClassName, groupLabelClass()]">{{ group.label }}</div>
+    @for (option of group.options; track $index) {
+    <ng-container
+      *ngTemplateOutlet="
+        row;
+        context: {
+          $implicit: option,
+          option: option,
+          posinset: posinsetOf(option.value),
+          setsize: optionCount()
+        }
+      "
+    />
+    }
+  </div>
+  } @else {
+  @for (option of group.options; track $index) {
+  <ng-container
+    *ngTemplateOutlet="
+      row;
+      context: {
+        $implicit: option,
+        option: option,
+        posinset: posinsetOf(option.value),
+        setsize: optionCount()
+      }
+    "
+  />
+  }
+  }
+}
+}
+
+<ng-template #row let-option let-posinset="posinset" let-setsize="setsize">
+  <div
+    listboxItem
+    [value]="option.value"
+    [disabled]="option.disabled"
+    [posinset]="posinset"
+    [setsize]="setsize"
+    [class]="itemClass()"
+    [style]="itemStyle()"
+  >
+    <ng-container
+      *ngTemplateOutlet="rowTemplate(); context: { $implicit: option, option: option, posinset: posinset, setsize: setsize }"
+    />
+  </div>
+</ng-template>

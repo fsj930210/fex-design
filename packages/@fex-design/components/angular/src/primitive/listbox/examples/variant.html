@@ -1,0 +1,24 @@
+<div class="grid w-full max-w-2xl gap-6 md:grid-cols-2">
+  <section class="grid min-w-0 gap-2">
+    <h3>中性默认</h3>
+    <div listboxRoot>
+      @for (option of options; track option.value) {
+      <div listboxItem [value]="option.value">
+        <span listboxItemLabel>{{ option.label }}</span>
+        <span listboxItemIndicator></span>
+      </div>
+      }
+    </div>
+  </section>
+  <section class="grid min-w-0 gap-2">
+    <h3>card 卡片外观</h3>
+    <div listboxRoot variant="card">
+      @for (option of options; track option.value) {
+      <div listboxItem [value]="option.value">
+        <span listboxItemLabel>{{ option.label }}</span>
+        <span listboxItemIndicator></span>
+      </div>
+      }
+    </div>
+  </section>
+</div>

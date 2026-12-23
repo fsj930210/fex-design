@@ -1,0 +1,56 @@
+<div
+  listboxList
+  [groups]="groups()"
+  [virtual]="virtual()"
+  [rowTemplate]="rowContent"
+  [showSelectAll]="showSelectAll()"
+  [itemClass]="classNames().item"
+  [itemStyle]="styles().item"
+  [groupClass]="classNames().group"
+  [groupStyle]="styles().group"
+  [groupLabelClass]="classNames().groupLabel"
+></div>
+
+<ng-template #rowContent let-option let-posinset="posinset" let-setsize="setsize">
+  <!-- 勾选模式下 checkbox 在前（与全选行一致），checkbox 由 listboxItemIndicator 指令自身渲染 -->
+  @if (checkable() && indicator()) {
+    <span
+      listboxItemIndicator
+      [itemValue]="option.value"
+      [selected]="stateOf(option).selected"
+      [indicatorDisabled]="stateOf(option).disabled"
+      [class]="classNames().itemIndicator"
+      [style]="styles().itemIndicator"
+    ></span>
+  }
+  <span
+    listboxItemLabel
+    [class]="classNames().itemLabel"
+    [style]="styles().itemLabel"
+  >
+    @if (labelTemplate()) {
+      <ng-container
+        [ngTemplateOutlet]="labelTemplate()!"
+        [ngTemplateOutletContext]="{ $implicit: option.data, item: option.data, option: option, state: stateOf(option) }"
+      />
+    } @else {
+      {{ option.label }}
+    }
+  </span>
+  @if (!checkable() && indicator()) {
+    <span
+      listboxItemIndicator
+      [class]="classNames().itemIndicator"
+      [style]="styles().itemIndicator"
+    >
+      @if (indicatorTemplate()) {
+        <ng-container
+          [ngTemplateOutlet]="indicatorTemplate()!"
+          [ngTemplateOutletContext]="{ $implicit: option.data, item: option.data, option: option, state: stateOf(option) }"
+        />
+      } @else {
+        <svg checkIcon></svg>
+      }
+    </span>
+  }
+</ng-template>

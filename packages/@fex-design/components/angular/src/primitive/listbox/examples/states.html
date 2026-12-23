@@ -1,0 +1,35 @@
+<div class="grid w-full max-w-md gap-3">
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">选中状态（selectable）</p>
+    <div listboxRoot [selectable]="true" multiple [defaultValue]="['selected', 'disabled-selected']">
+      @for (item of items; track item.value) {
+      <div listboxItem [value]="item.value" [disabled]="item.disabled">
+        <span listboxItemLabel>{{ item.label }}</span>
+        <span listboxItemIndicator></span>
+      </div>
+      }
+    </div>
+  </section>
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">勾选状态（checkable）</p>
+    <div listboxRoot [checkable]="true" [defaultValue]="['checked', 'disabled-checked']">
+      @for (item of checkItems; track item.value) {
+      <div listboxItem [value]="item.value" [disabled]="item.disabled">
+        <span listboxItemIndicator></span>
+        <span listboxItemLabel>{{ item.label }}</span>
+      </div>
+      }
+    </div>
+  </section>
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">整体禁用</p>
+    <div listboxRoot [selectable]="true" disabled defaultValue="react">
+      @for (option of disabledOptions; track option.value) {
+      <div listboxItem [value]="option.value">
+        <span listboxItemLabel>{{ option.label }}</span>
+        <span listboxItemIndicator></span>
+      </div>
+      }
+    </div>
+  </section>
+</div>

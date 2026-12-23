@@ -1,138 +1,159 @@
-import { createSelectionController } from '@fex-design/core/selection/create-selection-controller'
+import {
+  listboxRootClassName,
+  type ListboxRootStyleProps,
+} from '@fex-design/components-styles/listbox'
+import {
+  createListboxController,
+  type ListboxController,
+} from '@fex-design/core/selection/create-listbox-controller'
+import type {
+  ListboxChangeMeta,
+  ListboxControllerOptions,
+  ListboxOrientation,
+} from '@fex-design/core/selection/listbox-types'
 import type { SelectionValue } from '@fex-design/core/selection/types'
 import { cn } from '@fex-design/utils'
-import { type ComponentProps, useRef } from 'react'
+import { useId, useRef, type ComponentProps, type KeyboardEvent } from 'react'
 import { useCoreStore } from '@fex-design/react/hooks/use-core-store'
-import { ListboxContext, type ListboxOrientation } from './listbox-context'
+import { ListboxContext } from './listbox-context'
 
-export type ListboxChangeMeta<TItem> = {
-  selectedItem?: TItem | undefined
-  selectedItems: TItem[]
-  selectedValues: SelectionValue[]
-  previousSelectedValues: SelectionValue[]
-  changedValues: SelectionValue[]
-}
-
-type BaseListboxRootProps<TItem> = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> & {
-  items?: readonly TItem[]
-  getItemValue?: (item: TItem) => SelectionValue
-  getItemDisabled?: (item: TItem) => boolean
-  orientation?: ListboxOrientation
-  disabled?: boolean
-}
-
-export type ListboxRootProps<TItem = unknown> = BaseListboxRootProps<TItem> & {
-  multiple?: boolean
+export type ListboxRootProps = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> & {
   value?: SelectionValue | readonly SelectionValue[] | undefined
   defaultValue?: SelectionValue | readonly SelectionValue[] | undefined
-  onChange?: (
-    value: SelectionValue | SelectionValue[] | undefined,
-    meta: ListboxChangeMeta<TItem>,
-  ) => void
+  multiple?: boolean | undefined
+  /** 是否可选中（"选中"交互：点击/键盘选中）；与 checkable 相互独立、互不隐含。默认 false。 */
+  selectable?: boolean | undefined
+  /** 勾选模式（"勾选"交互：checkbox 切换、隐含多选、内置全选行）；独立于 selectable，无需同时传 selectable。默认 false。 */
+  checkable?: boolean | undefined
+  disabled?: boolean | undefined
+  orientation?: ListboxOrientation | undefined
+  variant?: ListboxRootStyleProps['variant'] | undefined
+  onChange?:
+    | ((value: SelectionValue | SelectionValue[] | undefined, meta: ListboxChangeMeta) => void)
+    | undefined
 }
 
-export function ListboxRoot<TItem = unknown>({
-  items = [],
-  getItemValue,
-  getItemDisabled,
-  orientation = 'vertical',
-  disabled = false,
-  multiple,
+export function ListboxRoot({
   value,
   defaultValue,
+  multiple,
+  selectable,
+  checkable = false,
+  disabled = false,
+  orientation = 'vertical',
+  variant,
   onChange,
   className,
   children,
+  onKeyDown,
   ...props
-}: ListboxRootProps<TItem>) {
-  const optionMap = new Map<SelectionValue, TItem>()
-  const disabledValues: SelectionValue[] = []
-
-  for (const item of items) {
-    const itemValue = getItemValue ? getItemValue(item) : (item as { value: SelectionValue }).value
-    optionMap.set(itemValue, item)
-    if (getItemDisabled?.(item) === true || (item as { disabled?: boolean }).disabled === true) {
-      disabledValues.push(itemValue)
-    }
-  }
-
-  const handleChange = (
-    values: SelectionValue[],
-    meta: { previousValues: SelectionValue[]; changedValues: SelectionValue[] },
-  ) => {
-    const selectedItems = values
-      .map((itemValue) => optionMap.get(itemValue))
-      .filter((item): item is TItem => item !== undefined)
-    const changeMeta: ListboxChangeMeta<TItem> = {
-      selectedItem: selectedItems[0],
-      selectedItems,
-      selectedValues: values,
-      previousSelectedValues: meta.previousValues,
-      changedValues: meta.changedValues,
-    }
-
-    if (multiple) {
-      ;(
-        onChange as ((values: SelectionValue[], meta: ListboxChangeMeta<TItem>) => void) | undefined
-      )?.(values, changeMeta)
-      return
-    }
-
-    ;(
-      onChange as
-        | ((value: SelectionValue | undefined, meta: ListboxChangeMeta<TItem>) => void)
-        | undefined
-    )?.(values[0], changeMeta)
-  }
-
-  const optionsRef = useRef({
-    value: Array.isArray(value) ? [...value] : (value as SelectionValue | undefined),
-    defaultValue: Array.isArray(defaultValue)
-      ? [...defaultValue]
-      : (defaultValue as SelectionValue | undefined),
-    multiple,
-    disabledValues,
-    onChange: handleChange,
-  })
+}: ListboxRootProps) {
+  // check 与 select 相互独立：selectable 开启选中交互，checkable 开启勾选交互，
+  // 两者任一开启列表即进入可交互形态（role=listbox、键盘导航），都未开启时是纯展示列表。
+  const selectableOn = selectable === true
+  const interactive = selectableOn || checkable
+  const optionsRef = useRef<ListboxControllerOptions>({})
 
   Object.assign(optionsRef.current, {
     value,
     defaultValue,
     multiple,
-    disabledValues: disabled
-      ? [...disabledValues, ...Array.from(optionMap.keys())]
-      : disabledValues,
-    onChange: handleChange,
+    selectable: selectableOn,
+    checkable,
+    disabled,
+    onChange,
   })
 
-  const controllerRef = useRef<ReturnType<typeof createSelectionController> | null>(null)
-  controllerRef.current ??= createSelectionController(optionsRef.current)
-  const snapshot = useCoreStore(controllerRef.current)
+  const controllerRef = useRef<ListboxController | null>(null)
+  controllerRef.current ??= createListboxController(optionsRef.current)
+  const controller = controllerRef.current
+  const snapshot = useCoreStore(controller)
+  const navSnapshot = useCoreStore(controller.nav)
+  const reactId = useId()
+  const listId = props.id ?? `listbox-${reactId.replace(/:/g, '')}`
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented || !navSnapshot.enabled) return
+    if (checkable && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
+      event.preventDefault()
+      controller.bulk.toggleAll()
+      return
+    }
+    const horizontal = orientation === 'horizontal'
+    switch (event.key) {
+      case 'ArrowDown':
+        if (horizontal) return
+        event.preventDefault()
+        controller.nav.moveActive(1)
+        break
+      case 'ArrowUp':
+        if (horizontal) return
+        event.preventDefault()
+        controller.nav.moveActive(-1)
+        break
+      case 'ArrowRight':
+        if (!horizontal) return
+        event.preventDefault()
+        controller.nav.moveActive(1)
+        break
+      case 'ArrowLeft':
+        if (!horizontal) return
+        event.preventDefault()
+        controller.nav.moveActive(-1)
+        break
+      case 'Home':
+        event.preventDefault()
+        controller.nav.moveActiveTo('first')
+        break
+      case 'End':
+        event.preventDefault()
+        controller.nav.moveActiveTo('last')
+        break
+      case 'Enter':
+      case ' ':
+        event.preventDefault()
+        controller.nav.selectActive()
+        break
+    }
+  }
+
+  const activeId =
+    interactive &&
+    navSnapshot.enabled &&
+    navSnapshot.activeValue !== undefined
+      ? `${listId}-${navSnapshot.activeValue}`
+      : undefined
 
   return (
     <ListboxContext
       value={{
-        multiple: snapshot.multiple,
         orientation,
-        isSelected: controllerRef.current.isSelected,
-        isDisabled: controllerRef.current.isDisabled,
-        selectItem: (itemValue) => {
-          if (snapshot.multiple) {
-            controllerRef.current?.toggle(itemValue)
-            return
-          }
-          controllerRef.current?.replace(itemValue)
-        },
+        disabled,
+        selectable: selectableOn,
+        checkable,
+        getSnapshot: controller.getSnapshot,
+        selectItem: controller.selectItem,
+        nav: controller.nav,
+        getNavSnapshot: controller.nav.getSnapshot,
+        bulk: controller.bulk,
+        getBulkSnapshot: controller.bulk.getSnapshot,
+        listId,
       }}
     >
       <div
         {...props}
-        role="listbox"
-        aria-multiselectable={snapshot.multiple || undefined}
-        aria-orientation={orientation}
+        id={listId}
+        role={interactive ? 'listbox' : 'list'}
+        tabIndex={interactive && navSnapshot.enabled ? 0 : interactive ? props.tabIndex : undefined}
+        aria-activedescendant={activeId}
+        aria-multiselectable={interactive && snapshot.multiple ? true : undefined}
+        aria-orientation={interactive ? orientation : undefined}
         data-orientation={orientation}
         data-slot="listbox"
-        className={cn(className)}
+        data-checkable={checkable ? 'true' : undefined}
+        className={cn(listboxRootClassName({ variant }), className)}
+        onKeyDown={interactive ? handleKeyDown : onKeyDown}
       >
         {children}
       </div>

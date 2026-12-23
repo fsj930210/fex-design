@@ -1,0 +1,20 @@
+<div class="grid w-full max-w-md gap-3">
+  <div class="max-h-72 overflow-auto" (scroll)="onScroll($event)">
+    <div listboxRoot>
+      <div listboxList [groups]="groups()" [rowTemplate]="row"></div>
+      <!-- 行模板必须声明在 listboxRoot 内部：嵌入视图的元素注入器沿声明位置解析，
+           声明在根外会导致 listboxItem 拿不到根上下文（NG0201），条目全部渲染失败。 -->
+      <ng-template #row let-option>
+        <span listboxItemLabel>{{ option.label }}</span>
+      </ng-template>
+    </div>
+    @if (loading()) {
+      <p class="py-2 text-center text-sm text-muted-foreground">加载中…</p>
+    }
+    @if (!hasMore()) {
+      <p class="py-2 text-center text-sm text-muted-foreground">
+        已加载全部 {{ total }} 项
+      </p>
+    }
+  </div>
+</div>

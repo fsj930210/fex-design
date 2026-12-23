@@ -1,0 +1,163 @@
+export const listboxExamples = {
+  primitive: [
+    {
+      id: 'basic',
+      title: '基础用法',
+      description: '默认渲染纯展示列表：条目只呈现内容，不可选中、无键盘交互，role 为 list。',
+    },
+    {
+      id: 'selectable',
+      title: '可选中',
+      description: 'selectable 开启单选列表：点击或键盘切换选中，Indicator 默认显示勾选标记。',
+    },
+    {
+      id: 'group',
+      title: '分组',
+      description: '用 ListboxGroup 与 ListboxGroupLabel 组织条目。',
+      height: 360,
+    },
+    { id: 'multiple', title: '多选', description: '在 selectable 基础上加 multiple 开启多选：点击条目切换选中状态，行尾显示勾选标记。' },
+    {
+      id: 'controlled',
+      title: '受控与非受控',
+      description: '前提：分别开启 selectable 与 checkable。用外部 Button 修改受控选中值与受控勾选值，并显示变更反馈，对照非受控初始值。',
+      height: 640,
+    },
+    {
+      id: 'custom-item',
+      title: '自定义条目',
+      description: '前提：开启 selectable 并默认选中演示条目，另附对照条目。分别定制 label 的两行内容、Indicator 标记，并移除 Indicator。',
+      height: 480,
+    },
+    {
+      id: 'virtual',
+      title: '虚拟滚动',
+      description: 'virtual 渲染上千条目时只挂载可视区行，大幅降低长列表的 DOM 数量。',
+      height: 360,
+    },
+    {
+      id: 'scroll-load',
+      title: '滚动加载更多',
+      description: '滚动接近底部时追加下一页数据，演示大列表的分页加载模式。',
+      height: 360,
+    },
+    {
+      id: 'checkable',
+      title: '勾选与全选',
+      description: 'checkable 独立开启勾选模式（无需同时传 selectable）：checkbox 呈现在条目文案之前并隐含多选，内置带半选态的全选行，键盘 Ctrl+A 全选。',
+      height: 360,
+    },
+    {
+      id: 'orientation',
+      title: '横向排列',
+      description: 'orientation="horizontal" 让条目横向排列。',
+    },
+    {
+      id: 'variant',
+      title: '外观预设',
+      description: '对照中性默认与 card 卡片外观，卡片外观通过 variant 显式开启。',
+      height: 360,
+    },
+    {
+      id: 'states',
+      title: '状态',
+      description: '开启 selectable 对照未选中、已选中、禁用、禁用且已选中与整体禁用；开启 checkable 对照未勾选、已勾选、禁用与禁用且已勾选。',
+      height: 640,
+    },
+    {
+      id: 'direction',
+      title: 'LTR 与 RTL',
+      description: '对照 LTR 与 RTL 排列。',
+      height: 320,
+    },
+    {
+      id: 'css-variables',
+      title: '实例 CSS Variables',
+      description: '通过 CSS Variables 覆盖单个 Listbox 的条目尺寸、背景与悬停背景。',
+      height: 320,
+    },
+  ],
+  ui: [
+    {
+      id: 'basic',
+      title: '基础用法',
+      description: '默认渲染纯展示列表：条目只呈现内容，不可选中、无键盘交互，role 为 list。',
+    },
+    {
+      id: 'selectable',
+      title: '可选中',
+      description: 'selectable 开启单选列表：点击或键盘切换选中，默认显示勾选标记。',
+    },
+    {
+      id: 'group',
+      title: '分组',
+      description: '用嵌套 options 表达分组，UI 自动插入分组标题。',
+      height: 360,
+    },
+    { id: 'multiple', title: '多选', description: '在 selectable 基础上加 multiple 开启多选：点击条目切换选中状态，行尾显示勾选标记。' },
+    {
+      id: 'controlled',
+      title: '受控与非受控',
+      description: '前提：分别开启 selectable 与 checkable。用外部 Button 修改受控选中值与受控勾选值，并显示变更反馈，对照非受控初始值。',
+      height: 640,
+    },
+    {
+      id: 'custom-item',
+      title: '自定义条目',
+      description: '前提：开启 selectable 并默认选中演示条目，另附对照条目。用 labelRender 定制两行内容，用 indicator 提供自定义标记，并演示移除标记。',
+      height: 480,
+    },
+    {
+      id: 'virtual',
+      title: '虚拟滚动',
+      description: 'virtual 渲染上千条目时只挂载可视区行，大幅降低长列表的 DOM 数量。',
+      height: 360,
+    },
+    {
+      id: 'scroll-load',
+      title: '滚动加载更多',
+      description: '滚动接近底部时追加下一页数据，演示大列表的分页加载模式。',
+      height: 360,
+    },
+    {
+      id: 'checkable',
+      title: '勾选与全选',
+      description: 'checkable 独立开启勾选模式（无需同时传 selectable）：checkbox 呈现在条目文案之前并隐含多选，内置带半选态的全选行，键盘 Ctrl+A 全选。',
+      height: 360,
+    },
+    {
+      id: 'orientation',
+      title: '横向排列',
+      description: 'orientation="horizontal" 让条目横向排列。',
+    },
+    {
+      id: 'variant',
+      title: '外观预设',
+      description: '对照中性默认与 card 卡片外观，卡片外观通过 variant 显式开启。',
+      height: 360,
+    },
+    {
+      id: 'states',
+      title: '状态',
+      description: '开启 selectable 对照未选中、已选中、禁用、禁用且已选中与整体禁用；开启 checkable 对照未勾选、已勾选、禁用与禁用且已勾选。',
+      height: 640,
+    },
+    {
+      id: 'direction',
+      title: 'LTR 与 RTL',
+      description: '对照 LTR 与 RTL 排列。',
+      height: 320,
+    },
+    {
+      id: 'css-variables',
+      title: '实例 CSS Variables',
+      description: '通过 CSS Variables 覆盖单个 Listbox 的条目尺寸、背景与悬停背景。',
+      height: 320,
+    },
+    {
+      id: 'semantic-styles',
+      title: '结构化样式',
+      description: '前提：开启 selectable。用 classNames 与 styles 覆盖条目各语义部件，演示一套与默认明显不同的虚线边框 + 等宽字体样式。',
+    },
+  ],
+} as const

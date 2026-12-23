@@ -1,0 +1,34 @@
+<div class="grid w-full max-w-md gap-3">
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">自定义内容</p>
+    <div listbox selectable [options]="contentOptions" defaultValue="content">
+      <ng-template #label let-item>
+        <span class="block truncate">{{ item.label }}</span>
+        <span class="block text-xs font-normal text-muted-foreground">{{ item.description }}</span>
+      </ng-template>
+    </div>
+  </section>
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">自定义标记</p>
+    <div listbox selectable [options]="indicatorOptions" defaultValue="indicator">
+      <ng-template #label let-item>
+        <span class="block truncate">{{ item.label }}</span>
+        <span class="block text-xs font-normal text-muted-foreground">{{ item.description }}</span>
+      </ng-template>
+      <ng-template #indicator>
+        <svg viewBox="0 0 24 24" class="fill-current">
+          <path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z" />
+        </svg>
+      </ng-template>
+    </div>
+  </section>
+  <section class="grid gap-2">
+    <p class="text-sm text-muted-foreground">移除标记</p>
+    <div listbox selectable [options]="noneOptions" defaultValue="none" [indicator]="false">
+      <ng-template #label let-item>
+        <span class="block truncate">{{ item.label }}</span>
+        <span class="block text-xs font-normal text-muted-foreground">{{ item.description }}</span>
+      </ng-template>
+    </div>
+  </section>
+</div>

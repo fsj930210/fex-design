@@ -1,0 +1,46 @@
+<div
+  listboxItem
+  [value]="value()"
+  [disabled]="disabled()"
+  [class]="classNames().item"
+  [style]="styles().item"
+>
+  <!-- 勾选模式下 checkbox 在前（与全选行一致），普通选中模式对勾标记在行尾 -->
+  @if (root.checkable() && indicator()) {
+    <span
+      listboxItemIndicator
+      [class]="classNames().itemIndicator"
+      [style]="styles().itemIndicator"
+    >
+      @if (indicatorTemplate()) {
+        <ng-container [ngTemplateOutlet]="indicatorTemplate()!" [ngTemplateOutletContext]="context()" />
+      } @else {
+        <svg checkIcon></svg>
+      }
+    </span>
+  }
+  <span
+    listboxItemLabel
+    [class]="classNames().itemLabel"
+    [style]="styles().itemLabel"
+  >
+    @if (labelTemplate()) {
+      <ng-container [ngTemplateOutlet]="labelTemplate()!" [ngTemplateOutletContext]="context()" />
+    } @else {
+      {{ label() }}
+    }
+  </span>
+  @if (!root.checkable() && indicator()) {
+    <span
+      listboxItemIndicator
+      [class]="classNames().itemIndicator"
+      [style]="styles().itemIndicator"
+    >
+      @if (indicatorTemplate()) {
+        <ng-container [ngTemplateOutlet]="indicatorTemplate()!" [ngTemplateOutletContext]="context()" />
+      } @else {
+        <svg checkIcon></svg>
+      }
+    </span>
+  }
+</div>

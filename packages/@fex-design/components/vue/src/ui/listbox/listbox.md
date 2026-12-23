@@ -1,36 +1,34 @@
-# Listbox
+# Vue UI Listbox
 
-Vue Listbox uses the shared selection core and exposes `ListboxRoot`, `ListboxGroup`, `ListboxGroupLabel`, `ListboxItem`, and `ListboxItemIndicator`.
+UI Listbox is the options-driven shortcut. It maps `options` onto the Listbox primitive parts (root, group, group label, item, item label, item indicator) and keeps selection state in `@fex-design/core/selection`. It creates no DOM structure of its own.
 
 ## Import
 
-```ts
-import { ListboxRoot, ListboxItem } from '@fex-design/vue/ui/listbox'
-```
+    import { Listbox } from '@fex-design/vue/ui/listbox'
 
-## Usage
+## API
 
-```vue
-<ListboxRoot :items="options" default-value="kickflip" @change="onChange">
-  <ListboxItem v-for="option in options" :key="option.value" :value="option.value" :title="option.title" />
-</ListboxRoot>
-```
+- Listbox: options (required), fieldNames, value, defaultValue, multiple, disabled, orientation, variant, classNames, styles, indicator, and the change event.
+- `options` accepts a flat list or nested groups; a group is an item with an `options` array whose `label` becomes the group heading.
+- The `label` scoped slot replaces the content of `ListboxItemLabel` and may return any markup, including a two-line description. Its scope exposes `item` and `state`.
+- The `indicator` scoped slot replaces the mark content; its scope exposes `item` and `state`. `indicator` defaults to the built-in check icon, and `false` removes the part entirely. The slot applies to the whole list — there is no per-item override, so use one Listbox per customization when a list mixes marks.
+- `classNames` / `styles` target `root`, `group`, `groupLabel`, `item`, `itemLabel`, and `itemIndicator` — each key maps to a real primitive part.
+- `virtual?: { itemHeight, overscan }`: enables virtual scrolling for large `options`; only visible rows are mounted. `itemHeight` is the fixed row height, `overscan` (default 4) is rows rendered outside the viewport.
 
-## Props
+## Selection modes
 
-| Name           | Type                                          | Default      | Required | Description                            |
-| -------------- | --------------------------------------------- | ------------ | -------- | -------------------------------------- |
-| `items`        | `unknown[]`                                   | `[]`         | No       | Items used for selected item metadata. |
-| `value`        | `string \| number \| Array<string \| number>` | -            | No       | Controlled selected value.             |
-| `defaultValue` | `string \| number \| Array<string \| number>` | -            | No       | Initial uncontrolled value.            |
-| `multiple`     | `boolean`                                     | `false`      | No       | Enables multiple selection.            |
-| `orientation`  | `'vertical' \| 'horizontal'`                  | `'vertical'` | No       | Layout orientation.                    |
-| `disabled`     | `boolean`                                     | `false`      | No       | Disables all values.                   |
+- `selectable`: pass `selectable` for a selectable list; explicit false forces a display-only list (role switches from listbox to list, selection/keyboard interactions disabled). Unset follows `checkable` — display-only by default.
+- `checkable` (default false): checkbox-based multi-select with the checkbox before the label (checked rows keep the plain background) and a built-in select-all row (indeterminate state included); Ctrl+A toggles select-all when the list is focused.
+- `showSelectAll` (default true): hides the built-in select-all row when false.
+
+## Virtual scrolling
+
+    <Listbox options={options} virtual={{ itemHeight: 32, overscan: 4 }} />
 
 ## Events
 
-`change` emits the selected value or values plus metadata containing selected items and changed values.
+`change` emits `(value, meta)`. Meta includes `selectedValues`, `previousSelectedValues`, and `changedValues`.
 
-## Controlled And Uncontrolled
+## Accessibility
 
-Pass `value` and listen to `change` for controlled usage. Pass `defaultValue` for uncontrolled usage.
+The listbox root renders role="listbox" with aria-multiselectable and aria-orientation. Each item renders role="option" with aria-selected and aria-disabled. The root is the single tab stop (tabIndex=0) and uses aria-activedescendant: Arrow keys move the active value (Left/Right when horizontal), Home/End jump to the ends, Enter/Space selects, and in virtual mode the active option scrolls into view with aria-posinset/aria-setsize. Give the listbox an accessible name when no visible heading is present.

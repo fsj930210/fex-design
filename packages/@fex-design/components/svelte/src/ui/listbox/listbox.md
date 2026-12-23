@@ -1,41 +1,30 @@
-# Listbox
+# Svelte UI Listbox
 
-Svelte Listbox exposes separate component files for root, group, label, item, and indicator.
+UI Listbox is the options-driven shortcut. It maps `options` onto the Listbox primitive parts (root, group, group label, item, item label, item indicator) and keeps selection state in `@fex-design/core/selection`. It creates no DOM structure of its own.
 
 ## Import
 
-```svelte
-<script lang="ts">
-  import Listbox from '@fex-design/svelte/ui/listbox'
-  import ListboxItem from '@fex-design/svelte/ui/listbox-item'
-</script>
-```
+    import { Listbox } from '@fex-design/svelte/ui/listbox'
 
-## Usage
+## API
 
-```svelte
-<Listbox items={options} defaultValue="kickflip" onChange={(value, meta) => console.log(value, meta.selectedItems)}>
-  {#each options as option (option.value)}
-    <ListboxItem value={option.value} title={option.title} />
-  {/each}
-</Listbox>
-```
+- Listbox: options (required), fieldNames, value, defaultValue, multiple, disabled, orientation, variant, onChange, classNames, styles, indicator, and the `label` / `indicatorSnippet` snippets.
+- `options` accepts a flat list or nested groups; a group is an item with an `options` array whose `label` becomes the group heading.
+- The `label` snippet replaces the content of `ListboxItemLabel` and may render any markup, including a two-line description. Its parameters expose `item` and `state`.
+- The `indicatorSnippet` snippet replaces the mark content. `indicator` defaults to the built-in check icon, and `false` removes the part entirely. The snippet applies to the whole list — there is no per-item override, so use one Listbox per customization when a list mixes marks.
+- `classNames` / `styles` target `root`, `group`, `groupLabel`, `item`, `itemLabel`, and `itemIndicator` — each key maps to a real primitive part.
+- `virtual?: { itemHeight, overscan }`: enables virtual scrolling for large `options`; only visible rows are mounted. `itemHeight` is the fixed row height, `overscan` (default 4) is rows rendered outside the viewport.
 
-## Props
+## Selection modes
 
-| Name           | Type                                 | Default      | Required | Description                            |
-| -------------- | ------------------------------------ | ------------ | -------- | -------------------------------------- |
-| `items`        | `unknown[]`                          | `[]`         | No       | Items used for selected item metadata. |
-| `value`        | `SelectionValue \| SelectionValue[]` | -            | No       | Controlled selected value.             |
-| `defaultValue` | `SelectionValue \| SelectionValue[]` | -            | No       | Initial uncontrolled value.            |
-| `multiple`     | `boolean`                            | `false`      | No       | Enables multiple selection.            |
-| `orientation`  | `'vertical' \| 'horizontal'`         | `'vertical'` | No       | Layout orientation.                    |
-| `onChange`     | `(valueOrValues, meta) => void`      | -            | No       | Selection change callback.             |
+- `selectable`: pass `selectable` for a selectable list; explicit false forces a display-only list (role switches from listbox to list, selection/keyboard interactions disabled). Unset follows `checkable` — display-only by default.
+- `checkable` (default false): checkbox-based multi-select with the checkbox before the label (checked rows keep the plain background) and a built-in select-all row (indeterminate state included); Ctrl+A toggles select-all when the list is focused.
+- `showSelectAll` (default true): hides the built-in select-all row when false.
 
-## Events
+## Virtual scrolling
 
-`onChange` returns selected values and selected item metadata.
+    <Listbox options={options} virtual={{ itemHeight: 32, overscan: 4 }} />
 
-## Controlled And Uncontrolled
+## Accessibility
 
-Use `value` with `onChange` for controlled usage. Use `defaultValue` for uncontrolled usage.
+The listbox root renders role="listbox" with aria-multiselectable and aria-orientation. Each item renders role="option" with aria-selected and aria-disabled. The root is the single tab stop (tabIndex=0) and uses aria-activedescendant: Arrow keys move the active value (Left/Right when horizontal), Home/End jump to the ends, Enter/Space selects, and in virtual mode the active option scrolls into view with aria-posinset/aria-setsize. Give the listbox an accessible name when no visible heading is present.

@@ -1,0 +1,20 @@
+<div class="grid w-full max-w-2xl gap-6 md:grid-cols-2">
+  <section class="grid min-w-0 gap-2">
+    <h3>中性默认</h3>
+    <div listbox [options]="options"></div>
+  </section>
+  <section class="grid min-w-0 gap-2">
+    <h3>品牌色主题</h3>
+    <div
+      listbox
+      [options]="options"
+     
+      style="
+        --listbox-item-min-height: 4.5rem;
+        --listbox-item-radius: 0.75rem;
+        --listbox-item-background: #faf5ff;
+        --listbox-item-hover-background: #f3e8ff;
+      "
+    ></div>
+  </section>
+</div>

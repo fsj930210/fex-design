@@ -1,7 +1,7 @@
 import { Button } from '@fex-design/react/ui/button'
 import { useState } from 'react'
 import { format } from '@fex-design/core/date/utils'
-import { TimePicker, TimeValue } from '@fex-design/react/ui/time-picker'
+import { TimePicker, type TimeValue } from '@fex-design/react/ui/time-picker'
 
 export function TimePickerConfirmExample() {
   const [committed, setCommitted] = useState<TimeValue | null>({ hour: 9, minute: 30, second: 0 })

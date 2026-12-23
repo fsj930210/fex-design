@@ -1,5 +1,5 @@
-import { DatePicker, DatePickerSelectionValue } from '@fex-design/react/ui/date-picker'
-import { TimePicker, TimeValue } from '@fex-design/react/ui/time-picker'
+import { DatePicker, type DatePickerSelectionValue } from '@fex-design/react/ui/date-picker'
+import { TimePicker, type TimeValue } from '@fex-design/react/ui/time-picker'
 import { Slider } from '@fex-design/react/ui/slider'
 import { RadioGroup } from '@fex-design/react/ui/radio'
 import { useState } from 'react'

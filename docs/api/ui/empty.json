@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/ui/empty",
     "solid": "@fex-design/solid/ui/empty",
     "svelte": "@fex-design/svelte/ui/empty",
-    "angular": "@fex-design/angular/ui/empty"
+    "angular": "@fex-design/angular/ui/empty",
+    "lit": "@fex-design/lit/ui/empty"
   },
   "props": [
     {
@@ -238,7 +239,6 @@
       "title": "LTR 与 RTL",
       "description": "使用中文 LTR 与阿拉伯语 RTL 对比内容方向和操作排列。"
     },
-
     {
       "id": "css-variables",
       "title": "CSS 变量",

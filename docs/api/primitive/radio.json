@@ -9,7 +9,8 @@
     "vue": "@fex-design/vue/primitive/radio",
     "solid": "@fex-design/solid/primitive/radio",
     "svelte": "@fex-design/svelte/primitive/radio",
-    "angular": "@fex-design/angular/primitive/radio"
+    "angular": "@fex-design/angular/primitive/radio",
+    "lit": "@fex-design/lit/primitive/radio"
   },
   "props": [],
   "events": [],
@@ -147,7 +148,10 @@
           "default": "horizontal",
           "description": "选项排列方向。",
           "editor": "enum",
-          "options": ["horizontal", "vertical"]
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
         }
       ],
       "events": [],
@@ -186,7 +190,11 @@
           "default": "md",
           "description": "选项尺寸。",
           "editor": "enum",
-          "options": ["sm", "md", "lg"]
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
         }
       ],
       "events": [],
@@ -225,7 +233,11 @@
           "default": "md",
           "description": "选项尺寸。",
           "editor": "enum",
-          "options": ["sm", "md", "lg"]
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
         }
       ],
       "events": [],

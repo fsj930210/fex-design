@@ -1,6 +1,6 @@
 import { radioItemClassName, radioLabelClassName } from '@fex-design/components-styles/radio'
 import type { RadioValue, RadioChangeMeta } from '@fex-design/angular/primitive/radio'
-import { booleanAttribute, Component, input, output, inject } from '@angular/core'
+import { booleanAttribute, Component, input, output, inject, forwardRef } from '@angular/core'
 import { NG_VALUE_ACCESSOR } from '@angular/forms'
 import { FormControlBase } from '../../forms/form-control-base'
 import {
@@ -29,7 +29,7 @@ export class Radio {
   selector: 'div[radioGroup]',
   standalone: true,
   imports: [Radio],
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: RadioGroup, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RadioGroup), multi: true }],
   hostDirectives: [
     {
       directive: PrimitiveRadioGroup,
@@ -57,7 +57,7 @@ export class RadioGroup extends FormControlBase<RadioValue | undefined> {
   selector: 'div[radioButtonGroup]',
   standalone: true,
   imports: [RadioButton],
-  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: RadioButtonGroup, multi: true }],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RadioButtonGroup), multi: true }],
   hostDirectives: [
     {
       directive: PrimitiveRadioGroup,

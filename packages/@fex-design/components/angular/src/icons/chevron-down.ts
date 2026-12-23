@@ -1,25 +1,24 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import { createHostClassName } from '@fex-design/angular/signals/host-class'
-
+import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { createHostClassName } from "@fex-design/angular/signals/host-class";
 @Component({
-  selector: 'svg[chevronDownIcon]',
+  selector: "svg[chevronDownIcon]",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class]': 'hostClassName()',
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    'stroke-width': '2',
-    'stroke-linecap': 'round',
-    'stroke-linejoin': 'round',
-    width: '24',
-    height: '24',
-    'aria-hidden': 'true',
+    "[class]": "hostClassName()",
+    "viewBox": "0 0 24 24",
+    "fill": "none",
+    "stroke": "currentColor",
+    "stroke-width": "2",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "width": "24",
+    "height": "24",
+    "aria-hidden": "true",
   },
-  templateUrl: './chevron-down.html',
+  templateUrl: "./chevron-down.html",
 })
 export class ChevronDownIcon {
-  readonly class = input<string>()
-  protected readonly hostClassName = createHostClassName('shrink-0 size-6', () => this.class())
+  readonly class = input<string>();
+  protected readonly hostClassName = createHostClassName("shrink-0 size-6", () => this.class());
 }

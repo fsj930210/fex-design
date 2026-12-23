@@ -12,8 +12,6 @@
   stroke="currentColor"
   stroke-width="2"
   stroke-linecap="round"
-  stroke-linejoin="round"
-  {...props}
->
+  stroke-linejoin="round" {...props}>
   <rect width="18" height="18" x="3" y="3" rx="2" />
 </svg>

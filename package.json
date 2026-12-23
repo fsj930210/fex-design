@@ -31,6 +31,7 @@
   "devDependencies": {
     "@fex/config-oxc": "workspace:*",
     "@fex/config-tsconfig": "workspace:*",
+    "happy-dom": "^21.0.4",
     "oxfmt": "0.67.0",
     "oxlint": "1.81.0",
     "prettier": "3.9.6",

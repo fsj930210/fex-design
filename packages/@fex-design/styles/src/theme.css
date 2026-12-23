@@ -45,7 +45,12 @@
   --color-disabled-border: var(--disabled-border);
   --color-focus: var(--focus-ring);
   --overlay-background: oklch(0 0 0 / 48%);
-  --shadow-elevated: var(--shadow-elevated);
+  /* 源 token（themes/light.css|dark.css）与 Tailwind --shadow-* 命名空间撞名，
+     不能写 var(--shadow-elevated)——值引用自身会被 Tailwind 标记为已使用，
+     连 @theme inline 都拦不住 emit，环形声明在 shadow :host 上会压过文档继承
+     导致变量 invalid。两套主题该值字面相同，差异全在运行时的 --shadow-color，
+     故内联字面值（utility 内联结果与 var 映射等价）。 */
+  --shadow-elevated: 0 12px 32px var(--shadow-color);
   --spacing-space-2xs: var(--space-2xs);
   --spacing-space-xs: var(--space-xs);
   --spacing-space-sm: var(--space-sm);

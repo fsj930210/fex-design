@@ -5,8 +5,11 @@
     "rootDir": "./src",
     "composite": true,
     "declaration": true,
-    "declarationMap": true
+    "declarationMap": true,
+    "jsx": "preserve",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment"
   },
-  "include": ["src/**/*.ts", "src/ui/form/**/*.vue"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/form/**/*.vue", "src/ui/context-menu/**/*.vue", "src/primitive/context-menu/**/*.vue", "src/primitive/table/**/*.vue", "src/ui/table/**/*.vue", "src/primitive/sortable/**/*.vue", "src/ui/sortable/**/*.vue"],
   "exclude": ["src/**/examples/**"]
 }
